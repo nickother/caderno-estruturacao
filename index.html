@@ -1,0 +1,1979 @@
+<title>Caderno de Estruturação</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: caderno de consultoria — trilho de fases à esquerda, folha central com ferramentas preenchíveis */
+:root{
+  --bg:#f2f4f7; --paper:#ffffff; --field:#f7f9fb; --ink:#152030; --muted:#566377; --line:#dce2ea; --line-strong:#bfc9d6;
+  --accent:#2446c4; --accent-ink:#ffffff; --accent-soft:#e6ecfb;
+  --ok:#17784f; --ok-soft:#dff1e8; --warn:#9a6400; --warn-soft:#fbefd2; --bad:#b3302a; --bad-soft:#f8e1df; --hot:#c4561a; --hot-soft:#fbe6d8;
+  --q-s:#e3f1e9; --q-w:#fbeedd; --q-o:#e4ebfa; --q-t:#f7e3e3;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e131a; --paper:#151c25; --field:#1a2330; --ink:#e5eaf1; --muted:#97a3b3; --line:#263242; --line-strong:#38475b;
+    --accent:#86a4ff; --accent-ink:#0e131a; --accent-soft:#1c2945;
+    --ok:#5fcf9a; --ok-soft:#173528; --warn:#e6b450; --warn-soft:#3a2e12; --bad:#f08a82; --bad-soft:#3d1d1b; --hot:#f2a06a; --hot-soft:#3d2515;
+    --q-s:#16302a; --q-w:#33281a; --q-o:#1a2640; --q-t:#35201f;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e131a; --paper:#151c25; --field:#1a2330; --ink:#e5eaf1; --muted:#97a3b3; --line:#263242; --line-strong:#38475b;
+  --accent:#86a4ff; --accent-ink:#0e131a; --accent-soft:#1c2945;
+  --ok:#5fcf9a; --ok-soft:#173528; --warn:#e6b450; --warn-soft:#3a2e12; --bad:#f08a82; --bad-soft:#3d1d1b; --hot:#f2a06a; --hot-soft:#3d2515;
+  --q-s:#16302a; --q-w:#33281a; --q-o:#1a2640; --q-t:#35201f;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top-in{max-width:1340px;margin:0 auto;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:600}
+.brand h1{font-size:clamp(22px,3vw,28px);font-weight:700}
+.top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--field);white-space:nowrap}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.chip[data-s="ok"] .dot{background:var(--ok)} .chip[data-s="saving"] .dot,.chip[data-s="pending"] .dot,.chip[data-s="loading"] .dot{background:var(--warn)}
+.chip[data-s="error"] .dot{background:var(--bad)} .chip[data-s="local"] .dot{background:var(--hot)}
+.btn{border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:500}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.btn.small{padding:4px 9px;font-size:12.5px}
+.btn.ghost{border-style:dashed;color:var(--muted)}
+
+.layout{max-width:1340px;margin:0 auto;padding-block:22px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;align-items:start}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;flex-direction:column;gap:4px}
+.rail a{display:grid;grid-template-columns:30px 1fr;gap:2px 10px;align-items:center;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;border:1px solid transparent}
+.rail a:hover{background:var(--paper);border-color:var(--line)}
+.rail a[aria-current="page"]{background:var(--paper);border-color:var(--line-strong)}
+.rail .num{font-family:var(--f-mono);font-size:12px;color:var(--muted);grid-row:span 2;text-align:center;border:1px solid var(--line);border-radius:6px;padding:3px 0}
+.rail a[aria-current="page"] .num{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rail .nm{font-size:13.5px;font-weight:500;line-height:1.25}
+.rail .bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.rail .bar i{display:block;height:100%;background:var(--accent);width:0}
+.rail .sep{height:1px;background:var(--line);margin:6px 4px}
+
+main{min-width:0;display:flex;flex-direction:column;gap:22px}
+.banner{border:1px solid var(--line-strong);background:var(--warn-soft);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.phase-head{display:flex;flex-direction:column;gap:8px;padding:4px 2px 2px}
+.phase-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+.phase-head p{margin:0;color:var(--muted);max-width:68ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.tag{display:inline-flex;gap:6px;align-items:baseline;padding:3px 9px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
+.tag b{font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:12.5px}
+.toc button:hover{border-color:var(--accent);color:var(--accent)}
+
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px;min-width:0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start}
+.sec-head .t{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px}
+.sec-head h3{font-size:21px;font-weight:600}
+.sec-head .who{font-size:12.5px;color:var(--muted)}
+.sec-head .who b{color:var(--ink);font-weight:600}
+.prog{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.prog .bar{width:70px;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--ok)}
+.uso{font-size:13.5px;color:var(--muted);margin:0;max-width:80ch}
+.uso b{color:var(--ink)}
+.block{display:flex;flex-direction:column;gap:8px;min-width:0}
+.block > h4{font-size:15px;font-weight:600;font-family:var(--f-body)}
+.block > .hint{font-size:12.5px;color:var(--muted);margin:-4px 0 2px}
+.note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line-strong);padding:2px 0 2px 10px;margin:0}
+.note.warn{border-left-color:var(--warn)}
+
+label.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+label.f > span{font-size:13px;font-weight:600}
+label.f > small{font-size:12px;color:var(--muted);margin-top:-2px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 18px}
+input,select,textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%;min-width:0}
+textarea{resize:vertical;line-height:1.45;min-height:38px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input:disabled,select:disabled,textarea:disabled{opacity:.8;cursor:default}
+input[type=number]{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+.quad{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:10px}
+.cell{border-radius:10px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;background:var(--field);border:1px solid var(--line);min-width:0}
+.cell .ch{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cell .ch b{font-size:13.5px}
+.cell .ch small{font-size:11.5px;color:var(--muted);text-align:right}
+.cell textarea{background:transparent;border-color:transparent;padding:4px 2px;min-height:96px}
+.cell textarea:focus{background:var(--paper)}
+.cell[data-tone="s"]{background:var(--q-s)} .cell[data-tone="w"]{background:var(--q-w)} .cell[data-tone="o"]{background:var(--q-o)} .cell[data-tone="t"]{background:var(--q-t)}
+.quad.axes{position:relative}
+
+.bmc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"p p a a v v r r s s" "p p k k v v c c s s" "f f f f f g g g g g";gap:8px}
+.bmc .cell textarea{min-height:120px}
+.bmc .cell[data-area="v"]{background:var(--accent-soft)}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;padding:8px 8px;background:var(--field);border-bottom:1px solid var(--line);vertical-align:bottom;white-space:nowrap}
+.tbl th .w{font-family:var(--f-mono);text-transform:none;letter-spacing:0;color:var(--accent);margin-left:4px}
+.tbl td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl td input,.tbl td select,.tbl td textarea{background:transparent;border-color:transparent;padding:6px 6px;font-size:13.5px}
+.tbl td input:hover,.tbl td select:hover,.tbl td textarea:hover{border-color:var(--line)}
+.tbl td input:focus,.tbl td select:focus,.tbl td textarea:focus{background:var(--paper)}
+.tbl td textarea{min-height:34px;resize:none;overflow:hidden}
+.tbl td.idx{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);text-align:center;padding-top:10px;width:34px}
+.tbl td.lock{font-weight:600;padding:9px 10px;font-size:13.5px}
+.tbl td.calc{padding:9px 8px;white-space:nowrap;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tbl td.del{width:36px;text-align:center}
+.tbl tfoot td{background:var(--field);font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:500;padding:8px;border-top:1px solid var(--line);border-bottom:none;white-space:nowrap}
+.x{border:none;background:none;color:var(--muted);border-radius:6px;padding:5px 7px;font-size:13px;line-height:1}
+.x:hover{color:var(--bad);background:var(--bad-soft)}
+.x.armed{color:var(--bad-soft);background:var(--bad);font-size:11.5px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-family:var(--f-body);font-weight:600;background:var(--field);color:var(--muted)}
+.pill[data-tone="ok"]{background:var(--ok-soft);color:var(--ok)} .pill[data-tone="warn"]{background:var(--warn-soft);color:var(--warn)}
+.pill[data-tone="hot"]{background:var(--hot-soft);color:var(--hot)} .pill[data-tone="bad"]{background:var(--bad-soft);color:var(--bad)}
+.pill[data-tone="acc"]{background:var(--accent-soft);color:var(--accent)}
+.meter{display:inline-flex;align-items:center;gap:8px}
+.meter .bar{width:64px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--accent)}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inline-names{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.inline-names input{width:150px}
+
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 18px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-size:14px}
+.check label:hover{background:var(--field)}
+.check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+
+.ref{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.ref table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+.ref th,.ref td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ref thead th{background:var(--field);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ref tbody th{font-weight:600;width:22%}
+.ref tr:last-child td,.ref tr:last-child th{border-bottom:none}
+.ref td.rec{background:var(--ok-soft)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:var(--field)}
+.tile small{font-size:12px;color:var(--muted)}
+.tile b{font-family:var(--f-mono);font-size:21px;font-weight:500;font-variant-numeric:tabular-nums}
+.tile[data-tone="ok"] b{color:var(--ok)} .tile[data-tone="bad"] b{color:var(--bad)} .tile[data-tone="acc"]{background:var(--accent-soft);border-color:transparent}
+.tile em{font-style:normal;font-size:12px;color:var(--muted)}
+
+.heat-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch;max-width:520px}
+.heat-y{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;color:var(--muted);font-weight:600}
+.heat{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));gap:4px}
+.heat .hc{aspect-ratio:1.5;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;font-family:var(--f-mono);font-size:11px;padding:2px;min-width:0}
+.heat .ax{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.heat .hc[data-z="1"]{background:var(--ok-soft)} .heat .hc[data-z="2"]{background:var(--warn-soft)} .heat .hc[data-z="3"]{background:var(--hot-soft)} .heat .hc[data-z="4"]{background:var(--bad-soft)}
+.heat .hc span{background:var(--paper);border-radius:4px;padding:0 4px;color:var(--ink)}
+.heat-x{text-align:center;font-size:12px;color:var(--muted);font-weight:600;grid-column:2}
+
+.ie{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;max-width:760px}
+.ie-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ie-q{border-radius:10px;padding:10px 12px;min-height:110px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line)}
+.ie-q b{font-size:13px}
+.ie-q small{font-size:11.5px;color:var(--muted);margin-top:-4px}
+.ie-q ul{margin:0;padding-left:16px;font-size:13px}
+.ie-q[data-q="qw"]{background:var(--ok-soft)} .ie-q[data-q="pe"]{background:var(--accent-soft)} .ie-q[data-q="en"]{background:var(--field)} .ie-q[data-q="ev"]{background:var(--bad-soft)}
+
+.sentence{font-family:var(--f-display);font-size:18px;line-height:1.5;padding:14px 16px;border-radius:10px;background:var(--accent-soft);margin:0}
+.sentence mark{background:none;color:var(--accent);font-weight:600}
+.sentence .gap{color:var(--muted);font-weight:400}
+.issues{margin:0;padding-left:18px;font-size:13px;color:var(--warn)}
+.ok-line{font-size:13px;color:var(--ok);margin:0}
+.status-strip{display:flex;flex-wrap:wrap;gap:8px}
+
+/* visão geral */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px}
+.hero h2{font-size:clamp(26px,3.6vw,38px);font-weight:700;line-height:1.1}
+.hero p{margin:10px 0 0;color:var(--muted);max-width:62ch}
+.how{display:flex;flex-direction:column;gap:10px;font-size:13.5px;background:var(--field);border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+.how ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.how code{font-family:var(--f-mono);font-size:12.5px;background:var(--paper);border:1px solid var(--line);padding:0 5px;border-radius:4px}
+.phase-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink)}
+.pcard:hover{border-color:var(--accent)}
+.pcard .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pcard .h b{font-family:var(--f-display);font-size:17px;font-weight:600}
+.pcard .h span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.pcard .bar{height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.pcard .bar i{display:block;height:100%;background:var(--accent)}
+.pcard ul{margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.pcard li{display:flex;justify-content:space-between;gap:8px}
+.pcard li i{font-style:normal;font-family:var(--f-mono)}
+.mapa{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.mapa h3{font-size:19px}
+.mapa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mapa-grid div{display:flex;flex-direction:column;gap:4px}
+.mapa-grid b{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.mapa-grid button{border:none;background:none;padding:2px 0;text-align:left;color:var(--accent);font-size:14px}
+.mapa-grid button:hover{text-decoration:underline}
+
+.modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:50}
+.modal-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(760px,100%);max-height:85vh;display:flex;flex-direction:column;gap:10px}
+.modal-box textarea{flex:1;min-height:300px;font-family:var(--f-mono);font-size:12.5px}
+.gh-box{width:min(560px,100%)}
+.gh-box .gh-steps{margin:0;padding-left:20px;display:grid;gap:4px}
+.gh-box input{width:100%}
+.banner .btn{margin-left:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:13.5px;z-index:60}
+
+/* frente de marca */
+.bp{display:grid;gap:10px;font-family:var(--fb),var(--f-body)}
+.bp-hero{background:var(--p);color:var(--l);border-radius:12px;padding:clamp(20px,3.5vw,40px);display:grid;gap:10px;min-height:210px;align-content:center}
+.bp-logo{font-family:var(--ft),var(--f-display);font-weight:700;font-size:clamp(28px,4.6vw,48px);line-height:1.05;overflow-wrap:anywhere}
+.bp-tg{margin:0;font-size:17px;max-width:40ch;opacity:.92}
+.bp-btn{justify-self:start;background:var(--a);color:var(--d);padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px}
+.bp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bp-c{border-radius:10px;padding:16px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.bp-card,.bp-ui{background:var(--l);color:var(--d);border:1px solid var(--line)}
+.bp-post{background:var(--s);color:var(--l)}
+.bp-h{font-family:var(--ft),var(--f-display);font-weight:700;font-size:19px;line-height:1.15}
+.bp-sm{font-size:12.5px;opacity:.82}
+.bp-k{font-family:var(--ft),var(--f-display);font-size:32px;font-weight:700;color:var(--p);line-height:1}
+.bp-chip{align-self:flex-start;background:var(--a);color:var(--d);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sw label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
+.sw input[type=color]{height:80px;padding:3px;cursor:pointer}
+.sw code{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400}
+.cdot{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;border:1px solid var(--line);margin-right:3px}
+.arq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.arq div{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);font-size:13px;color:var(--muted)}
+.arq div b{display:block;font-size:13.5px;color:var(--ink)}
+.arq .on1{border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink)} .arq .on2{border:2px dashed var(--accent);color:var(--ink)}
+.pyr{display:grid;gap:5px;justify-items:center;max-width:560px}
+.pyr .lv{display:flex;gap:5px}
+.pyr .sg{flex:1;border-radius:6px;padding:8px 10px;text-align:center;font-size:12px;min-height:54px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);color:var(--ink)}
+.pyr .sg b{font-size:13.5px}
+.pm{position:relative;aspect-ratio:1;width:100%;max-width:460px;border:1px solid var(--line);border-radius:10px;background:var(--field);overflow:hidden}
+.pm::before,.pm::after{content:"";position:absolute;background:var(--line-strong)}
+.pm::before{left:50%;top:0;bottom:0;width:1px} .pm::after{top:50%;left:0;right:0;height:1px}
+.pm .pt{position:absolute;transform:translate(-7px,50%);display:flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;z-index:1}
+.pm .pt.fl2{transform:translate(calc(-100% + 7px),50%);flex-direction:row-reverse}
+.pm .pt i{width:13px;height:13px;border-radius:50%;background:var(--muted);flex:none}
+.pm .pt.us{font-weight:600} .pm .pt.us i{background:var(--accent)}
+.pm .pt.goal i{background:transparent;border:2px dashed var(--accent)}
+.pml{position:absolute;font-size:12px;color:var(--muted);padding:5px 7px;max-width:45%}
+.pml.l{left:0;top:50%} .pml.r{right:0;top:50%;text-align:right} .pml.t{top:0;left:50%} .pml.b{bottom:0;left:50%}
+.rail a.mk .num{border-style:dashed}
+@media (max-width:900px){.bp-row{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.arq{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.bp-row{grid-template-columns:minmax(0,1fr)}.sw,.arq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.rail{position:static;flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .rail a{grid-template-columns:auto;min-width:118px}
+  .rail .num{grid-row:auto;justify-self:start;padding:1px 6px}
+  .rail .sep{display:none}
+  .hero{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .quad{grid-template-columns:minmax(0,1fr)}
+  .bmc{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "v" "c" "r" "g" "a" "k" "p" "f"}
+  .sec{padding:16px 14px 18px}
+  .heat .hc{aspect-ratio:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="eyebrow">Estrutura &amp; Cia · Conselho de 20 especialistas</span>
+      <h1>Caderno de Estruturação</h1>
+    </div>
+    <div class="top-actions">
+      <span class="chip" id="status" data-s="loading" role="status"><span class="dot"></span><span id="status-t">Carregando caderno…</span></span>
+      <button class="btn" id="btn-gh" type="button">GitHub</button>
+      <button class="btn" id="btn-copy-phase" type="button">Copiar esta fase</button>
+      <button class="btn primary" id="btn-copy-all" type="button">Copiar caderno inteiro</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="rail" id="rail" aria-label="Fases da jornada"></nav>
+  <main id="main"></main>
+</div>
+<div id="overlay-root"></div>
+
+<script>
+(() => {
+"use strict";
+
+/* ====================== CONFIGURAÇÃO DO CADERNO ====================== */
+const SCORE = ["", "1", "2", "3", "4", "5"];
+const NICHO_W = { dor: .25, pagar: .20, canal: .15, concorrencia: .15, tecnica: .15, timing: .10 };
+const STATUS = ["⬜ A fazer", "🔄 Em andamento", "✅ Concluído", "⛔ Bloqueado", "✖️ Descartado"];
+
+const PHASES = [
+{ n: 0, nome: "Diagnóstico", lider: "Consultor de Estratégia", apoio: "Gestão de Projetos, CFO",
+  objetivo: "Entender o negócio, o estágio, os sócios, os recursos e as urgências antes de recomendar qualquer coisa.",
+  secs: [
+  { id: "s0_ficha", titulo: "Ficha do negócio", lider: "Consultor de Estratégia", apoio: "Gestão de Projetos",
+    uso: "Responda como se fosse explicar o negócio a um investidor em 2 minutos. É a base que a consultoria usa no <b>/diagnostico</b>.",
+    blocks: [{ type: "fields", items: [
+      { k: "nome", label: "Nome provisório da empresa" },
+      { k: "oferta", label: "O que a empresa vende", rows: 3 },
+      { k: "cliente", label: "Para quem vende (cliente-alvo)", rows: 3 },
+      { k: "estagio", label: "Estágio atual", type: "select", options: ["", "Ideia", "Validação (entrevistas, pilotos)", "Primeiros clientes", "Operando com receita recorrente"] },
+      { k: "regiao", label: "Região de atuação" },
+      { k: "faturamento", label: "Faturamento esperado no ano 1", hint: "Estimativa. Usado na simulação tributária." },
+      { k: "caixa", label: "Caixa disponível para investir" },
+      { k: "urgencias", label: "Urgências e prazos", rows: 3 },
+      { k: "duvidas", label: "Maiores dúvidas hoje", rows: 3 }
+    ]}]
+  },
+  { id: "s0_socios", titulo: "Mapa de sócios", lider: "Governança Corporativa", apoio: "Advogado Empresarial",
+    uso: "Quem está no negócio, com quanto, com quanta dedicação. A soma das quotas precisa fechar 100%.",
+    blocks: [{ type: "table", k: "socios", add: "Adicionar sócio", cols: [
+      { k: "nome", label: "Sócio", type: "text", w: 10 },
+      { k: "papel", label: "Papel principal", type: "text", w: 11 },
+      { k: "quotas", label: "Quotas %", type: "num", w: 6 },
+      { k: "horas", label: "h/semana", type: "num", w: 6 },
+      { k: "aporte", label: "Aporte R$", type: "num", w: 8 },
+      { k: "competencias", label: "Competências que traz", type: "long", w: 16 }
+    ], footer: { sum: { quotas: "pct", aporte: "money", horas: "int" }, check: { col: "quotas", eq: 100, msg: "A soma das quotas está em {v}%. Precisa fechar 100%." } } }]
+  }
+]},
+{ n: 1, nome: "Estratégia e modelo de negócio", lider: "Consultor de Estratégia", apoio: "Marketing, Comercial, CFO",
+  objetivo: "Proposta de valor, público, concorrência e metas. Aqui moram as matrizes de leitura de ambiente.",
+  secs: [
+  { id: "s1_bmc", titulo: "Business Model Canvas", lider: "Consultor de Estratégia", apoio: "CFO, Comercial",
+    uso: "Os 9 blocos do modelo de negócio. Preencha da direita para a esquerda: <b>segmentos → proposta → canais → relacionamento → receitas</b>, depois o lado da operação.",
+    blocks: [{ type: "canvas" }]
+  },
+  { id: "s1_swot", titulo: "Análise SWOT e SWOT cruzada", lider: "Consultor de Estratégia", apoio: "Marketing, CFO",
+    uso: "Forças e fraquezas são <b>internas</b> (vocês controlam). Oportunidades e ameaças são <b>externas</b> (o mercado decide). Depois cruze os quadrantes para virar estratégia.",
+    blocks: [
+      { type: "grid", cols: 2, title: "SWOT", cells: [
+        { k: "forcas", label: "Forças", sub: "interno · ajuda", tone: "s" },
+        { k: "fraquezas", label: "Fraquezas", sub: "interno · atrapalha", tone: "w" },
+        { k: "oportunidades", label: "Oportunidades", sub: "externo · ajuda", tone: "o" },
+        { k: "ameacas", label: "Ameaças", sub: "externo · atrapalha", tone: "t" } ] },
+      { type: "grid", cols: 2, title: "SWOT cruzada (matriz TOWS)", hint: "Cada quadrante vira uma linha de ação. Leve as melhores para o Plano de Ação (Fase 8).", cells: [
+        { k: "so", label: "FO · Atacar", sub: "usar forças para capturar oportunidades", tone: "s" },
+        { k: "wo", label: "DO · Reforçar", sub: "corrigir fraquezas para aproveitar oportunidades", tone: "o" },
+        { k: "st", label: "FA · Defender", sub: "usar forças para neutralizar ameaças", tone: "w" },
+        { k: "wt", label: "DA · Evitar", sub: "reduzir exposição onde fraqueza encontra ameaça", tone: "t" } ] }
+    ]
+  },
+  { id: "s1_pestel", titulo: "Análise PESTEL", lider: "Consultor de Estratégia", apoio: "Tributário, Compliance",
+    uso: "Fatores do macroambiente: Político, Econômico, Social, Tecnológico, Ambiental e Legal. Marque se cada um é oportunidade ou ameaça e qual a resposta.",
+    blocks: [{ type: "table", k: "fatores", add: "Adicionar fator", cols: [
+      { k: "fator", label: "Dimensão", type: "select", options: ["", "Político", "Econômico", "Social", "Tecnológico", "Ambiental", "Legal"], w: 9 },
+      { k: "tendencia", label: "Tendência / fato", type: "long", w: 18 },
+      { k: "efeito", label: "Efeito", type: "select", options: ["", "Oportunidade", "Ameaça", "Neutro"], w: 8 },
+      { k: "impacto", label: "Impacto", type: "select", options: ["", "Alto", "Médio", "Baixo"], w: 6 },
+      { k: "resposta", label: "Nossa resposta", type: "long", w: 16 }
+    ]}]
+  },
+  { id: "s1_porter", titulo: "Cinco Forças de Porter", lider: "Consultor de Estratégia", apoio: "Comercial",
+    uso: "Dê nota de 1 (fraca) a 5 (muito forte) para cada força. Quanto mais fortes as forças, menos atrativo o mercado e mais importante a diferenciação.",
+    blocks: [
+      { type: "table", k: "forcas", fixed: true, seedRows: [
+        { forca: "Rivalidade entre concorrentes" }, { forca: "Ameaça de novos entrantes" },
+        { forca: "Poder de barganha dos clientes" }, { forca: "Poder de barganha dos fornecedores" },
+        { forca: "Ameaça de substitutos" } ],
+        cols: [
+        { k: "forca", label: "Força", type: "lock", w: 13 },
+        { k: "intensidade", label: "Intensidade", type: "score", w: 6 },
+        { k: "nivel", label: "Leitura", type: "calc", w: 7, fn: r => { const v = num(r.intensidade); if (!v) return { text: "—" }; return v >= 4 ? { pill: "Alta", tone: "bad" } : v === 3 ? { pill: "Média", tone: "warn" } : { pill: "Baixa", tone: "ok" }; } },
+        { k: "evidencia", label: "Evidência", type: "long", w: 18 },
+        { k: "implicacao", label: "O que fazemos a respeito", type: "long", w: 16 }
+      ]},
+      { type: "custom", name: "porterSummary" }
+    ]
+  },
+  { id: "s1_concorrencia", titulo: "Matriz de concorrentes", lider: "Consultor de Estratégia", apoio: "Marketing, Comercial",
+    uso: "Inclua concorrentes diretos, softwares que resolvem parte do problema e a alternativa \"o cliente faz em casa\". A última coluna é a que importa: a lacuna que vocês ocupam.",
+    blocks: [{ type: "table", k: "concorrentes", add: "Adicionar concorrente", cols: [
+      { k: "nome", label: "Concorrente", type: "text", w: 10 },
+      { k: "tipo", label: "Tipo", type: "select", options: ["", "Software / SaaS", "Implementação / consultoria", "Agência", "Plataforma / marketplace", "Fornecedor do próprio setor", "Cliente faz em casa"], w: 10 },
+      { k: "oferta", label: "O que faz", type: "long", w: 14 },
+      { k: "preco", label: "Preço", type: "text", w: 8 },
+      { k: "forte", label: "Ponto forte", type: "long", w: 12 },
+      { k: "lacuna", label: "Lacuna para nós", type: "long", w: 14 }
+    ]}]
+  },
+  { id: "s1_nichos", titulo: "Matriz de priorização de nichos", lider: "Consultor de Estratégia", apoio: "CFO, Comercial",
+    uso: "Matriz de decisão ponderada. Nota de 1 a 5 em cada critério (5 = melhor para nós). Em <b>Espaço competitivo</b>, 5 significa pouca concorrência. O total vai de 1 a 5.",
+    blocks: [{ type: "table", k: "nichos", add: "Adicionar nicho", cols: [
+      { k: "nicho", label: "Nicho", type: "text", w: 11 },
+      { k: "dor", label: "Dor", weight: NICHO_W.dor, type: "score", w: 5 },
+      { k: "pagar", label: "Disposição a pagar", weight: NICHO_W.pagar, type: "score", w: 5 },
+      { k: "canal", label: "Acesso / canal", weight: NICHO_W.canal, type: "score", w: 5 },
+      { k: "concorrencia", label: "Espaço competitivo", weight: NICHO_W.concorrencia, type: "score", w: 5 },
+      { k: "tecnica", label: "Facilidade técnica", weight: NICHO_W.tecnica, type: "score", w: 5 },
+      { k: "timing", label: "Urgência / timing", weight: NICHO_W.timing, type: "score", w: 5 },
+      { k: "total", label: "Total ponderado", type: "calc", w: 9, fn: (r, rows) => {
+          const t = nichoScore(r); if (t === null) return { text: "—" };
+          const best = Math.max(...rows.map(nichoScore).filter(x => x !== null));
+          return { meter: t / 5, text: t.toFixed(2).replace(".", ","), tone: t === best ? "ok" : "" }; } },
+      { k: "obs", label: "Observação", type: "long", w: 14 }
+    ]}]
+  },
+  { id: "s1_persona", titulo: "Perfil de cliente ideal (ICP) e persona", lider: "Marketing e Branding", apoio: "Vendas",
+    uso: "ICP é a empresa ideal; persona é a pessoa que decide dentro dela. Escreva com as palavras que o cliente usa.",
+    blocks: [{ type: "fields", items: [
+      { k: "segmento", label: "Segmento e porte da empresa", rows: 2 },
+      { k: "decisor", label: "Quem decide a compra (cargo, perfil)", rows: 2 },
+      { k: "dores", label: "Dores principais", rows: 3 },
+      { k: "gatilhos", label: "Gatilhos de compra (o que faz agir agora)", rows: 3 },
+      { k: "objecoes", label: "Objeções mais comuns", rows: 3 },
+      { k: "sucesso", label: "Como ele mede sucesso", rows: 2 },
+      { k: "onde", label: "Onde encontrá-lo (canais, eventos, associações)", rows: 2 },
+      { k: "foraicp", label: "Quem NÃO é cliente (anti-ICP)", rows: 2 }
+    ]}]
+  },
+  { id: "s1_metas", titulo: "Metas de 1 a 3 anos", lider: "Consultor de Estratégia", apoio: "Gestão Empresarial, CFO",
+    uso: "Poucas metas, todas mensuráveis. Os OKRs trimestrais da Fase 8 descem daqui.",
+    blocks: [{ type: "table", k: "metas", add: "Adicionar meta", cols: [
+      { k: "horizonte", label: "Horizonte", type: "select", options: ["", "6 meses", "1 ano", "2 anos", "3 anos"], w: 7 },
+      { k: "meta", label: "Meta", type: "long", w: 18 },
+      { k: "indicador", label: "Indicador", type: "text", w: 11 },
+      { k: "alvo", label: "Valor-alvo", type: "text", w: 8 }
+    ]}]
+  }
+]},
+{ n: 2, nome: "Viabilidade financeira", lider: "CFO", apoio: "Tributário, Comercial",
+  objetivo: "Quanto custa começar, quanto custa manter, quanto cobrar e quantos clientes pagam a operação.",
+  secs: [
+  { id: "s2_invest", titulo: "Investimento inicial", lider: "CFO", apoio: "Contador",
+    uso: "Tudo o que sai do caixa antes do primeiro cliente pagar. Inclua capital de giro para pelo menos 3 meses de custos fixos.",
+    blocks: [{ type: "table", k: "itens", add: "Adicionar item", cols: [
+      { k: "item", label: "Item", type: "text", w: 16 },
+      { k: "categoria", label: "Categoria", type: "select", options: ["", "Formalização", "Tecnologia", "Marca e marketing", "Equipamentos", "Capital de giro", "Outros"], w: 10 },
+      { k: "valor", label: "Valor R$", type: "num", w: 8 }
+    ], footer: { sum: { valor: "money" } } }]
+  },
+  { id: "s2_custos", titulo: "Custos fixos mensais", lider: "CFO", apoio: "Contador, Tecnologia",
+    uso: "Inclua o pró-labore dos sócios. Ele entra no cálculo do Fator R (Fase 3).",
+    blocks: [{ type: "table", k: "fixos", add: "Adicionar custo", cols: [
+      { k: "item", label: "Item", type: "text", w: 16 },
+      { k: "categoria", label: "Categoria", type: "select", options: ["", "Pró-labore e pessoas", "Ferramentas e software", "Contabilidade e jurídico", "Marketing", "Estrutura", "Outros"], w: 11 },
+      { k: "valor", label: "Valor R$/mês", type: "num", w: 8 }
+    ], footer: { sum: { valor: "money" } } }]
+  },
+  { id: "s2_preco", titulo: "Precificação por oferta", lider: "CFO", apoio: "Comercial, Tributário",
+    uso: "Margem de contribuição é o que sobra da mensalidade depois dos custos que crescem com cada cliente (mensagens de WhatsApp, chamadas de API de IA, hospedagem).",
+    blocks: [{ type: "table", k: "ofertas", add: "Adicionar oferta", cols: [
+      { k: "oferta", label: "Oferta", type: "text", w: 12 },
+      { k: "nicho", label: "Nicho", type: "text", w: 9 },
+      { k: "implantacao", label: "Implantação R$", type: "num", w: 7 },
+      { k: "mensal", label: "Mensalidade R$", type: "num", w: 7 },
+      { k: "cvar", label: "Custo variável R$/mês", type: "num", w: 7 },
+      { k: "mc", label: "Margem de contribuição", type: "calc", w: 10, fn: r => {
+          if (blank(r.mensal)) return { text: "—" };
+          const m = num(r.mensal) - num(r.cvar); const p = num(r.mensal) ? m / num(r.mensal) : 0;
+          return { text: brl(m) + " · " + pct(p), tone: p >= .7 ? "ok" : p >= .5 ? "warn" : "bad", pillWrap: true }; } }
+    ]}]
+  },
+  { id: "s2_pe", titulo: "Ponto de equilíbrio e payback", lider: "CFO", apoio: "Tributário",
+    uso: "Usa os custos fixos e o investimento das seções acima. Ajuste o ticket e a alíquota para ver quantos clientes pagam a operação.",
+    blocks: [{ type: "custom", name: "pe" }]
+  }
+]},
+{ n: 3, nome: "Formalização jurídica, contábil e tributária", lider: "Advogado Empresarial", apoio: "Contador, Tributário, Governança",
+  objetivo: "Natureza jurídica, regime tributário, abertura, contrato e acordo de sócios, marca.",
+  secs: [
+  { id: "s3_natureza", titulo: "Natureza jurídica", lider: "Advogado Empresarial", apoio: "Contador",
+    uso: "Comparativo de referência. Valide a decisão com contador (CRC) e advogado (OAB) antes de registrar.",
+    blocks: [
+      { type: "static", name: "natureza" },
+      { type: "fields", items: [
+        { k: "decisao", label: "Natureza escolhida e por quê", rows: 3 },
+        { k: "capital", label: "Capital social e forma de integralização", rows: 2 } ] }
+    ]
+  },
+  { id: "s3_regime", titulo: "Regime tributário e Fator R", lider: "Especialista Tributário", apoio: "Contador, CFO",
+    uso: "Preencha receita e folha projetadas para 12 meses. As alíquotas efetivas vêm da simulação do contador; o caderno calcula o imposto anual de cada regime.",
+    blocks: [
+      { type: "custom", name: "fatorR" },
+      { type: "table", k: "regimes", fixed: true, seedRows: [
+        { regime: "Simples Nacional · Anexo III" }, { regime: "Simples Nacional · Anexo V" }, { regime: "Lucro Presumido" } ],
+        cols: [
+        { k: "regime", label: "Regime", type: "lock", w: 13 },
+        { k: "aliquota", label: "Alíquota efetiva %", type: "num", w: 7 },
+        { k: "imposto", label: "Imposto em 12 meses", type: "calc", w: 9, fn: (r, rows, ctx) => {
+            if (blank(r.aliquota) || blank(ctx.v.receita12)) return { text: "—" };
+            const v = num(ctx.v.receita12) * num(r.aliquota) / 100;
+            const all = rows.filter(x => !blank(x.aliquota)).map(x => num(ctx.v.receita12) * num(x.aliquota) / 100);
+            return { text: brl(v), tone: all.length > 1 && v === Math.min(...all) ? "ok" : "" }; } },
+        { k: "obs", label: "Observações (obrigações, riscos)", type: "long", w: 18 }
+      ]},
+      { type: "fields", items: [
+        { k: "cnaes", label: "CNAEs principal e secundários", rows: 2 },
+        { k: "decisao", label: "Regime escolhido e justificativa", rows: 3 } ] },
+      { type: "note", tone: "warn", text: "Reforma tributária: a transição da CBS e do IBS começou em 2026. Pergunte ao contador se vale, a partir de 2027, recolher CBS/IBS fora do Simples para que clientes do regime regular aproveitem crédito. Confira prazos e regras na fonte oficial." }
+    ]
+  },
+  { id: "s3_abertura", titulo: "Checklist de abertura", lider: "Contador", apoio: "Advogado Empresarial",
+    uso: "Na ordem em que costuma acontecer. Marque conforme conclui.",
+    blocks: [{ type: "checklist", items: [
+      ["cnae", "CNAEs definidos e validados com o contador"],
+      ["viab", "Consulta de viabilidade (nome e endereço) na prefeitura / Junta"],
+      ["contrato", "Contrato social redigido e revisado"],
+      ["acordo", "Acordo de sócios assinado"],
+      ["junta", "Registro na Junta Comercial"],
+      ["cnpj", "CNPJ emitido"],
+      ["im", "Inscrição municipal e alvará de funcionamento"],
+      ["simples", "Opção pelo Simples Nacional (se for o regime escolhido) dentro do prazo"],
+      ["certificado", "Certificado digital da empresa"],
+      ["banco", "Conta bancária PJ"],
+      ["nfse", "Emissor de NFS-e configurado (padrão nacional)"],
+      ["inpi", "Busca de anterioridade e pedido de marca no INPI"],
+      ["contratoPadrao", "Modelo de contrato de prestação de serviço com SLA"],
+      ["operador", "Termo de operador de dados (LGPD) para clientes"],
+      ["prolabore", "Pró-labore definido e folha configurada"]
+    ]}]
+  },
+  { id: "s3_acordo", titulo: "Acordo de sócios", lider: "Advogado Empresarial", apoio: "Governança Corporativa",
+    uso: "As cláusulas que mais geram conflito em sociedades pequenas. Registre a decisão de cada uma antes de ir ao advogado.",
+    blocks: [{ type: "table", k: "clausulas", fixed: true, add: "Adicionar cláusula", seedRows: [
+      { clausula: "Dedicação mínima de cada sócio" }, { clausula: "Vesting das quotas" },
+      { clausula: "Saída de sócio (good leaver / bad leaver)" }, { clausula: "Critério de valuation para compra de quotas" },
+      { clausula: "Direito de preferência" }, { clausula: "Tag along e drag along" },
+      { clausula: "Não concorrência e não aliciamento" }, { clausula: "Decisões que exigem unanimidade" },
+      { clausula: "Pró-labore e distribuição de lucros" }, { clausula: "Propriedade intelectual (código, fluxos, marca)" },
+      { clausula: "Resolução de impasse (deadlock)" } ],
+      cols: [
+      { k: "clausula", label: "Cláusula", type: "lock", w: 14 },
+      { k: "decisao", label: "O que foi decidido", type: "long", w: 22 },
+      { k: "status", label: "Status", type: "select", options: ["", "A definir", "Em discussão", "Acordado"], w: 8 }
+    ]}]
+  }
+]},
+{ n: 4, nome: "Organização e pessoas", lider: "Estrutura Organizacional", apoio: "RH, Desenvolvimento Organizacional",
+  objetivo: "Quem faz o quê, quem decide, quando contratar e que cultura vocês querem desde o primeiro dia.",
+  secs: [
+  { id: "s4_papeis", titulo: "Papéis e responsabilidades", lider: "Estrutura Organizacional", apoio: "Governança",
+    uso: "Em empresa pequena uma pessoa acumula vários papéis. Liste os papéis, não as pessoas, e depois atribua.",
+    blocks: [{ type: "table", k: "papeis", add: "Adicionar papel", cols: [
+      { k: "papel", label: "Papel", type: "text", w: 11 },
+      { k: "responsavel", label: "Quem ocupa", type: "text", w: 9 },
+      { k: "resp", label: "Responsabilidades", type: "long", w: 20 },
+      { k: "alcada", label: "Decide sozinho até", type: "text", w: 10 }
+    ]}]
+  },
+  { id: "s4_raci", titulo: "Matriz RACI", lider: "Estrutura Organizacional", apoio: "Gestão de Projetos",
+    uso: "<b>R</b> executa · <b>A</b> responde pelo resultado (só um por linha) · <b>C</b> é consultado · <b>I</b> é informado. Renomeie as colunas com as pessoas.",
+    blocks: [
+      { type: "names", keys: ["n1", "n2", "n3", "n4"], defaults: ["Sócio 1", "Sócio 2", "Contador", "Freelancer"] },
+      { type: "table", k: "atividades", add: "Adicionar atividade", seedRows: [
+        { atividade: "Prospectar e fechar contratos" }, { atividade: "Diagnóstico e proposta técnica" },
+        { atividade: "Implantar os fluxos de automação" }, { atividade: "Suporte e manutenção" },
+        { atividade: "Financeiro e cobrança" }, { atividade: "Obrigações fiscais" }, { atividade: "Marketing e conteúdo" } ],
+        cols: [
+        { k: "atividade", label: "Atividade", type: "text", w: 16 },
+        { k: "p1", labelFrom: "n1", type: "select", options: ["", "R", "A", "C", "I", "A/R"], w: 6 },
+        { k: "p2", labelFrom: "n2", type: "select", options: ["", "R", "A", "C", "I", "A/R"], w: 6 },
+        { k: "p3", labelFrom: "n3", type: "select", options: ["", "R", "A", "C", "I", "A/R"], w: 6 },
+        { k: "p4", labelFrom: "n4", type: "select", options: ["", "R", "A", "C", "I", "A/R"], w: 6 }
+      ]},
+      { type: "custom", name: "raciCheck" }
+    ]
+  },
+  { id: "s4_contratacao", titulo: "Plano de contratação", lider: "Recursos Humanos", apoio: "CFO, Processos",
+    uso: "Contrate por gatilho (volume, receita, gargalo), não por data. Custo total CLT costuma ficar bem acima do salário bruto; peça a conta ao contador.",
+    blocks: [
+      { type: "table", k: "vagas", add: "Adicionar função", cols: [
+        { k: "funcao", label: "Função", type: "text", w: 11 },
+        { k: "gatilho", label: "Gatilho para contratar", type: "long", w: 16 },
+        { k: "modelo", label: "Modelo", type: "select", options: ["", "CLT", "Sócio", "PJ (sem subordinação)", "Estágio", "Freelancer por projeto"], w: 10 },
+        { k: "custo", label: "Custo total R$/mês", type: "num", w: 8 },
+        { k: "obs", label: "Observação", type: "long", w: 12 }
+      ], footer: { sum: { custo: "money" } } },
+      { type: "note", tone: "warn", text: "PJ com horário fixo, subordinação e pessoalidade configura vínculo de emprego (CLT). Se a função exige isso, contrate como CLT." }
+    ]
+  },
+  { id: "s4_cultura", titulo: "Cultura e valores", lider: "Desenvolvimento Organizacional", apoio: "—",
+    uso: "Valores só valem se viram comportamento observável. Escreva o que se faz e o que não se aceita.",
+    blocks: [{ type: "fields", items: [
+      { k: "proposito", label: "Propósito (por que existimos)", rows: 2 },
+      { k: "valores", label: "Valores (3 a 5)", rows: 3 },
+      { k: "comportamentos", label: "Comportamentos esperados", rows: 3 },
+      { k: "naoaceitos", label: "O que não aceitamos", rows: 3 },
+      { k: "rituais", label: "Rituais de equipe", rows: 2 }
+    ]}]
+  }
+]},
+{ n: 5, nome: "Processos, operação e tecnologia", lider: "Processos e Operações", apoio: "Tecnologia, IA, Logística, BI",
+  objetivo: "Mapear o processo central, escolher sistemas e priorizar automação e IA pelo retorno.",
+  secs: [
+  { id: "s5_sipoc", titulo: "SIPOC do processo central", lider: "Processos e Operações", apoio: "BI",
+    uso: "Fornecedores → Entradas → Processo → Saídas → Clientes. Comece pelo processo que gera receita (ex.: da assinatura do contrato ao fluxo rodando no cliente).",
+    blocks: [
+      { type: "fields", items: [{ k: "processo", label: "Processo mapeado" }] },
+      { type: "grid", cols: 5, cells: [
+        { k: "s", label: "Fornecedores", sub: "S" }, { k: "i", label: "Entradas", sub: "I" },
+        { k: "p", label: "Processo (5–7 passos)", sub: "P" }, { k: "o", label: "Saídas", sub: "O" }, { k: "c", label: "Clientes", sub: "C" } ] }
+    ]
+  },
+  { id: "s5_sistemas", titulo: "Mapa de sistemas", lider: "Tecnologia e Automação", apoio: "Contador, BI",
+    uso: "Uma ferramenta por função. Registre com o que cada uma se integra para evitar retrabalho manual.",
+    blocks: [{ type: "table", k: "sistemas", add: "Adicionar sistema", cols: [
+      { k: "funcao", label: "Função", type: "text", w: 11 },
+      { k: "ferramenta", label: "Ferramenta", type: "text", w: 10 },
+      { k: "custo", label: "Custo R$/mês", type: "num", w: 7 },
+      { k: "integra", label: "Integra com", type: "text", w: 12 },
+      { k: "status", label: "Status", type: "select", options: ["", "Em uso", "Avaliando", "Planejado", "Descartado"], w: 8 }
+    ], footer: { sum: { custo: "money" } } }]
+  },
+  { id: "s5_automacao", titulo: "Matriz impacto × esforço (automação e IA)", lider: "Inteligência Artificial", apoio: "Tecnologia, Processos",
+    uso: "Vale para automações internas e para as ofertas aos clientes. Notas de 1 a 5. Comece pelos <b>ganhos rápidos</b>.",
+    blocks: [
+      { type: "table", k: "iniciativas", add: "Adicionar iniciativa", cols: [
+        { k: "iniciativa", label: "Iniciativa", type: "long", w: 16 },
+        { k: "tipo", label: "Tipo", type: "select", options: ["", "Automação", "IA", "Integração", "Dados / BI"], w: 8 },
+        { k: "impacto", label: "Impacto", type: "score", w: 5 },
+        { k: "esforco", label: "Esforço", type: "score", w: 5 },
+        { k: "quad", label: "Quadrante", type: "calc", w: 10, fn: r => { const q = ieQuad(r); return q ? { pill: q.nome, tone: q.tone } : { text: "—" }; } },
+        { k: "controle", label: "Controle humano / risco", type: "long", w: 13 }
+      ]},
+      { type: "custom", name: "ieMatrix" }
+    ]
+  }
+]},
+{ n: 6, nome: "Mercado e receita", lider: "Consultor Comercial", apoio: "Marketing, Vendas, BI",
+  objetivo: "Como a marca se posiciona, em quais canais aparece e como um contato vira contrato.",
+  secs: [
+  { id: "s6_posicionamento", titulo: "Declaração de posicionamento", lider: "Marketing e Branding", apoio: "Comercial",
+    uso: "Preencha os campos; a frase se monta sozinha. Se ela não couber num slide, está longa demais.",
+    blocks: [
+      { type: "fields", items: [
+        { k: "para", label: "Para (público)" }, { k: "que", label: "Que (dor ou necessidade)" },
+        { k: "marca", label: "A marca" }, { k: "categoria", label: "É (categoria)" },
+        { k: "beneficio", label: "Que (benefício principal)" }, { k: "diferente", label: "Diferente de (alternativa)" },
+        { k: "porque", label: "Porque (prova)" } ] },
+      { type: "custom", name: "posSentence" }
+    ]
+  },
+  { id: "s6_canais", titulo: "Matriz de canais de aquisição", lider: "Consultor Comercial", apoio: "Marketing",
+    uso: "Pontuação = alcance + 2 × aderência ao ICP − esforço. A aderência pesa mais porque canal com público errado custa caro.",
+    blocks: [{ type: "table", k: "canais", add: "Adicionar canal", cols: [
+      { k: "canal", label: "Canal", type: "text", w: 12 },
+      { k: "custo", label: "Custo", type: "select", options: ["", "Baixo", "Médio", "Alto"], w: 6 },
+      { k: "alcance", label: "Alcance", type: "score", w: 5 },
+      { k: "fit", label: "Aderência ao ICP", type: "score", w: 5 },
+      { k: "esforco", label: "Esforço", type: "score", w: 5 },
+      { k: "pont", label: "Pontuação", type: "calc", w: 7, fn: (r, rows) => {
+          const f = x => (blank(x.alcance) || blank(x.fit) || blank(x.esforco)) ? null : num(x.alcance) + 2 * num(x.fit) - num(x.esforco);
+          const v = f(r); if (v === null) return { text: "—" };
+          const best = Math.max(...rows.map(f).filter(x => x !== null));
+          return { pill: String(v), tone: v === best ? "ok" : v >= 8 ? "acc" : "" }; } },
+      { k: "obs", label: "Como usar", type: "long", w: 14 }
+    ]}]
+  },
+  { id: "s6_funil", titulo: "Funil de vendas", lider: "Especialista em Vendas", apoio: "BI",
+    uso: "Informe os leads por mês e a conversão de cada etapa em relação à anterior. O volume de cada etapa é calculado.",
+    blocks: [
+      { type: "fields", items: [{ k: "leads", label: "Leads por mês (topo do funil)", type: "number" }] },
+      { type: "table", k: "etapas", add: "Adicionar etapa", seedRows: [
+        { etapa: "Lead" }, { etapa: "Conversa qualificada" }, { etapa: "Diagnóstico realizado" }, { etapa: "Proposta enviada" }, { etapa: "Cliente fechado" } ],
+        cols: [
+        { k: "etapa", label: "Etapa", type: "text", w: 11 },
+        { k: "criterio", label: "Critério para entrar na etapa", type: "long", w: 16 },
+        { k: "taxa", label: "Conversão %", type: "num", w: 6 },
+        { k: "volume", label: "Volume/mês", type: "calc", w: 7, fn: (r, rows, ctx) => {
+            if (blank(ctx.v.leads)) return { text: "—" };
+            let v = num(ctx.v.leads); const i = rows.indexOf(r);
+            for (let j = 1; j <= i; j++) { if (blank(rows[j].taxa)) return { text: "—" }; v *= num(rows[j].taxa) / 100; }
+            return { text: v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) }; } }
+      ]}
+    ]
+  }
+]},
+{ n: 7, nome: "Governança, compliance e riscos", lider: "Governança Corporativa", apoio: "Compliance, Advogado, Contador",
+  objetivo: "Quem decide o quê, que riscos existem e quais controles mínimos protegem a empresa e os clientes.",
+  secs: [
+  { id: "s7_riscos", titulo: "Matriz de riscos", lider: "Compliance e Gestão de Riscos", apoio: "Advogado, CFO",
+    uso: "Probabilidade e impacto de 1 a 5. Nível = P × I. Acima de 15 exige ação imediata; de 10 a 15, plano com dono e prazo.",
+    blocks: [
+      { type: "table", k: "riscos", add: "Adicionar risco", cols: [
+        { k: "risco", label: "Risco", type: "long", w: 16 },
+        { k: "categoria", label: "Categoria", type: "select", options: ["", "Legal", "LGPD", "Fiscal", "Trabalhista", "Comercial", "Operacional", "Tecnológico", "Financeiro", "Sócios"], w: 9 },
+        { k: "prob", label: "Prob.", type: "score", w: 5 },
+        { k: "imp", label: "Impacto", type: "score", w: 5 },
+        { k: "nivel", label: "Nível", type: "calc", w: 6, fn: r => { const v = riskScore(r); if (v === null) return { text: "—" }; return { pill: String(v), tone: riskTone(v) }; } },
+        { k: "resposta", label: "Resposta", type: "select", options: ["", "Evitar", "Mitigar", "Transferir", "Aceitar"], w: 7 },
+        { k: "acao", label: "Ação / controle", type: "long", w: 14 },
+        { k: "dono", label: "Dono", type: "text", w: 7 }
+      ]},
+      { type: "custom", name: "heat" }
+    ]
+  },
+  { id: "s7_alcadas", titulo: "Alçadas de decisão", lider: "Governança Corporativa", apoio: "CFO",
+    uso: "Define até onde cada um decide sozinho. Evita tanto o gargalo quanto a surpresa entre sócios.",
+    blocks: [{ type: "table", k: "alcadas", add: "Adicionar decisão", seedRows: [
+      { decisao: "Despesa não prevista no orçamento" }, { decisao: "Desconto comercial" }, { decisao: "Contratação de pessoa" },
+      { decisao: "Novo fornecedor ou ferramenta recorrente" }, { decisao: "Entrada de novo sócio ou investidor" } ],
+      cols: [
+      { k: "decisao", label: "Decisão", type: "text", w: 15 },
+      { k: "limite", label: "Limite", type: "text", w: 9 },
+      { k: "quem", label: "Quem decide", type: "text", w: 10 },
+      { k: "consulta", label: "Quem é consultado", type: "text", w: 10 }
+    ]}]
+  },
+  { id: "s7_lgpd", titulo: "Checklist LGPD e compliance", lider: "Compliance e Gestão de Riscos", apoio: "Advogado",
+    uso: "Controles mínimos para quem opera dados de clientes dos clientes (fiscais, de saúde, financeiros).",
+    blocks: [{ type: "checklist", items: [
+      ["inventario", "Inventário dos dados pessoais tratados, por cliente"],
+      ["base", "Base legal definida para cada tratamento"],
+      ["operador", "Contrato ou termo de operador de dados assinado com cada cliente"],
+      ["politica", "Política de privacidade publicada"],
+      ["encarregado", "Encarregado (DPO) indicado ou dispensa avaliada"],
+      ["acesso", "Controle de acesso individual e senhas fortes / 2FA"],
+      ["logs", "Registro de acessos e das mensagens automáticas enviadas"],
+      ["treino", "Regra escrita: dados de clientes não treinam modelos de IA"],
+      ["minimizacao", "Minimização de dados sensíveis no WhatsApp"],
+      ["incidente", "Plano de resposta a incidentes"],
+      ["retencao", "Prazos de retenção e descarte definidos"],
+      ["humano", "Revisão humana para saídas de IA com efeito para o cliente"],
+      ["sla", "Contrato com SLA e limite de responsabilidade"],
+      ["setorial", "Normas setoriais do nicho mapeadas (ex.: CFO 196/2019 para odontologia, CDC para cobrança)"]
+    ]}]
+  }
+]},
+{ n: 8, nome: "Execução e acompanhamento", lider: "Gestão de Projetos", apoio: "Gestão Empresarial, BI",
+  objetivo: "O plano vivo: ações com dono e prazo, prioridades, metas trimestrais e os ritos que mantêm tudo andando.",
+  secs: [
+  { id: "s8_plano", titulo: "Plano de Ação de Estruturação", lider: "Gestão de Projetos", apoio: "Todos",
+    uso: "IDs no padrão <b>F[fase]-[número]</b> (ex.: F3-02), nunca reaproveitados. Nada sai do plano sem ser concluído ou descartado de forma explícita.",
+    blocks: [
+      { type: "custom", name: "planSummary" },
+      { type: "table", k: "acoes", add: "Adicionar ação", cols: [
+        { k: "codigo", label: "ID", type: "text", w: 5, mono: true },
+        { k: "acao", label: "Ação", type: "long", w: 16 },
+        { k: "resp", label: "Responsável", type: "text", w: 9 },
+        { k: "apoio", label: "Apoio", type: "text", w: 8 },
+        { k: "prazo", label: "Prazo", type: "date", w: 8 },
+        { k: "depende", label: "Depende de", type: "text", w: 6 },
+        { k: "entregavel", label: "Entregável", type: "text", w: 10 },
+        { k: "medir", label: "Como medir", type: "text", w: 10 },
+        { k: "status", label: "Status", type: "select", options: [""].concat(STATUS), w: 9 }
+      ]}
+    ]
+  },
+  { id: "s8_gut", titulo: "Matriz GUT de priorização", lider: "Gestão de Projetos", apoio: "Gestão Empresarial",
+    uso: "<b>G</b>ravidade, <b>U</b>rgência e <b>T</b>endência de 1 a 5. Prioridade = G × U × T (máximo 125). Use para ordenar problemas e pendências.",
+    blocks: [{ type: "table", k: "problemas", add: "Adicionar problema", cols: [
+      { k: "problema", label: "Problema / pendência", type: "long", w: 18 },
+      { k: "g", label: "G", type: "score", w: 4 },
+      { k: "u", label: "U", type: "score", w: 4 },
+      { k: "t", label: "T", type: "score", w: 4 },
+      { k: "gut", label: "Prioridade", type: "calc", w: 8, fn: (r, rows) => {
+          const f = x => (blank(x.g) || blank(x.u) || blank(x.t)) ? null : num(x.g) * num(x.u) * num(x.t);
+          const v = f(r); if (v === null) return { text: "—" };
+          const ord = rows.map(f).filter(x => x !== null).sort((a, b) => b - a);
+          const rank = ord.indexOf(v) + 1;
+          return { pill: v + " · " + rank + "º", tone: v >= 64 ? "bad" : v >= 27 ? "warn" : "" }; } }
+    ]}]
+  },
+  { id: "s8_okr", titulo: "OKRs do trimestre", lider: "Gestão Empresarial", apoio: "BI",
+    uso: "Objetivo qualitativo, resultados-chave numéricos. Progresso = (atual − base) ÷ (meta − base).",
+    blocks: [{ type: "table", k: "krs", add: "Adicionar resultado-chave", cols: [
+      { k: "objetivo", label: "Objetivo", type: "long", w: 13 },
+      { k: "kr", label: "Resultado-chave", type: "long", w: 15 },
+      { k: "base", label: "Base", type: "num", w: 5 },
+      { k: "meta", label: "Meta", type: "num", w: 5 },
+      { k: "atual", label: "Atual", type: "num", w: 5 },
+      { k: "prog", label: "Progresso", type: "calc", w: 9, fn: r => {
+          if (blank(r.meta) || blank(r.atual)) return { text: "—" };
+          const b = num(r.base), m = num(r.meta), a = num(r.atual); if (m === b) return { text: "—" };
+          const p = Math.max(0, Math.min(1.5, (a - b) / (m - b)));
+          return { meter: Math.min(p, 1), text: pct(p), tone: p >= .7 ? "ok" : p >= .4 ? "warn" : "bad" }; } }
+    ]}]
+  },
+  { id: "s8_kpis", titulo: "Painel de indicadores do dono", lider: "Analista de BI", apoio: "Gestão Empresarial",
+    uso: "Poucos indicadores, cada um com fórmula e fonte. Se não há fonte, o indicador ainda não existe.",
+    blocks: [{ type: "table", k: "kpis", add: "Adicionar indicador", seedRows: [
+      { indicador: "Receita recorrente mensal (MRR)" }, { indicador: "Novos clientes no mês" }, { indicador: "Churn (cancelamentos)" },
+      { indicador: "Caixa disponível em meses de custo fixo" }, { indicador: "ROI comprovado por cliente (linha de base × atual)" } ],
+      cols: [
+      { k: "indicador", label: "Indicador", type: "text", w: 14 },
+      { k: "formula", label: "Fórmula", type: "text", w: 13 },
+      { k: "fonte", label: "Fonte do dado", type: "text", w: 10 },
+      { k: "freq", label: "Frequência", type: "select", options: ["", "Semanal", "Mensal", "Trimestral"], w: 7 },
+      { k: "meta", label: "Meta", type: "text", w: 7 }
+    ]}]
+  },
+  { id: "s8_ritos", titulo: "Ritos de gestão", lider: "Gestão Empresarial", apoio: "Governança",
+    uso: "A rotina que revisa o plano. Combine com o comando <b>/status</b> e <b>/revisar</b> da consultoria.",
+    blocks: [{ type: "table", k: "ritos", add: "Adicionar rito", seedRows: [
+      { rito: "Check-in semanal de sócios", freq: "Semanal" }, { rito: "Revisão mensal de resultados e caixa", freq: "Mensal" },
+      { rito: "Revisão trimestral do plano e dos OKRs", freq: "Trimestral" } ],
+      cols: [
+      { k: "rito", label: "Rito", type: "text", w: 13 },
+      { k: "freq", label: "Frequência", type: "select", options: ["", "Semanal", "Quinzenal", "Mensal", "Trimestral"], w: 7 },
+      { k: "duracao", label: "Duração", type: "text", w: 6 },
+      { k: "quem", label: "Participantes", type: "text", w: 10 },
+      { k: "pauta", label: "Pauta fixa", type: "long", w: 16 }
+    ]}]
+  }
+]}
+];
+
+/* ---------- frente de marca (transversal: liga as fases 1 e 6) ---------- */
+const FONTS = ["IBM Plex Sans", "Inter", "Manrope", "Plus Jakarta Sans", "DM Sans", "Sora", "Outfit", "Space Grotesk", "Work Sans", "Archivo", "Poppins", "Montserrat", "Fraunces", "Playfair Display", "Lora", "Source Serif 4"];
+const ARQ = [["Inocente", "Otimismo, simplicidade, pureza"], ["Explorador", "Liberdade, descoberta, autonomia"], ["Sábio", "Conhecimento, análise, clareza"], ["Herói", "Superação, desempenho, coragem"], ["Fora da lei", "Ruptura, quebra de regras"], ["Mago", "Transformação: faz o difícil parecer fácil"], ["Cara comum", "Pertencimento, proximidade, sem pretensão"], ["Amante", "Prazer, estética, intimidade"], ["Bobo da corte", "Humor, leveza, irreverência"], ["Cuidador", "Proteção, serviço, acolhimento"], ["Criador", "Inovação, originalidade, expressão"], ["Governante", "Controle, ordem, segurança, liderança"]];
+const PERS = [["Formal", "Descontraída"], ["Técnica", "Acessível"], ["Séria", "Bem-humorada"], ["Tradicional", "Inovadora"], ["Institucional", "Próxima"], ["Discreta", "Ousada"]];
+const CB = [["Saliência", "Lembram de vocês quando pensam em automação?"], ["Desempenho", "O serviço entrega o que promete: prazo, retorno, suporte?"], ["Imagem", "Que tipo de empresa usa; o que a marca significa?"], ["Julgamentos", "Qualidade, credibilidade, entrar na lista na hora da compra"], ["Sentimentos", "Segurança, confiança, orgulho de ter escolhido"], ["Ressonância", "O cliente renova, indica e defende a marca?"]];
+const PERSONA_F = [["nome", "Nome fictício", "ex.: Carla"], ["cargo", "Cargo", "ex.: sócia-diretora de escritório contábil"], ["empresa", "Empresa (porte e setor)", "ex.: 12 colaboradores, 150 clientes"], ["idade", "Idade", "ex.: 38"],
+  ["objetivos", "Objetivos", "ex.: crescer a carteira sem contratar na mesma proporção", 2], ["dores", "Dores", "ex.: cliente atrasa documentos; quem sai da equipe leva o processo junto", 2],
+  ["objecoes", "Objeções", "ex.: já pago o sistema contábil; não tenho tempo para implantar", 2], ["onde", "Onde se informa", "ex.: LinkedIn, grupos de contadores, eventos do setor"],
+  ["gatilho", "Gatilho de compra", "ex.: fechamento atrasado; saída de um funcionário", 2], ["frase", "Frase que essa pessoa diria", "ex.: \"Eu cresceria se não precisasse contratar a cada 20 clientes.\"", 2]];
+const CDEF = { c1: "#14325c", c2: "#1f7a63", c3: "#ff8a1f", c4: "#12161c", c5: "#f5f6f2" };
+const CPAPEL = [["c1", "Primária"], ["c2", "Secundária"], ["c3", "Acento"], ["c4", "Escuro (texto)"], ["c5", "Claro (fundo)"]];
+const ESTADO_NOME = { dominio: ["", "A verificar", "Livre", "Ocupado"], inpi: ["", "A verificar", "Sem conflito", "Conflito"], redes: ["", "A verificar", "Livres", "Ocupados"] };
+const nomeImpedido = r => [r.dominio, r.inpi, r.redes].some(x => /^(Ocupad|Conflito)/.test(x || ""));
+const nomeScore = r => ["mem", "pro", "ade"].some(k => blank(r[k])) ? null : num(r.mem) + num(r.pro) + num(r.ade);
+const segScore = r => ["tamanho", "dor", "pagar", "acesso"].some(k => blank(r[k])) ? null : num(r.tamanho) + num(r.dor) + num(r.pagar) + num(r.acesso);
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+
+const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Branding", apoio: "Estratégia, Comercial, Advogado",
+  objetivo: "Criar a marca e construir o valor dela: público, personas, posicionamento, personalidade, nome, identidade visual e indicadores de brand equity.",
+  preview: true,
+  secs: [
+  { id: "m_plataforma", titulo: "Plataforma de marca", lider: "Marketing e Branding", apoio: "Consultor de Estratégia",
+    uso: "O núcleo de onde tudo deriva: nome, visual, tom de voz e oferta precisam caber aqui.",
+    blocks: [
+      { type: "fields", items: [
+        { k: "essencia", label: "Essência (2 a 3 palavras)", placeholder: "ex.: eficiência com segurança" },
+        { k: "atributos", label: "Atributos que a marca precisa transmitir", placeholder: "ex.: segurança, retorno, inovação, modernidade" },
+        { k: "promessa", label: "Promessa de marca", rows: 2, hint: "O que o cliente pode sempre esperar de vocês" },
+        { k: "proposito", label: "Propósito", rows: 3, hint: "Por que a empresa existe, além de lucrar" },
+        { k: "missao", label: "Missão", rows: 3, hint: "O que fazem, para quem e como" },
+        { k: "visao", label: "Visão", rows: 3, hint: "Onde querem estar em 3 a 5 anos" } ] },
+      { type: "grid", cols: 3, title: "Círculo dourado", hint: "Comece pelo porquê: é ele que diferencia, porque o quê os concorrentes também vendem.", cells: [
+        { k: "porque", label: "Por quê", sub: "a crença que move a empresa", tone: "o" },
+        { k: "como", label: "Como", sub: "o jeito próprio de fazer" },
+        { k: "oque", label: "O quê", sub: "o que vocês vendem" } ] }
+    ]
+  },
+  { id: "m_publico", titulo: "Segmentação do público", lider: "Marketing e Branding", apoio: "Consultor Comercial",
+    uso: "Compare segmentos antes de escolher quem a marca vai alcançar primeiro. Notas de 1 a 5 (5 = melhor para nós). O perfil de cliente ideal (ICP) continua na Fase 1.",
+    blocks: [
+      { type: "table", k: "segmentos", add: "Adicionar segmento", cols: [
+        { k: "segmento", label: "Segmento", type: "text", w: 12 },
+        { k: "tamanho", label: "Tamanho", type: "score", w: 5 },
+        { k: "dor", label: "Intensidade da dor", type: "score", w: 5 },
+        { k: "pagar", label: "Capacidade de pagar", type: "score", w: 5 },
+        { k: "acesso", label: "Facilidade de acesso", type: "score", w: 5 },
+        { k: "total", label: "Atratividade", type: "calc", w: 9, fn: (r, rows) => {
+            const v = segScore(r); if (v === null) return { text: "—" };
+            const best = Math.max(...rows.map(segScore).filter(x => x !== null));
+            return { meter: v / 20, text: v + " de 20", tone: v === best ? "ok" : "" }; } },
+        { k: "obs", label: "Observação", type: "long", w: 14 }
+      ]},
+      { type: "fields", items: [
+        { k: "alvo", label: "Público-alvo escolhido", rows: 2, placeholder: "Segmento, porte e região" },
+        { k: "faixa", label: "Quem decide: cargo e faixa etária", placeholder: "ex.: sócios de 27 a 45 anos" } ] }
+    ]
+  },
+  { id: "m_personas", titulo: "Personas", lider: "Marketing e Branding", apoio: "Especialista em Vendas",
+    uso: "Duas pessoas concretas dentro do público escolhido: quem decide a compra e quem usa no dia a dia. Escreva com as palavras que elas usam.",
+    blocks: [1, 2].map(i => ({ type: "fields", title: i === 1 ? "Persona principal: quem decide" : "Persona secundária: quem usa ou influencia",
+      items: PERSONA_F.map(([k, l, ph, rows]) => ({ k: "p" + i + "_" + k, label: l, rows, placeholder: i === 1 ? ph : (k === "cargo" ? "ex.: analista que opera o processo no dia a dia" : "") })) }))
+  },
+  { id: "m_empatia", titulo: "Mapa de empatia", lider: "Marketing e Branding", apoio: "Especialista em Vendas",
+    uso: "Da persona principal. Use frases que ela diria, não descrições de vocês sobre ela.",
+    blocks: [{ type: "grid", cols: 3, cells: [
+      { k: "pensa", label: "Pensa e sente", sub: "preocupações e desejos" },
+      { k: "ouve", label: "Ouve", sub: "colegas, clientes, fornecedores" },
+      { k: "ve", label: "Vê", sub: "mercado e concorrentes" },
+      { k: "fala", label: "Fala e faz", sub: "como age em público" },
+      { k: "dores", label: "Dores", sub: "medos, frustrações, obstáculos", tone: "t" },
+      { k: "ganhos", label: "Ganhos", sub: "o que seria sucesso", tone: "s" } ] }]
+  },
+  { id: "m_jornada", titulo: "Jornada do cliente", lider: "Marketing e Branding", apoio: "Consultor Comercial",
+    uso: "Do primeiro contato à indicação: onde a marca aparece, o que o cliente sente em cada etapa e o que dá para melhorar.",
+    blocks: [{ type: "table", k: "etapas", add: "Adicionar etapa", seedRows: [
+      { etapa: "Descoberta" }, { etapa: "Consideração" }, { etapa: "Decisão" }, { etapa: "Implantação" }, { etapa: "Uso e resultados" }, { etapa: "Renovação e indicação" } ],
+      cols: [
+      { k: "etapa", label: "Etapa", type: "text", w: 10 },
+      { k: "contato", label: "Pontos de contato", type: "long", w: 13 },
+      { k: "sente", label: "O que pensa e sente", type: "long", w: 15 },
+      { k: "emocao", label: "Emoção", type: "select", options: ["", "Frustrado", "Inseguro", "Neutro", "Confiante", "Encantado"], w: 8 },
+      { k: "oportunidade", label: "Oportunidade para a marca", type: "long", w: 15 }
+    ]}]
+  },
+  { id: "m_diferenciacao", titulo: "Diferenciação e mapa perceptivo", lider: "Marketing e Branding", apoio: "Consultor de Estratégia",
+    uso: "A declaração de posicionamento fica na Fase 6. Aqui, o que vocês têm igual aos concorrentes, o que só vocês têm e onde cada marca está na cabeça do cliente.",
+    blocks: [
+      { type: "fields", items: [
+        { k: "paridade", label: "Pontos de paridade", rows: 3, hint: "O mínimo que o mercado exige", placeholder: "ex.: segurança dos dados, suporte" },
+        { k: "diferenca", label: "Pontos de diferença", rows: 3, hint: "O que só vocês entregam", placeholder: "ex.: implementação sob medida com retorno medido" } ] },
+      { type: "fields", title: "Eixos do mapa", hint: "Escolha os dois critérios que mais pesam para o cliente na hora de escolher.", items: [
+        { k: "x1", label: "Horizontal, nota 1", placeholder: "ex.: Ferramenta pronta" }, { k: "x5", label: "Horizontal, nota 5", placeholder: "ex.: Implementação sob medida" },
+        { k: "y1", label: "Vertical, nota 1", placeholder: "ex.: Promete tecnologia" }, { k: "y5", label: "Vertical, nota 5", placeholder: "ex.: Prova retorno" } ] },
+      { type: "table", k: "marcas", add: "Adicionar marca ao mapa", cols: [
+        { k: "marca", label: "Marca", type: "text", w: 12 },
+        { k: "tipo", label: "Tipo", type: "select", options: ["", "Nós", "Concorrente", "Posição desejada"], w: 10 },
+        { k: "x", label: "Horizontal", type: "score", w: 6 },
+        { k: "y", label: "Vertical", type: "score", w: 6 } ]},
+      { type: "custom", name: "pmap" }
+    ]
+  },
+  { id: "m_arquetipo", titulo: "Arquétipo de marca", lider: "Marketing e Branding", apoio: "Desenvolvimento Organizacional",
+    uso: "Os 12 arquétipos, usados em branding para dar coerência ao jeito de a marca agir e falar. Escolham um principal e, se quiserem, um secundário.",
+    blocks: [
+      { type: "fields", items: [
+        { k: "principal", label: "Arquétipo principal", type: "select", options: [""].concat(ARQ.map(a => a[0])) },
+        { k: "secundario", label: "Arquétipo secundário", type: "select", options: [""].concat(ARQ.map(a => a[0])) },
+        { k: "motivo", label: "Por que esse arquétipo", rows: 2 } ] },
+      { type: "custom", name: "arqGrid" }
+    ]
+  },
+  { id: "m_voz", titulo: "Personalidade e tom de voz", lider: "Marketing e Branding", apoio: "Consultor Comercial",
+    uso: "Nota de 1 a 5 em cada eixo: 1 fica no lado esquerdo, 5 no direito. O tom se ajusta ao canal; a personalidade não muda.",
+    blocks: [
+      { type: "table", k: "eixos", fixed: true, seedRows: PERS.map(([a, b]) => ({ eixo: a + " ↔ " + b, a, b })), cols: [
+        { k: "eixo", label: "Eixo", type: "lock", w: 15 },
+        { k: "nota", label: "Nota", type: "score", w: 5 },
+        { k: "leitura", label: "Leitura", type: "calc", w: 12, fn: r => {
+            if (blank(r.nota)) return { text: "—" };
+            const v = num(r.nota), a = (r.a || "").toLowerCase(), b = (r.b || "").toLowerCase();
+            return { pill: v < 3 ? cap((v === 1 ? "muito " : "") + a) : v > 3 ? cap((v === 5 ? "muito " : "") + b) : "Equilibrada", tone: v === 3 ? "" : "acc" }; } }
+      ]},
+      { type: "custom", name: "persSummary" },
+      { type: "table", k: "somos", title: "Somos, mas não somos", add: "Adicionar linha", cols: [
+        { k: "somos", label: "Somos", type: "text", w: 10 },
+        { k: "nao", label: "Mas não somos", type: "text", w: 10 },
+        { k: "exemplo", label: "Exemplo de frase", type: "long", w: 18 } ]},
+      { type: "fields", items: [
+        { k: "usamos", label: "Palavras que usamos", rows: 2, placeholder: "ex.: retorno, processo, medir, simples, seguro" },
+        { k: "evitamos", label: "Palavras que evitamos", rows: 2, placeholder: "ex.: revolucionário, disruptivo, mágica, garantido" } ] }
+    ]
+  },
+  { id: "m_nome", titulo: "Nome e assinatura", lider: "Marketing e Branding", apoio: "Advogado Empresarial",
+    uso: "Listem os candidatos e deem notas de 1 a 5. Antes de decidir, confiram domínio, INPI e redes: nome impedido sai da disputa.",
+    blocks: [
+      { type: "table", k: "candidatos", add: "Adicionar nome", cols: [
+        { k: "nome", label: "Nome", type: "text", w: 10 },
+        { k: "conceito", label: "Conceito ou origem", type: "long", w: 14 },
+        { k: "mem", label: "Memorável", type: "score", w: 5 },
+        { k: "pro", label: "Fácil de falar e escrever", type: "score", w: 5 },
+        { k: "ade", label: "Combina com os atributos", type: "score", w: 5 },
+        { k: "dominio", label: "Domínio .com.br", type: "select", options: ESTADO_NOME.dominio, w: 8 },
+        { k: "inpi", label: "Busca no INPI", type: "select", options: ESTADO_NOME.inpi, w: 8 },
+        { k: "redes", label: "Perfis nas redes", type: "select", options: ESTADO_NOME.redes, w: 8 },
+        { k: "nota", label: "Nota", type: "calc", w: 9, fn: (r, rows) => {
+            const v = nomeScore(r); if (v === null) return { text: "—" };
+            if (nomeImpedido(r)) return { pill: v + " · impedido", tone: "bad" };
+            const best = Math.max(...rows.filter(x => !nomeImpedido(x)).map(nomeScore).filter(x => x !== null));
+            return { pill: v + " de 15", tone: v === best ? "ok" : "" }; } }
+      ]},
+      { type: "fields", items: [
+        { k: "escolhido", label: "Nome escolhido", hint: "Aparece na prévia da marca" },
+        { k: "tagline", label: "Assinatura (tagline)", hint: "Frase curta que acompanha o nome" } ] }
+    ]
+  },
+  { id: "m_visual", titulo: "Identidade visual", lider: "Marketing e Branding", apoio: "Tecnologia e Automação",
+    uso: "Cinco papéis de cor, duas fontes e a direção do logo. A paleta e as fontes iniciais são só exemplo para a prévia não começar vazia: troquem à vontade.",
+    blocks: [
+      { type: "custom", name: "palette" },
+      { type: "static", name: "cores" },
+      { type: "fields", title: "Tipografia", items: [
+        { k: "fonte_titulo", label: "Fonte de títulos", type: "select", options: [""].concat(FONTS) },
+        { k: "fonte_texto", label: "Fonte de texto", type: "select", options: [""].concat(FONTS) } ] },
+      { type: "fields", title: "Logo e elementos", items: [
+        { k: "logo_tipo", label: "Tipo de logo", type: "select", options: ["", "Logotipo (só o nome)", "Símbolo + nome", "Monograma", "Emblema", "Mascote"] },
+        { k: "logo_conceito", label: "Conceito do logo", rows: 2, hint: "Ideia que o símbolo deve carregar" },
+        { k: "logo_evitar", label: "O que evitar", rows: 2, placeholder: "ex.: engrenagens, cérebros e robôs, clichês de automação" },
+        { k: "icones", label: "Iconografia", rows: 2, placeholder: "ex.: traço fino, cantos arredondados" },
+        { k: "fotos", label: "Fotografia e imagens", rows: 2, placeholder: "ex.: pessoas reais em escritórios reais" },
+        { k: "grafismos", label: "Formas e grafismos", rows: 2, placeholder: "ex.: linhas de fluxo, setas, grades" } ] }
+    ]
+  },
+  { id: "m_equity", titulo: "Brand equity", lider: "Marketing e Branding", apoio: "Analista de BI",
+    uso: "Valor de marca é o que o cliente pensa, sente e faz por causa do nome. A pirâmide de Keller mostra onde vocês estão; os indicadores de Aaker medem a evolução. Registrem a linha de base antes do lançamento.",
+    blocks: [
+      { type: "table", k: "keller", fixed: true, title: "Pirâmide de Keller (CBBE)", seedRows: CB.map(([nivel, pergunta]) => ({ nivel, pergunta })), cols: [
+        { k: "nivel", label: "Nível", type: "lock", w: 9 },
+        { k: "pergunta", label: "Pergunta", type: "lock", w: 17 },
+        { k: "nota", label: "Hoje", type: "score", w: 5 },
+        { k: "como", label: "Como construir", type: "long", w: 18 } ]},
+      { type: "custom", name: "pyramid" },
+      { type: "table", k: "indicadores", title: "Indicadores de brand equity (Aaker)", add: "Adicionar indicador", cols: [
+        { k: "dimensao", label: "Dimensão", type: "select", options: ["", "Conscientização", "Qualidade percebida", "Associações", "Fidelidade"], w: 10 },
+        { k: "indicador", label: "Indicador", type: "text", w: 12 },
+        { k: "como", label: "Como medir", type: "long", w: 14 },
+        { k: "base", label: "Base", type: "num", w: 5 },
+        { k: "meta", label: "Meta", type: "num", w: 5 },
+        { k: "atual", label: "Atual", type: "num", w: 5 },
+        { k: "prog", label: "Progresso", type: "calc", w: 9, fn: r => {
+            if (blank(r.meta) || blank(r.atual)) return { text: "—" };
+            const b = num(r.base), m = num(r.meta), a = num(r.atual); if (m === b) return { text: "—" };
+            const p = Math.max(0, Math.min(1.5, (a - b) / (m - b)));
+            return { meter: Math.min(p, 1), text: pct(p), tone: p >= .7 ? "ok" : p >= .4 ? "warn" : "bad" }; } } ]},
+      { type: "note", text: "Exemplos: conscientização = buscas pelo nome, seguidores, menções; qualidade percebida = nota de satisfação (NPS); associações = palavras que o cliente usa para descrever vocês em entrevistas; fidelidade = taxa de renovação e indicações por cliente." }
+    ]
+  },
+  { id: "m_lancamento", titulo: "Checklist de lançamento da marca", lider: "Marketing e Branding", apoio: "Advogado Empresarial",
+    uso: "O mínimo para a marca existir de forma consistente antes do primeiro contato comercial.",
+    blocks: [{ type: "checklist", items: [
+      ["inpi_busca", "Busca de anterioridade do nome no INPI, nas classes do serviço"],
+      ["inpi_pedido", "Pedido de registro da marca no INPI"],
+      ["dominio", "Domínio .com.br registrado no Registro.br"],
+      ["arroba", "Mesmo @ reservado no LinkedIn, Instagram e YouTube"],
+      ["linkedin", "Página da empresa no LinkedIn"],
+      ["google", "Perfil de empresa no Google"],
+      ["logo", "Logo nas versões principal, horizontal, ícone e monocromática"],
+      ["manual", "Manual de marca: logo, cores, tipografia e tom de voz"],
+      ["modelos", "Modelos: apresentação comercial, proposta e assinatura de e-mail"],
+      ["site", "Site ou página de entrada com a promessa e um caso de retorno"],
+      ["base", "Linha de base dos indicadores de brand equity registrada"],
+      ["anuncio", "Anúncio de lançamento para a rede de contatos dos sócios"]
+    ]}]
+  }
+]};
+const ALLP = [PHASES[0], PHASES[1], MARCA].concat(PHASES.slice(2));
+const hrefOf = p => p.n === "M" ? "marca" : "fase-" + p.n;
+const routeP = () => route === "marca" ? MARCA : PHASES[+route.split("-")[1]];
+
+const SECS = {}; ALLP.forEach(p => p.secs.forEach(s => { s.phase = p.n; SECS[s.id] = s; }));
+
+const CATEGORIAS = [
+  ["Leitura de ambiente", ["s1_swot", "s1_pestel", "s1_porter", "s1_concorrencia"]],
+  ["Modelo e foco", ["s1_bmc", "s1_nichos", "s1_persona", "s6_posicionamento"]],
+  ["Finanças", ["s2_invest", "s2_custos", "s2_preco", "s2_pe", "s3_regime"]],
+  ["Pessoas e decisão", ["s0_socios", "s4_raci", "s4_papeis", "s7_alcadas", "s3_acordo"]],
+  ["Operação", ["s5_sipoc", "s5_sistemas", "s5_automacao", "s6_funil", "s6_canais"]],
+  ["Risco e conformidade", ["s7_riscos", "s7_lgpd", "s3_abertura", "s3_natureza"]],
+  ["Priorização e execução", ["s8_plano", "s8_gut", "s8_okr", "s8_kpis", "s1_metas"]],
+  ["Marca", ["m_plataforma", "m_publico", "m_personas", "m_diferenciacao", "m_arquetipo", "m_voz", "m_nome", "m_visual", "m_equity"]]
+];
+
+/* ====================== UTILITÁRIOS ====================== */
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs, ...kids) => {
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k === "html") e.innerHTML = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "style") e.style.cssText = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+};
+const blank = v => v === undefined || v === null || String(v).trim() === "";
+const num = v => { const x = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(x) ? x : 0; };
+const BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const brl = v => BRL.format(v);
+const pct = v => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
+const rid = () => Math.random().toString(36).slice(2, 10);
+const clone = o => JSON.parse(JSON.stringify(o || {}));
+const nichoScore = r => { let t = 0; for (const k in NICHO_W) { if (blank(r[k])) return null; t += num(r[k]) * NICHO_W[k]; } return t; };
+const riskScore = r => (blank(r.prob) || blank(r.imp)) ? null : num(r.prob) * num(r.imp);
+const riskTone = v => v >= 16 ? "bad" : v >= 10 ? "hot" : v >= 5 ? "warn" : "ok";
+const riskZone = v => v >= 16 ? 4 : v >= 10 ? 3 : v >= 5 ? 2 : 1;
+const ieQuad = r => {
+  if (blank(r.impacto) || blank(r.esforco)) return null;
+  const hi = num(r.impacto) >= 3, he = num(r.esforco) >= 3;
+  if (hi && !he) return { id: "qw", nome: "Ganho rápido", tone: "ok" };
+  if (hi && he) return { id: "pe", nome: "Projeto estratégico", tone: "acc" };
+  if (!hi && !he) return { id: "en", nome: "Encaixe", tone: "" };
+  return { id: "ev", nome: "Evitar", tone: "bad" };
+};
+
+/* ====================== ESTADO E PERSISTÊNCIA ====================== */
+const S = {};
+const st = id => S[id] || (S[id] = { v: {}, t: {} });
+const rowsOf = (secId, def) => {
+  const s = st(secId);
+  if (!Array.isArray(s.t[def.k])) s.t[def.k] = (def.seedRows || []).map(r => Object.assign({ id: rid(), _fixed: def.fixed ? true : undefined }, r));
+  return s.t[def.k];
+};
+const LS_KEY = "caderno-estruturacao-v1";
+let mode = "loading", canWrite = true, loaded = false, loadTimer = null;
+const dirty = new Set(), saving = new Set(), timers = {}, pendingRender = new Set();
+let saveError = false;
+
+function setStatus() {
+  const chip = $("#status"), t = $("#status-t");
+  let s, txt;
+  if (!canWrite) { s = "ok"; txt = "Somente leitura"; }
+  else if (mode === "loading") { s = "loading"; txt = "Carregando caderno…"; }
+  else if (saveError && mode === "gh") { s = "error"; txt = "Não salvou no GitHub. Tentando de novo"; }
+  else if (saving.size) { s = "saving"; txt = "Salvando…"; }
+  else if (dirty.size) { s = "pending"; txt = "Alterações a salvar…"; }
+  else if (mode === "local") { s = "local"; txt = "Salvo só neste navegador"; }
+  else { s = "ok"; txt = "Tudo salvo no GitHub"; }
+  chip.dataset.s = s; t.textContent = txt;
+}
+function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+function loadLocal() { try { const d = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); for (const k in d) S[k] = { v: d[k].v || {}, t: d[k].t || {} }; } catch (e) {} }
+
+function markDirty(secId) {
+  if (!canWrite) return;
+  if (!(secId in pending)) { pending[secId] = remote.doc[secId] ? clone(remote.doc[secId]) : null; savePending(); }
+  dirty.add(secId); setStatus();
+  clearTimeout(timers[secId]);
+  timers[secId] = setTimeout(() => flush(secId), 900);
+}
+function flush(secId) {
+  saveLocal(); updateProgress();
+  if (mode !== "gh") { dirty.delete(secId); setStatus(); return; }
+  pushRemote();
+}
+function setReadOnly() {
+  canWrite = false; dirty.clear(); setStatus();
+  document.querySelectorAll("#main input, #main select, #main textarea").forEach(x => x.disabled = true);
+  document.querySelectorAll("#main .btn.ghost, #main .x").forEach(x => x.hidden = true);
+  renderBanner();
+}
+
+/* ====================== RENDER ====================== */
+let route = "visao", UPD = [];
+const main = $("#main"), rail = $("#rail");
+
+function parseRoute() { const h = (location.hash || "").slice(1); route = /^(fase-[0-8]|marca)$/.test(h) ? h : "visao"; }
+
+function secProgress(sec) {
+  const s = st(sec.id); let parts = [];
+  for (const b of sec.blocks) {
+    if (b.type === "fields") parts.push(b.items.filter(i => !blank(s.v[i.k])).length / b.items.length);
+    else if (b.type === "grid") parts.push(b.cells.filter(c => !blank(s.v[c.k])).length / b.cells.length);
+    else if (b.type === "canvas") parts.push(BMC.filter(c => !blank(s.v[c.k])).length / BMC.length);
+    else if (b.type === "checklist") parts.push(b.items.filter(i => s.v[i[0]] === true).length / b.items.length);
+    else if (b.type === "table") {
+      const rows = Array.isArray(s.t[b.k]) ? s.t[b.k] : [];
+      const edit = b.cols.filter(c => c.type !== "calc" && c.type !== "lock" && !(b.seedRows && c === b.cols[0]));
+      const filled = rows.filter(r => edit.some(c => !blank(r[c.k]))).length;
+      const target = b.seedRows ? Math.max(1, Math.min(b.seedRows.length, 3)) : 1;
+      parts.push(Math.min(1, filled / target));
+    } else if (b.type === "custom" && CUSTOM_KEYS[b.name]) {
+      const ks = CUSTOM_KEYS[b.name]; parts.push(ks.filter(k => !blank(s.v[k])).length / ks.length);
+    }
+  }
+  return parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 0;
+}
+const phaseProgress = p => p.secs.reduce((a, s) => a + secProgress(s), 0) / p.secs.length;
+
+function renderRail() {
+  rail.replaceChildren();
+  const mk = (href, numTxt, name, prog) => {
+    const a = el("a", { href: "#" + href, "aria-current": route === href ? "page" : null },
+      el("span", { class: "num", text: numTxt }), el("span", { class: "nm", text: name }));
+    if (prog !== undefined) { const bar = el("span", { class: "bar" }, el("i", { style: "width:" + Math.round(prog * 100) + "%" })); bar.dataset.phase = href; a.append(bar); }
+    else a.append(el("span"));
+    return a;
+  };
+  rail.append(mk("visao", "◎", "Visão geral"), el("div", { class: "sep" }));
+  ALLP.forEach(p => { const a = mk(hrefOf(p), String(p.n), p.nome, phaseProgress(p)); if (p.n === "M") a.classList.add("mk"); rail.append(a); });
+}
+function updateProgress() {
+  rail.querySelectorAll(".bar[data-phase]").forEach(b => { const k = b.dataset.phase, p = k === "marca" ? MARCA : PHASES[+k.split("-")[1]]; b.firstChild.style.width = Math.round(phaseProgress(p) * 100) + "%"; });
+  main.querySelectorAll("[data-prog]").forEach(x => { const p = secProgress(SECS[x.dataset.prog]); x.querySelector("i").style.width = Math.round(p * 100) + "%"; x.querySelector("b").textContent = Math.round(p * 100) + "%"; });
+}
+
+function renderBanner() {
+  const old = $("#banner"); if (old) old.remove();
+  let msg = null, btn = null;
+  if (!canWrite) msg = "Você está vendo este caderno em modo leitura.";
+  else if (mode === "local" && !ghToken()) { msg = "Este navegador ainda não está conectado ao GitHub. O que você preencher fica salvo só aqui até conectar."; btn = ["Conectar ao GitHub", openTokenModal]; }
+  else if (mode === "local" && ghError === "auth") { msg = "O GitHub recusou o token (expirado, revogado ou digitado errado). As respostas ficam neste navegador até você conectar de novo."; btn = ["Trocar token", openTokenModal]; }
+  else if (mode === "local" && ghError === "notfound") { msg = "O token não enxerga o repositório " + GH.owner + "/" + GH.repo + ". Confira se ele foi criado com acesso a esse repositório e se você é colaborador dele."; btn = ["Trocar token", openTokenModal]; }
+  else if (mode === "local" && ghError) { msg = "Sem conexão com o GitHub agora. O que você preencher fica neste navegador e sobe quando reconectar."; btn = ["Tentar de novo", connectGitHub]; }
+  if (msg) {
+    const b = el("div", { class: "banner", id: "banner" }, el("span", { text: msg }));
+    if (btn) { const x = el("button", { class: "btn small", type: "button", text: btn[0] }); x.addEventListener("click", btn[1]); b.append(x); }
+    main.prepend(b);
+  }
+}
+
+function render() {
+  parseRoute(); UPD = []; renderRail(); main.replaceChildren();
+  if (route === "visao") renderOverview(); else renderPhase(routeP());
+  renderBanner();
+  $("#btn-copy-phase").hidden = route === "visao";
+  requestAnimationFrame(() => { main.querySelectorAll("textarea").forEach(autosize); runUpd(); });
+}
+
+function renderOverview() {
+  const total = PHASES.reduce((a, p) => a + phaseProgress(p), 0) / PHASES.length;
+  const hero = el("section", { class: "hero" },
+    el("div", null,
+      el("span", { class: "eyebrow", text: "Visão geral · " + Math.round(total * 100) + "% preenchido" }),
+      el("h2", { text: "Um lugar para cada decisão da estruturação" }),
+      el("p", { text: "O caderno segue as 9 fases da jornada da Estrutura & Cia, mais a frente de marca (M), entre a estratégia e a viabilidade. Cada seção traz o especialista que lidera, uma instrução curta e a matriz para preencher. Os campos que já aparecem preenchidos são rascunhos para vocês validarem." })),
+    el("div", { class: "how" },
+      el("b", { text: "Como usar com a consultoria" }),
+      el("ol", null,
+        el("li", { html: "Preencha a fase em que vocês estão. Tudo salva sozinho no GitHub, e o que o outro sócio preencheu aparece quando você abre o caderno." }),
+        el("li", { html: "Clique em <b>Copiar esta fase</b> ou <b>Copiar caderno inteiro</b>." }),
+        el("li", { html: "Cole na conversa com a consultoria junto com <code>/fase 1</code>, <code>/conselho</code> ou <code>/revisar</code>." }),
+        el("li", { html: "Registre as ações que saírem da conversa no <b>Plano de Ação</b> (Fase 8)." }))));
+  const cards = el("div", { class: "phase-cards" });
+  ALLP.forEach(p => {
+    const pr = phaseProgress(p);
+    cards.append(el("a", { class: "pcard", href: "#" + hrefOf(p) },
+      el("div", { class: "h" }, el("b", { text: p.n + ". " + p.nome }), el("span", { text: Math.round(pr * 100) + "%" })),
+      el("div", { class: "bar" }, el("i", { style: "width:" + Math.round(pr * 100) + "%" })),
+      el("ul", null, p.secs.map(s => el("li", null, el("span", { text: s.titulo }), el("i", { text: Math.round(secProgress(s) * 100) + "%" }))))));
+  });
+  const mapa = el("section", { class: "mapa" },
+    el("h3", { text: "Matrizes por categoria" }),
+    el("p", { class: "uso", text: "As mesmas ferramentas organizadas pelo tipo de pergunta que respondem. Clique para ir direto." }),
+    el("div", { class: "mapa-grid" }, CATEGORIAS.map(([cat, ids]) => el("div", null, el("b", { text: cat }),
+      ids.map(id => el("button", { type: "button", text: SECS[id].titulo, onclick: () => goSec(id) }))))));
+  main.append(hero, cards, mapa);
+}
+
+function goSec(id) {
+  const target = SECS[id].phase === "M" ? "marca" : "fase-" + SECS[id].phase;
+  if (route !== target) { location.hash = target; setTimeout(() => scrollToSec(id), 60); } else scrollToSec(id);
+}
+function scrollToSec(id) { const e = document.getElementById("sec-" + id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+function renderPhase(p) {
+  const head = el("div", { class: "phase-head" },
+    el("span", { class: "eyebrow", text: p.n === "M" ? "Frente de marca · liga as fases 1 e 6" : "Fase " + p.n + " de 8" }),
+    el("h2", { text: p.nome }),
+    el("p", { text: p.objetivo }),
+    el("div", { class: "meta-row" },
+      el("span", { class: "tag" }, el("b", { text: "Líder da fase" }), p.lider),
+      el("span", { class: "tag" }, el("b", { text: "Apoios" }), p.apoio)),
+    el("div", { class: "toc" }, p.secs.map(s => el("button", { type: "button", text: s.titulo, onclick: () => scrollToSec(s.id) }))));
+  main.append(head);
+  if (p.preview) main.append(brandPreview());
+  p.secs.forEach(s => main.append(renderSec(s)));
+}
+
+function renderSec(sec) {
+  const pr = secProgress(sec);
+  const box = el("section", { class: "sec", id: "sec-" + sec.id, "data-sec": sec.id });
+  box.append(el("div", { class: "sec-head" },
+    el("div", { class: "t" },
+      el("h3", { text: sec.titulo }),
+      el("div", { class: "who" }, el("b", { text: "Líder: " }), sec.lider, "  ·  ", el("b", { text: "Apoio: " }), sec.apoio)),
+    el("div", { class: "prog", "data-prog": sec.id }, el("span", { class: "bar" }, el("i", { style: "width:" + Math.round(pr * 100) + "%" })), el("b", { text: Math.round(pr * 100) + "%" }))));
+  box.append(el("p", { class: "uso", html: sec.uso }));
+  sec.blocks.forEach(b => box.append(renderBlock(sec, b)));
+  return box;
+}
+
+function rerenderSec(id) {
+  const old = document.getElementById("sec-" + id); if (!old) return;
+  if (old.contains(document.activeElement)) { pendingRender.add(id); return; }
+  UPD = UPD.filter(u => u.sec !== id);
+  const fresh = renderSec(SECS[id]); old.replaceWith(fresh);
+  fresh.querySelectorAll("textarea").forEach(autosize);
+  if (!canWrite) fresh.querySelectorAll("input,select,textarea").forEach(x => x.disabled = true);
+  runUpd();
+}
+function addUpd(secId, fn) { UPD.push({ sec: secId, fn }); }
+function runUpd() { UPD.forEach(u => { try { u.fn(); } catch (e) {} }); }
+
+function autosize(t) { if (!t.isConnected) return; t.style.height = "auto"; t.style.height = (t.scrollHeight + 2) + "px"; }
+
+/* ---------- blocos ---------- */
+const BMC = [
+  { k: "parceiros", label: "Parceiros-chave", area: "p", sub: "quem ajuda a entregar" },
+  { k: "atividades", label: "Atividades-chave", area: "a", sub: "o que precisa ser bem feito" },
+  { k: "recursos", label: "Recursos-chave", area: "k", sub: "pessoas, tecnologia, dados" },
+  { k: "proposta", label: "Proposta de valor", area: "v", sub: "por que o cliente escolhe vocês" },
+  { k: "relacionamento", label: "Relacionamento", area: "r", sub: "como se mantém o cliente" },
+  { k: "canais", label: "Canais", area: "c", sub: "como se chega ao cliente" },
+  { k: "segmentos", label: "Segmentos de clientes", area: "s", sub: "para quem se cria valor" },
+  { k: "custos", label: "Estrutura de custos", area: "f", sub: "principais custos fixos e variáveis" },
+  { k: "receitas", label: "Fontes de receita", area: "g", sub: "implantação, mensalidade, extras" }
+];
+
+function fieldInput(secId, key, type, opts) {
+  const s = st(secId); const v = s.v[key];
+  let inp;
+  if (type === "select") { inp = el("select", null, opts.options.map(o => el("option", { value: o, text: o || "Selecione…" }))); inp.value = v ?? ""; }
+  else if (type === "number") { inp = el("input", { type: "number", step: "any", inputmode: "decimal" }); inp.value = v ?? ""; }
+  else if (opts && opts.rows) { inp = el("textarea", { rows: opts.rows }); inp.value = v ?? ""; }
+  else { inp = el("input", { type: "text" }); inp.value = v ?? ""; }
+  inp.id = "f-" + secId + "-" + key; inp.dataset.bind = "v:" + key;
+  if (opts && opts.placeholder) inp.placeholder = opts.placeholder;
+  if (!canWrite) inp.disabled = true;
+  return inp;
+}
+
+function renderBlock(sec, b) {
+  const wrap = el("div", { class: "block" });
+  if (b.title) wrap.append(el("h4", { text: b.title }));
+  if (b.hint) wrap.append(el("p", { class: "hint", text: b.hint }));
+  const s = st(sec.id);
+  switch (b.type) {
+    case "fields": {
+      const g = el("div", { class: "fields" });
+      b.items.forEach(i => {
+        const inp = fieldInput(sec.id, i.k, i.type || (i.options ? "select" : "text"), i);
+        g.append(el("label", { class: "f", for: inp.id }, el("span", { text: i.label }), i.hint ? el("small", { text: i.hint }) : null, inp));
+      });
+      wrap.append(g); break;
+    }
+    case "grid": {
+      const g = el("div", { class: "quad", style: "--cols:" + b.cols });
+      b.cells.forEach(c => {
+        const t = fieldInput(sec.id, c.k, "text", { rows: 5 }); t.setAttribute("aria-label", c.label);
+        g.append(el("div", { class: "cell", "data-tone": c.tone || null }, el("div", { class: "ch" }, el("b", { text: c.label }), c.sub ? el("small", { text: c.sub }) : null), t));
+      });
+      wrap.append(g); break;
+    }
+    case "canvas": {
+      const g = el("div", { class: "bmc" });
+      BMC.forEach(c => {
+        const t = fieldInput(sec.id, c.k, "text", { rows: 6 }); t.setAttribute("aria-label", c.label);
+        g.append(el("div", { class: "cell", "data-area": c.area, style: "grid-area:" + c.area }, el("div", { class: "ch" }, el("b", { text: c.label }), el("small", { text: c.sub })), t));
+      });
+      wrap.append(g); break;
+    }
+    case "checklist": {
+      const g = el("div", { class: "check" });
+      b.items.forEach(([k, label]) => {
+        const c = el("input", { type: "checkbox", id: "c-" + sec.id + "-" + k }); c.checked = s.v[k] === true; c.dataset.bind = "c:" + k; if (!canWrite) c.disabled = true;
+        g.append(el("label", { for: c.id }, c, el("span", { text: label })));
+      });
+      const count = el("p", { class: "ok-line" });
+      addUpd(sec.id, () => { const d = b.items.filter(i => s.v[i[0]] === true).length; count.textContent = d + " de " + b.items.length + " concluídos"; });
+      wrap.append(count, g); break;
+    }
+    case "names": {
+      const g = el("div", { class: "inline-names" }, el("span", { text: "Colunas:" }));
+      b.keys.forEach((k, i) => { if (blank(s.v[k])) s.v[k] = b.defaults[i]; const inp = fieldInput(sec.id, k, "text"); inp.setAttribute("aria-label", "Nome da coluna " + (i + 1)); g.append(inp); });
+      wrap.append(g); break;
+    }
+    case "table": wrap.append(renderTable(sec, b)); break;
+    case "note": wrap.append(el("p", { class: "note" + (b.tone ? " " + b.tone : ""), text: b.text })); break;
+    case "static": wrap.append(STATIC[b.name]()); break;
+    case "custom": wrap.append(CUSTOM[b.name](sec)); break;
+  }
+  return wrap;
+}
+
+function renderTable(sec, b) {
+  const s = st(sec.id); const rows = rowsOf(sec.id, b);
+  const frag = el("div", { class: "block" });
+  const table = el("table", { class: "tbl", style: "min-width:" + (3 + b.cols.reduce((a, c) => a + (c.w || 8), 0) + 3) + "rem" });
+  const thr = el("tr", null, el("th", { text: "#" }));
+  b.cols.forEach(c => {
+    const th = el("th", { style: "min-width:" + (c.w || 8) + "rem" });
+    if (c.labelFrom) { th.textContent = s.v[c.labelFrom] || "—"; addUpd(sec.id, () => { th.textContent = s.v[c.labelFrom] || "—"; }); }
+    else th.textContent = c.label;
+    if (c.weight) th.append(el("span", { class: "w", text: Math.round(c.weight * 100) + "%" }));
+    thr.append(th);
+  });
+  thr.append(el("th", { "aria-label": "Remover" }));
+  table.append(el("thead", null, thr));
+  const tb = el("tbody");
+  rows.forEach((r, i) => {
+    const tr = el("tr", null, el("td", { class: "idx", text: String(i + 1) }));
+    b.cols.forEach(c => {
+      if (c.type === "lock" || (c.type === "text" && r._fixed && c === b.cols[0])) { tr.append(el("td", { class: "lock", text: r[c.k] || "" })); return; }
+      if (c.type === "calc") {
+        const td = el("td", { class: "calc" });
+        addUpd(sec.id, () => paintCalc(td, c.fn(r, rows, s)));
+        tr.append(td); return;
+      }
+      let inp;
+      const bind = "t:" + b.k + ":" + r.id + ":" + c.k, id = "t-" + sec.id + "-" + r.id + "-" + c.k;
+      if (c.type === "select" || c.type === "score") {
+        const opts = c.type === "score" ? SCORE : c.options;
+        inp = el("select", null, opts.map(o => el("option", { value: o, text: o || "–" })));
+      } else if (c.type === "long") inp = el("textarea", { rows: 1 });
+      else if (c.type === "num") inp = el("input", { type: "number", step: "any", inputmode: "decimal" });
+      else if (c.type === "date") inp = el("input", { type: "date" });
+      else inp = el("input", { type: "text" });
+      inp.value = r[c.k] ?? ""; inp.id = id; inp.dataset.bind = bind;
+      inp.setAttribute("aria-label", (c.labelFrom ? s.v[c.labelFrom] : c.label) + ", linha " + (i + 1));
+      if (c.mono) inp.style.fontFamily = "var(--f-mono)";
+      if (!canWrite) inp.disabled = true;
+      tr.append(el("td", null, inp));
+    });
+    const del = el("td", { class: "del" });
+    if (!r._fixed && canWrite) {
+      const x = el("button", { class: "x", type: "button", "aria-label": "Remover linha " + (i + 1), text: "✕" });
+      let armed = null;
+      x.addEventListener("click", () => {
+        if (!armed) { x.classList.add("armed"); x.textContent = "Remover"; armed = setTimeout(() => { armed = null; x.classList.remove("armed"); x.textContent = "✕"; }, 2500); return; }
+        clearTimeout(armed); const ix = rows.indexOf(r); if (ix >= 0) rows.splice(ix, 1);
+        markDirty(sec.id); rerenderSecForce(sec.id);
+      });
+      del.append(x);
+    }
+    tr.append(del); tb.append(tr);
+  });
+  if (!rows.length) tb.append(el("tr", null, el("td", { colspan: String(b.cols.length + 2), style: "padding:14px;color:var(--muted);font-size:13px", text: "Nenhuma linha ainda. Use o botão abaixo para adicionar a primeira." })));
+  table.append(tb);
+  if (b.footer) {
+    const tf = el("tr", null, el("td", { class: "idx", text: "Σ" }));
+    b.cols.forEach(c => {
+      const td = el("td");
+      if (b.footer.sum && b.footer.sum[c.k]) {
+        const f = b.footer.sum[c.k];
+        addUpd(sec.id, () => { const t = rows.reduce((a, r) => a + num(r[c.k]), 0); td.textContent = f === "money" ? brl(t) : f === "pct" ? t.toLocaleString("pt-BR") + "%" : t.toLocaleString("pt-BR"); });
+      } else if (c === b.cols[0]) td.textContent = "Total";
+      tf.append(td);
+    });
+    tf.append(el("td")); table.append(el("tfoot", null, tf));
+  }
+  frag.append(el("div", { class: "tbl-wrap" }, table));
+  const actions = el("div", { class: "row-actions" });
+  if (canWrite && (!b.fixed || b.add)) {
+    actions.append(el("button", { class: "btn small ghost", type: "button", text: "+ " + (b.add || "Adicionar linha"), onclick: () => {
+      rows.push({ id: rid() }); markDirty(sec.id); rerenderSecForce(sec.id);
+      setTimeout(() => { const last = document.querySelectorAll("#sec-" + sec.id + " tbody tr:last-child input, #sec-" + sec.id + " tbody tr:last-child textarea")[0]; if (last) last.focus(); }, 30);
+    } }));
+  }
+  if (b.footer && b.footer.check) {
+    const ck = b.footer.check, msg = el("span", { class: "pill" });
+    addUpd(sec.id, () => {
+      if (!rows.some(r => !blank(r[ck.col]))) { msg.hidden = true; return; }
+      const t = rows.reduce((a, r) => a + num(r[ck.col]), 0); msg.hidden = false;
+      if (Math.abs(t - ck.eq) < 0.01) { msg.dataset.tone = "ok"; msg.textContent = "Quotas fecham 100%"; }
+      else { msg.dataset.tone = "warn"; msg.textContent = ck.msg.replace("{v}", t.toLocaleString("pt-BR")); }
+    });
+    actions.append(msg);
+  }
+  if (actions.childNodes.length) frag.append(actions);
+  return frag;
+}
+function rerenderSecForce(id) { const a = document.activeElement; if (a && a.blur) a.blur(); pendingRender.delete(id); rerenderSec(id); }
+
+function paintCalc(td, r) {
+  td.replaceChildren();
+  if (!r) return;
+  if (r.meter !== undefined) {
+    td.append(el("span", { class: "meter" }, el("span", { class: "bar" }, el("i", { style: "width:" + Math.round(Math.max(0, Math.min(1, r.meter)) * 100) + "%" })), el("span", { class: r.tone ? "pill" : null, "data-tone": r.tone || null, text: r.text })));
+  } else if (r.pill !== undefined) td.append(el("span", { class: "pill", "data-tone": r.tone || null, text: r.pill }));
+  else if (r.pillWrap) td.append(el("span", { class: "pill", "data-tone": r.tone || null, text: r.text }));
+  else { td.textContent = r.text; if (r.tone === "ok") td.style.color = "var(--ok)"; else td.style.color = ""; }
+}
+
+/* ---------- referências estáticas ---------- */
+const STATIC = {
+  cores: () => {
+    const L = [["#1f4e9a", "Azul", "Confiança, segurança, tecnologia", "Muito usado por bancos e software: comunica bem, mas diferencia pouco"], ["#1f7a4d", "Verde", "Crescimento, dinheiro, equilíbrio", "Ajuda a falar de retorno e economia"], ["#ff7a1a", "Laranja", "Energia, proximidade, ação", "Funciona bem como acento em botões e destaques"], ["#6b3fc4", "Roxo", "Criatividade, inovação, sofisticação", "Frequente em marcas recentes de tecnologia e IA"], ["#22252a", "Preto e grafite", "Autoridade, precisão, premium", "Pede um acento para não ficar frio"], ["#f2c230", "Amarelo", "Otimismo, atenção", "Ruim como texto sobre fundo claro"], ["#c8312b", "Vermelho", "Urgência, intensidade", "Em painéis, pode ser lido como alerta ou erro"]];
+    const tb = el("tbody", null, L.map(([h, c, a, n]) => el("tr", null, el("th", null, el("span", { class: "cdot", style: "background:" + h }), c), el("td", { text: a }), el("td", { text: n }))));
+    const d = el("details", null, el("summary", { text: "O que as cores costumam comunicar" }), el("div", { class: "ref" }, el("table", null, el("thead", null, el("tr", null, el("th", { text: "Cor" }), el("th", { text: "Associações comuns" }), el("th", { text: "Cuidado" }))), tb)),
+      el("p", { class: "note", text: "Associações culturais frequentes, não regras. Diferenciar-se dos concorrentes pesa mais que o significado da cor." }));
+    return el("div", { class: "block" }, d);
+  },
+  natureza: () => {
+    const d = el("div", { class: "ref" });
+    d.innerHTML = `<table>
+<thead><tr><th>Critério</th><th>MEI</th><th>SLU (Sociedade Limitada Unipessoal)</th><th>Ltda. (Sociedade Limitada)</th></tr></thead>
+<tbody>
+<tr><th>Quem pode ser dono</th><td>Um titular, sem sócios</td><td>Um único sócio</td><td>Dois ou mais sócios</td></tr>
+<tr><th>Faturamento</th><td>Teto anual de R$ 81 mil (há projetos para elevar; conferir valor vigente)</td><td>Sem teto próprio; segue o regime tributário</td><td>Sem teto próprio; segue o regime tributário</td></tr>
+<tr><th>Atividades</th><td>Só ocupações da lista permitida ao MEI. Consultoria e desenvolvimento de software costumam ficar de fora</td><td>Qualquer atividade empresarial</td><td>Qualquer atividade empresarial</td></tr>
+<tr><th>Responsabilidade</th><td>Patrimônio do titular responde pelas dívidas</td><td>Limitada ao capital, salvo fraude ou confusão patrimonial</td><td>Limitada ao capital integralizado, salvo fraude ou confusão patrimonial</td></tr>
+<tr><th>Capital mínimo</th><td>Não há</td><td>Não há</td><td>Não há</td></tr>
+<tr><th>Empregados</th><td>Até 1</td><td>Sem limite</td><td>Sem limite</td></tr>
+<tr><th>Documento central</th><td>Cadastro simplificado</td><td>Contrato social</td><td>Contrato social + acordo de sócios</td></tr>
+<tr><th>Empresa de automação e IA com sócio</th><td>Não acomoda a sociedade</td><td>Deixaria um dos sócios fora do contrato</td><td class="rec"><b>Recomendado</b></td></tr>
+</tbody></table>`;
+    return el("div", { class: "block" }, d, el("p", { class: "note", text: "Base: Código Civil (sociedades limitadas, inclusive unipessoal) e LC 123/2006 (MEI). Valores e listas mudam; confirme com o contador antes do registro." }));
+  }
+};
+
+/* ---------- blocos calculados ---------- */
+const CUSTOM_KEYS = { pe: ["ticket", "imposto", "cvar", "clientes"], fatorR: ["receita12", "folha12"], palette: ["c1", "c2", "c3", "c4", "c5"] };
+const sumTable = (secId, k) => { const t = st(secId).t[k]; return Array.isArray(t) ? t.reduce((a, r) => a + num(r.valor), 0) : 0; };
+const tile = (label, tone) => { const b = el("b", { text: "—" }), em = el("em"); const t = el("div", { class: "tile", "data-tone": tone || null }, el("small", { text: label }), b, em); return { t, b, em }; };
+
+const CUSTOM = {
+  porterSummary(sec) {
+    const s = st(sec.id), p = el("p", { class: "note" });
+    addUpd(sec.id, () => {
+      const v = (s.t.forcas || []).filter(r => !blank(r.intensidade)).map(r => num(r.intensidade));
+      if (!v.length) { p.textContent = "Dê as notas para ver a leitura de atratividade do mercado."; return; }
+      const avg = v.reduce((a, b) => a + b, 0) / v.length;
+      p.textContent = "Intensidade média das forças: " + avg.toFixed(1).replace(".", ",") + " de 5. " +
+        (avg >= 3.8 ? "Mercado pouco atrativo para entrar de frente: a diferenciação e o nicho precisam ser muito claros." :
+         avg >= 2.8 ? "Mercado de atratividade média: dá para entrar, com foco em um nicho e numa lacuna específica." :
+         "Mercado atrativo: as forças são fracas e a velocidade de entrada faz diferença.");
+    });
+    return p;
+  },
+  pe(sec) {
+    const s = st(sec.id), box = el("div", { class: "block" });
+    const ofertas = () => (st("s2_preco").t.ofertas || []).filter(r => !blank(r.mensal));
+    const g = el("div", { class: "fields" });
+    const items = [
+      { k: "ticket", label: "Mensalidade média por cliente (R$)" },
+      { k: "cvar", label: "Custo variável por cliente (R$/mês)" },
+      { k: "imposto", label: "Alíquota de imposto sobre a receita (%)", hint: "Use a alíquota efetiva da simulação da Fase 3." },
+      { k: "clientes", label: "Clientes previstos no mês 12" }
+    ];
+    const hint = el("small");
+    items.forEach(i => { const inp = fieldInput(sec.id, i.k, "number", {}); g.append(el("label", { class: "f", for: inp.id }, el("span", { text: i.label }), i.k === "ticket" ? hint : i.hint ? el("small", { text: i.hint }) : null, inp)); });
+    const tCF = tile("Custos fixos / mês"), tMC = tile("Margem por cliente / mês"), tPE = tile("Ponto de equilíbrio", "acc"), tRes = tile("Resultado no mês 12"), tPay = tile("Payback do investimento");
+    box.append(g, el("div", { class: "tiles" }, tCF.t, tMC.t, tPE.t, tRes.t, tPay.t));
+    addUpd(sec.id, () => {
+      const of = ofertas();
+      hint.textContent = of.length ? "Média das ofertas cadastradas: " + brl(of.reduce((a, r) => a + num(r.mensal), 0) / of.length) : "Cadastre ofertas em Precificação para ver a média.";
+      const cf = sumTable("s2_custos", "fixos"), inv = sumTable("s2_invest", "itens");
+      tCF.b.textContent = brl(cf); tCF.em.textContent = cf ? "da seção Custos fixos" : "preencha Custos fixos";
+      if (blank(s.v.ticket)) { [tMC, tPE, tRes, tPay].forEach(t => { t.b.textContent = "—"; t.em.textContent = "informe a mensalidade média"; }); return; }
+      const mc = num(s.v.ticket) * (1 - num(s.v.imposto) / 100) - num(s.v.cvar);
+      tMC.b.textContent = brl(mc); tMC.em.textContent = "mensalidade − imposto − custo variável";
+      if (mc <= 0) { tPE.b.textContent = "Inviável"; tPE.em.textContent = "a margem por cliente é zero ou negativa"; tPE.t.dataset.tone = "bad"; tRes.b.textContent = "—"; tPay.b.textContent = "—"; return; }
+      tPE.t.dataset.tone = "acc";
+      const pe = Math.ceil(cf / mc); tPE.b.textContent = pe + (pe === 1 ? " cliente" : " clientes"); tPE.em.textContent = "para cobrir os custos fixos";
+      if (blank(s.v.clientes)) { tRes.b.textContent = "—"; tRes.em.textContent = "informe clientes previstos"; tPay.b.textContent = "—"; tPay.em.textContent = ""; return; }
+      const res = num(s.v.clientes) * mc - cf; tRes.b.textContent = brl(res); tRes.t.dataset.tone = res >= 0 ? "ok" : "bad"; tRes.em.textContent = num(s.v.clientes) + " clientes × margem − fixos";
+      if (!inv) { tPay.b.textContent = "—"; tPay.em.textContent = "preencha Investimento inicial"; }
+      else if (res <= 0) { tPay.b.textContent = "Sem payback"; tPay.em.textContent = "resultado mensal negativo no mês 12"; }
+      else { tPay.b.textContent = Math.ceil(inv / res) + " meses"; tPay.em.textContent = "investimento ÷ resultado do mês 12 (estimativa)"; }
+    });
+    box.append(el("p", { class: "note", text: "Estimativa simplificada: não considera receita de implantação, sazonalidade nem a rampa de clientes. Use como ordem de grandeza." }));
+    return box;
+  },
+  fatorR(sec) {
+    const s = st(sec.id), box = el("div", { class: "block" });
+    const g = el("div", { class: "fields" });
+    [["receita12", "Receita bruta projetada em 12 meses (R$)"], ["folha12", "Folha + pró-labore + encargos em 12 meses (R$)"]].forEach(([k, l]) => {
+      const inp = fieldInput(sec.id, k, "number", {}); g.append(el("label", { class: "f", for: inp.id }, el("span", { text: l }), inp));
+    });
+    const r = tile("Fator R (folha ÷ receita)", "acc"), a = tile("Enquadramento indicado");
+    box.append(g, el("div", { class: "tiles" }, r.t, a.t),
+      el("p", { class: "note", text: "Para atividades sujeitas ao Fator R (LC 123/2006), folha dos últimos 12 meses igual ou acima de 28% da receita bruta leva ao Anexo III; abaixo disso, ao Anexo V, de alíquotas maiores. Confirme com o contador se o seu CNAE está sujeito ao Fator R." }));
+    addUpd(sec.id, () => {
+      if (blank(s.v.receita12) || !num(s.v.receita12) || blank(s.v.folha12)) { r.b.textContent = "—"; r.em.textContent = "preencha receita e folha"; a.b.textContent = "—"; a.em.textContent = ""; return; }
+      const f = num(s.v.folha12) / num(s.v.receita12);
+      r.b.textContent = pct(f); r.em.textContent = "limite de referência: 28%";
+      if (f >= .28) { a.b.textContent = "Anexo III"; a.t.dataset.tone = "ok"; a.em.textContent = "folha suficiente para o anexo de menor alíquota"; }
+      else { a.b.textContent = "Anexo V"; a.t.dataset.tone = "bad"; a.em.textContent = "faltam " + brl(num(s.v.receita12) * .28 - num(s.v.folha12)) + " de folha/ano para o Anexo III"; }
+    });
+    return box;
+  },
+  raciCheck(sec) {
+    const s = st(sec.id), box = el("div");
+    addUpd(sec.id, () => {
+      box.replaceChildren();
+      const rows = (s.t.atividades || []).filter(r => !blank(r.atividade));
+      const issues = [];
+      rows.forEach(r => {
+        const vals = ["p1", "p2", "p3", "p4"].map(k => r[k] || "");
+        if (vals.every(v => !v)) return;
+        const as = vals.filter(v => v === "A" || v === "A/R").length, rs = vals.filter(v => v === "R" || v === "A/R").length;
+        if (as !== 1) issues.push("\"" + r.atividade + "\": precisa de exatamente um A (tem " + as + ").");
+        if (!rs) issues.push("\"" + r.atividade + "\": ninguém executa (falta R).");
+      });
+      if (issues.length) box.append(el("ul", { class: "issues" }, issues.map(t => el("li", { text: t }))));
+      else if (rows.some(r => ["p1", "p2", "p3", "p4"].some(k => r[k]))) box.append(el("p", { class: "ok-line", text: "Matriz consistente: cada atividade tem um único A e alguém que executa." }));
+    });
+    return box;
+  },
+  ieMatrix(sec) {
+    const s = st(sec.id);
+    const Q = [["pe", "Projeto estratégico", "alto impacto · alto esforço"], ["qw", "Ganho rápido", "alto impacto · baixo esforço"], ["ev", "Evitar", "baixo impacto · alto esforço"], ["en", "Encaixe", "baixo impacto · baixo esforço"]];
+    const boxes = {}; const grid = el("div", { class: "ie-grid" });
+    Q.forEach(([id, n, sub]) => { const ul = el("ul"); boxes[id] = ul; grid.append(el("div", { class: "ie-q", "data-q": id }, el("b", { text: n }), el("small", { text: sub }), ul)); });
+    addUpd(sec.id, () => {
+      Object.values(boxes).forEach(u => u.replaceChildren());
+      (s.t.iniciativas || []).forEach((r, i) => { const q = ieQuad(r); if (q && !blank(r.iniciativa)) boxes[q.id].append(el("li", { text: (i + 1) + ". " + r.iniciativa.split("\n")[0].slice(0, 70) })); });
+    });
+    return el("div", { class: "block" }, el("h4", { text: "Matriz impacto × esforço" }),
+      el("div", { class: "ie" }, el("div", { class: "heat-y", text: "Impacto ↑" }), el("div", null, grid, el("div", { class: "heat-x", style: "margin-top:6px", text: "Esforço →  (menor à direita)" }))));
+  },
+  heat(sec) {
+    const s = st(sec.id), grid = el("div", { class: "heat" }), cells = {};
+    for (let imp = 5; imp >= 1; imp--) {
+      grid.append(el("div", { class: "ax", text: String(imp) }));
+      for (let p = 1; p <= 5; p++) { const c = el("div", { class: "hc", "data-z": String(riskZone(p * imp)), title: "Probabilidade " + p + " × Impacto " + imp }); cells[p + "-" + imp] = c; grid.append(c); }
+    }
+    grid.append(el("div"));
+    for (let p = 1; p <= 5; p++) grid.append(el("div", { class: "ax", text: String(p) }));
+    addUpd(sec.id, () => {
+      Object.values(cells).forEach(c => c.replaceChildren());
+      (s.t.riscos || []).forEach((r, i) => { if (riskScore(r) === null) return; cells[num(r.prob) + "-" + num(r.imp)]?.append(el("span", { text: "R" + (i + 1) })); });
+    });
+    return el("div", { class: "block" }, el("h4", { text: "Mapa de calor" }), el("p", { class: "hint", text: "Cada etiqueta R1, R2… é a linha da tabela acima." }),
+      el("div", { class: "heat-wrap" }, el("div", { class: "heat-y", text: "Impacto ↑" }), el("div", null, grid, el("div", { class: "heat-x", style: "text-align:center;margin-top:4px", text: "Probabilidade →" }))));
+  },
+  posSentence(sec) {
+    const s = st(sec.id), p = el("p", { class: "sentence" });
+    const parts = [["Para ", "para"], [", que ", "que"], [", a ", "marca"], [" é ", "categoria"], [" que ", "beneficio"], [". Diferente de ", "diferente"], [", porque ", "porque"], [".", null]];
+    addUpd(sec.id, () => {
+      p.replaceChildren();
+      parts.forEach(([txt, k]) => { p.append(txt); if (k) p.append(blank(s.v[k]) ? el("span", { class: "gap", text: "[" + k + "]" }) : el("mark", { text: s.v[k].trim() })); });
+    });
+    return p;
+  },
+  planSummary(sec) {
+    const s = st(sec.id), strip = el("div", { class: "status-strip" });
+    addUpd(sec.id, () => {
+      strip.replaceChildren();
+      const rows = (s.t.acoes || []).filter(r => !blank(r.acao));
+      const today = new Date().toISOString().slice(0, 10);
+      const tones = { "⬜ A fazer": "", "🔄 Em andamento": "acc", "✅ Concluído": "ok", "⛔ Bloqueado": "bad", "✖️ Descartado": "" };
+      STATUS.forEach(st_ => { const n = rows.filter(r => (r.status || "⬜ A fazer") === st_).length; strip.append(el("span", { class: "pill", "data-tone": tones[st_] || null, text: st_ + ": " + n })); });
+      const late = rows.filter(r => r.prazo && r.prazo < today && !["✅ Concluído", "✖️ Descartado"].includes(r.status)).length;
+      if (late) strip.append(el("span", { class: "pill", "data-tone": "hot", text: "Atrasadas: " + late }));
+      const ids = rows.map(r => (r.codigo || "").trim()).filter(Boolean); const dup = ids.filter((x, i) => ids.indexOf(x) !== i);
+      if (dup.length) strip.append(el("span", { class: "pill", "data-tone": "warn", text: "ID repetido: " + [...new Set(dup)].join(", ") }));
+    });
+    return strip;
+  }
+};
+
+/* ---------- frente de marca: blocos calculados ---------- */
+const colorOf = k => { const v = st("m_visual").v[k]; return /^#[0-9a-f]{6}$/i.test(v || "") ? v : CDEF[k]; };
+const fontOf = k => { const v = st("m_visual").v[k]; return FONTS.includes(v) ? v : (k === "fonte_titulo" ? "Sora" : "Inter"); };
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+function loadBrandFonts() {
+  const fs = [...new Set([fontOf("fonte_titulo"), fontOf("fonte_texto")])].filter(f => f !== "IBM Plex Sans");
+  let l = document.getElementById("brand-fonts");
+  if (!fs.length) { if (l) l.remove(); return; }
+  const href = "https://fonts.googleapis.com/css2?" + fs.map(f => "family=" + f.replace(/ /g, "+") + ":wght@400;600;700").join("&") + "&display=swap";
+  if (!l) { l = el("link", { id: "brand-fonts", rel: "stylesheet" }); document.head.append(l); }
+  if (l.getAttribute("href") !== href) l.setAttribute("href", href);
+}
+function brandPreview() {
+  const host = el("div");
+  const box = el("section", { class: "sec", id: "sec-m_previa" },
+    el("div", { class: "sec-head" }, el("div", { class: "t" }, el("h3", { text: "Prévia da marca" }),
+      el("div", { class: "who", text: "Atualiza enquanto vocês preenchem nome, assinatura, cores e fontes nas seções abaixo." }))), host);
+  addUpd("m_previa", () => {
+    const n = st("m_nome").v;
+    const nm = (n.escolhido || "").trim() || (st("s0_ficha").v.nome || "").trim() || "Sua marca";
+    const tg = (n.tagline || "").trim() || "Sua assinatura aparece aqui";
+    loadBrandFonts();
+    const vars = "--p:" + colorOf("c1") + ";--s:" + colorOf("c2") + ";--a:" + colorOf("c3") + ";--d:" + colorOf("c4") + ";--l:" + colorOf("c5") + ";--ft:'" + fontOf("fonte_titulo") + "';--fb:'" + fontOf("fonte_texto") + "'";
+    host.replaceChildren(el("div", { class: "bp", style: vars },
+      el("div", { class: "bp-hero" }, el("div", { class: "bp-logo", text: nm }), el("p", { class: "bp-tg", text: tg }), el("span", { class: "bp-btn", text: "Agendar diagnóstico" })),
+      el("div", { class: "bp-row" },
+        el("div", { class: "bp-c bp-card" }, el("div", { class: "bp-h", style: "color:var(--p)", text: nm }), el("div", null, el("b", { text: "Nome Sobrenome" }), el("div", { class: "bp-sm", text: "Sócio · contato@suamarca.com.br" }))),
+        el("div", { class: "bp-c bp-post" }, el("span", { class: "bp-chip", text: "Automação" }), el("div", { class: "bp-h", text: "Quanto tempo sua equipe perde por semana cobrando documentos?" }), el("div", { class: "bp-sm", text: nm })),
+        el("div", { class: "bp-c bp-ui" }, el("div", { class: "bp-sm", text: "Horas recuperadas no mês" }), el("div", { class: "bp-k", text: "38 h" }), el("span", { class: "bp-chip", text: "+12% sobre o mês anterior" })))),
+      el("p", { class: "note", text: "Textos e números da prévia são de exemplo. As cores e fontes iniciais também, até vocês escolherem as suas em Identidade visual." }));
+  });
+  return box;
+}
+Object.assign(CUSTOM, {
+  palette(sec) {
+    const s = st(sec.id), g = el("div", { class: "sw" }), codes = {};
+    CPAPEL.forEach(([k, l]) => {
+      const inp = el("input", { type: "color", id: "f-" + sec.id + "-" + k }); inp.value = colorOf(k); inp.dataset.bind = "v:" + k; if (!canWrite) inp.disabled = true;
+      const code = el("code", { text: colorOf(k) }); codes[k] = code;
+      g.append(el("label", { for: inp.id }, el("span", { text: l }), inp, code));
+    });
+    const PARES = [["c4", "c5", "Texto escuro sobre fundo claro"], ["c5", "c1", "Texto claro sobre a primária"], ["c5", "c2", "Texto claro sobre a secundária"], ["c4", "c3", "Texto escuro sobre o acento"], ["c3", "c5", "Acento sobre fundo claro (links, ícones)"]];
+    const tb = el("tbody");
+    addUpd(sec.id, () => {
+      for (const k in codes) codes[k].textContent = colorOf(k);
+      tb.replaceChildren(...PARES.map(([a, b, l]) => { const r = ratio(colorOf(a), colorOf(b));
+        return el("tr", null, el("th", null, el("span", { class: "cdot", style: "background:" + colorOf(a) }), el("span", { class: "cdot", style: "background:" + colorOf(b) }), " " + l),
+          el("td", { text: r.toFixed(1).replace(".", ",") + ":1" }),
+          el("td", null, el("span", { class: "pill", "data-tone": r >= 4.5 ? "ok" : r >= 3 ? "warn" : "bad", text: r >= 4.5 ? "Texto de qualquer tamanho" : r >= 3 ? "Só títulos grandes e ícones" : "Não use para texto" }))); }));
+    });
+    return el("div", { class: "block" }, el("h4", { text: "Paleta de cores" }), g, el("h4", { text: "Teste de contraste" }),
+      el("div", { class: "ref" }, el("table", null, el("thead", null, el("tr", null, el("th", { text: "Combinação" }), el("th", { text: "Contraste" }), el("th", { text: "Uso permitido" }))), tb)),
+      el("p", { class: "note", text: "Critério WCAG: 4,5:1 para texto normal e 3:1 para texto grande." }));
+  },
+  pmap(sec) {
+    const s = st(sec.id), host = el("div", { class: "pm" }), pos = v => 8 + (v - 1) / 4 * 84;
+    addUpd(sec.id, () => {
+      host.replaceChildren();
+      [["l", "x1"], ["r", "x5"], ["b", "y1"], ["t", "y5"]].forEach(([c, k]) => { if (!blank(s.v[k])) host.append(el("span", { class: "pml " + c, text: s.v[k] })); });
+      const seen = {};
+      (s.t.marcas || []).forEach(r => {
+        if (blank(r.x) || blank(r.y)) return;
+        const x = num(r.x), y = num(r.y), key = x + "-" + y, o = (seen[key] = (seen[key] || 0) + 1) - 1;
+        host.append(el("div", { class: "pt" + (r.tipo === "Nós" ? " us" : r.tipo === "Posição desejada" ? " goal" : "") + (x >= 4 ? " fl2" : ""), style: "left:" + pos(x) + "%;bottom:calc(" + pos(y) + "% - " + (o * 18) + "px)" }, el("i"), el("span", { text: r.marca || "sem nome" })));
+      });
+    });
+    return el("div", { class: "block" }, el("h4", { text: "Mapa perceptivo" }), el("p", { class: "hint", text: "Ponto cheio laranja = vocês; tracejado = posição desejada; cinza = concorrentes." }), host);
+  },
+  arqGrid(sec) {
+    const s = st(sec.id), g = el("div", { class: "arq" });
+    addUpd(sec.id, () => g.replaceChildren(...ARQ.map(([n, d]) => { const c = s.v.principal === n ? "on1" : s.v.secundario === n ? "on2" : null;
+      return el("div", { class: c }, el("b", { text: n + (c === "on1" ? " · principal" : c === "on2" ? " · secundário" : "") }), d); })));
+    return g;
+  },
+  persSummary(sec) {
+    const s = st(sec.id), p = el("p", { class: "sentence" });
+    addUpd(sec.id, () => {
+      const rs = (s.t.eixos || []).filter(r => !blank(r.nota));
+      if (!rs.length) { p.textContent = "Dê as notas para ver o resumo da personalidade da marca."; return; }
+      p.textContent = "Em resumo, a marca é " + rs.map(r => { const v = num(r.nota), a = (r.a || "").toLowerCase(), b = (r.b || "").toLowerCase();
+        return v < 3 ? (v === 1 ? "muito " : "") + a : v > 3 ? (v === 5 ? "muito " : "") + b : "entre " + a + " e " + b; }).join(", ") + ".";
+    });
+    return p;
+  },
+  pyramid(sec) {
+    const s = st(sec.id), host = el("div", { class: "pyr" });
+    addUpd(sec.id, () => {
+      const rows = s.t.keller || [];
+      const sg = n => { const r = rows.find(x => x.nivel === n) || {}, v = num(r.nota);
+        return el("div", { class: "sg", style: "background:color-mix(in srgb, var(--accent) " + (v * 10) + "%, var(--field))" }, el("b", { text: n }), el("span", { text: v ? v + " de 5" : "sem nota" })); };
+      host.replaceChildren(...[["Ressonância"], ["Julgamentos", "Sentimentos"], ["Desempenho", "Imagem"], ["Saliência"]].map((L, i) => el("div", { class: "lv", style: "width:" + [44, 66, 86, 100][i] + "%" }, L.map(sg))));
+    });
+    return el("div", { class: "block" }, host, el("p", { class: "note", text: "Constrói-se de baixo para cima: ressonância não aparece sem saliência e desempenho." }));
+  }
+});
+
+/* ====================== EVENTOS ====================== */
+function applyBind(secId, t) {
+  const s = st(secId), parts = t.dataset.bind.split(":");
+  if (parts[0] === "v") s.v[parts[1]] = t.value;
+  else if (parts[0] === "c") s.v[parts[1]] = t.checked;
+  else if (parts[0] === "t") {
+    const rows = s.t[parts[1]] || []; const r = rows.find(x => x.id === parts[2]);
+    if (r) r[parts[3]] = t.value;
+  }
+}
+function onEdit(e) {
+  const t = e.target; if (!t.dataset || !t.dataset.bind) return;
+  const secEl = t.closest("[data-sec]"); if (!secEl || !canWrite) return;
+  applyBind(secEl.dataset.sec, t);
+  if (t.tagName === "TEXTAREA") autosize(t);
+  markDirty(secEl.dataset.sec); runUpd();
+}
+main.addEventListener("input", onEdit);
+main.addEventListener("change", onEdit);
+main.addEventListener("focusout", () => setTimeout(() => {
+  [...pendingRender].forEach(id => { const n = document.getElementById("sec-" + id); if (n && !n.contains(document.activeElement)) { pendingRender.delete(id); rerenderSec(id); } });
+}, 0));
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+
+/* ====================== EXPORTAÇÃO (MARKDOWN) ====================== */
+const mdCell = v => String(v ?? "").replace(/\|/g, "\\|").replace(/\n+/g, "<br>").trim();
+function calcText(c, r, rows, s) { const o = c.fn(r, rows, s); return o ? (o.pill !== undefined ? o.pill : o.text) : ""; }
+function secMarkdown(sec) {
+  const s = st(sec.id), out = ["### " + sec.titulo, "_Líder: " + sec.lider + " · Apoio: " + sec.apoio + "_", ""];
+  sec.blocks.forEach(b => {
+    if (b.title) out.push("**" + b.title + "**", "");
+    if (b.type === "fields") b.items.forEach(i => out.push("- **" + i.label + ":** " + (blank(s.v[i.k]) ? "_(vazio)_" : mdCell(s.v[i.k]))));
+    else if (b.type === "grid") b.cells.forEach(c => out.push("- **" + c.label + ":** " + (blank(s.v[c.k]) ? "_(vazio)_" : mdCell(s.v[c.k]))));
+    else if (b.type === "canvas") BMC.forEach(c => out.push("- **" + c.label + ":** " + (blank(s.v[c.k]) ? "_(vazio)_" : mdCell(s.v[c.k]))));
+    else if (b.type === "checklist") b.items.forEach(([k, l]) => out.push("- [" + (s.v[k] === true ? "x" : " ") + "] " + l));
+    else if (b.type === "table") {
+      const rows = rowsOf(sec.id, b);
+      const heads = b.cols.map(c => c.labelFrom ? (s.v[c.labelFrom] || "—") : c.label);
+      out.push("| " + heads.map(mdCell).join(" | ") + " |", "|" + heads.map(() => "---").join("|") + "|");
+      rows.forEach(r => out.push("| " + b.cols.map(c => mdCell(c.type === "calc" ? calcText(c, r, rows, s) : r[c.k])).join(" | ") + " |"));
+      if (!rows.length) out.push("| " + heads.map(() => "").join(" | ") + " |");
+    } else if (b.type === "custom" && b.name === "pe") {
+      out.push("- Mensalidade média: " + (s.v.ticket || "—") + " · Custo variável: " + (s.v.cvar || "—") + " · Imposto: " + (s.v.imposto || "—") + "% · Clientes mês 12: " + (s.v.clientes || "—"));
+      out.push("- Custos fixos/mês (soma): " + brl(sumTable("s2_custos", "fixos")) + " · Investimento inicial (soma): " + brl(sumTable("s2_invest", "itens")));
+    } else if (b.type === "custom" && b.name === "fatorR") {
+      const f = num(s.v.receita12) ? num(s.v.folha12) / num(s.v.receita12) : null;
+      out.push("- Receita 12m: " + (s.v.receita12 || "—") + " · Folha 12m: " + (s.v.folha12 || "—") + " · Fator R: " + (f === null ? "—" : pct(f) + (f >= .28 ? " (Anexo III)" : " (Anexo V)")));
+    } else if (b.type === "custom" && b.name === "palette") {
+      CPAPEL.forEach(([k, l]) => out.push("- **" + l + ":** " + (blank(s.v[k]) ? "_(vazio; prévia usa " + CDEF[k] + ")_" : s.v[k])));
+    } else if (b.type === "names") return;
+    out.push("");
+  });
+  return out.join("\n");
+}
+function phaseMarkdown(p) { return [(p.n === "M" ? "## Frente de marca. " : "## Fase " + p.n + ". ") + p.nome, "_Líder da fase: " + p.lider + " · Apoios: " + p.apoio + "_", ""].concat(p.secs.map(secMarkdown)).join("\n"); }
+async function copyText(txt, label) {
+  try { await navigator.clipboard.writeText(txt); toast(label + " copiado. Cole na conversa com a consultoria."); }
+  catch (e) { showModal(txt); }
+}
+$("#btn-copy-all").addEventListener("click", () => copyText("# Caderno de Estruturação\n\n" + ALLP.map(phaseMarkdown).join("\n\n"), "Caderno"));
+$("#btn-copy-phase").addEventListener("click", () => { if (route === "visao") return; copyText(phaseMarkdown(routeP()), "Fase"); });
+function showModal(txt) {
+  const ta = el("textarea", { id: "export-text", readonly: true, "aria-label": "Texto do caderno em Markdown" }); ta.value = txt;
+  const close = el("button", { class: "btn", type: "button", text: "Fechar" });
+  const m = el("div", { class: "modal", role: "dialog", "aria-modal": "true" }, el("div", { class: "modal-box" },
+    el("b", { text: "Copie o texto abaixo" }), el("p", { class: "uso", text: "A cópia automática não está disponível aqui. O texto já está selecionado: use Ctrl+C ou Cmd+C." }), ta, el("div", { class: "row-actions" }, close)));
+  close.addEventListener("click", () => m.remove()); m.addEventListener("click", e => { if (e.target === m) m.remove(); });
+  $("#overlay-root").append(m); ta.focus(); ta.select();
+}
+function toast(msg) { const t = el("div", { class: "toast", role: "status", text: msg }); document.body.append(t); setTimeout(() => t.remove(), 3200); }
+
+/* ====================== GITHUB (armazenamento compartilhado) ====================== */
+const GH = { owner: "nickother", repo: "Emp.Automacoes", path: "dados/respostas.json", branch: "main" };
+const TOKEN_KEY = "caderno-gh-token", PEND_KEY = "caderno-pendentes-v1";
+let remote = { doc: {}, sha: null }, ghError = null, pushing = false, again = false, retryTimer = null;
+let pending = {};
+try { pending = JSON.parse(localStorage.getItem(PEND_KEY) || "{}") || {}; } catch (e) { pending = {}; }
+const ghToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } };
+const norm = x => ({ v: (x && x.v) || {}, t: (x && x.t) || {} });
+const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
+const b64enc = s => { const b = new TextEncoder().encode(s); let bin = ""; for (let i = 0; i < b.length; i += 0x8000) bin += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(bin); };
+const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g, "")), c => c.charCodeAt(0)));
+function savePending() { try { localStorage.setItem(PEND_KEY, JSON.stringify(pending)); } catch (e) {} }
+function ghErr(status, j) {
+  const e = new Error((j && j.message) || ("HTTP " + status)); e.status = status;
+  e.code = status === 401 ? "auth" : status === 403 ? (/rate limit/i.test(e.message) ? "rate" : "auth") : status === 404 ? "notfound" : (status === 409 || status === 422) ? "conflict" : "net";
+  return e;
+}
+async function ghFetch(method, body) {
+  const url = "https://api.github.com/repos/" + GH.owner + "/" + GH.repo + "/contents/" + GH.path + (method === "GET" ? "?ref=" + GH.branch + "&_=" + Date.now() : "");
+  const headers = { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken(), "X-GitHub-Api-Version": "2022-11-28" };
+  if (body) headers["Content-Type"] = "application/json";
+  let r;
+  try { r = await fetch(url, { method, headers, cache: "no-store", body: body ? JSON.stringify(body) : undefined }); }
+  catch (e) { const x = new Error("rede"); x.code = "net"; throw x; }
+  let j = null; try { j = await r.json(); } catch (e) {}
+  return { status: r.status, ok: r.ok, j };
+}
+async function fetchRemote() {
+  const r = await ghFetch("GET");
+  if (r.status === 404 && r.j && /not found/i.test(r.j.message || "")) {
+    // O arquivo pode não existir ainda; confirma que o repositório é acessível.
+    const t = await fetch("https://api.github.com/repos/" + GH.owner + "/" + GH.repo, { headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + ghToken() }, cache: "no-store" }).catch(() => null);
+    if (t && t.ok) return { doc: {}, sha: null };
+  }
+  if (!r.ok) throw ghErr(r.status, r.j);
+  let data = {};
+  try { data = JSON.parse(b64dec(r.j.content || "")); } catch (e) { data = {}; }
+  const doc = {}, extra = {}; const sec = (data && data.secoes) || {};
+  for (const k in sec) { if (SECS[k]) doc[k] = norm(sec[k]); else extra[k] = sec[k]; }
+  return { doc, sha: r.j.sha, extra };
+}
+async function putRemote(doc, ids) {
+  const file = { formato: "caderno-estruturacao-v1", atualizadoEm: new Date().toISOString(), secoes: Object.assign({}, remote.extra || {}, doc) };
+  const nomes = ids.map(id => SECS[id] ? SECS[id].titulo : id).slice(0, 4).join(", ");
+  const body = { message: "Caderno: " + nomes + (ids.length > 4 ? " e mais " + (ids.length - 4) : ""), content: b64enc(JSON.stringify(file, null, 1) + "\n"), branch: GH.branch };
+  if (remote.sha) body.sha = remote.sha;
+  const r = await ghFetch("PUT", body);
+  if (!r.ok) throw ghErr(r.status, r.j);
+  return r.j.content.sha;
+}
+function applyRemote(doc, keep) {
+  const changed = [];
+  for (const id in SECS) {
+    if (keep.has(id) || dirty.has(id) || saving.has(id)) continue;
+    const cur = S[id];
+    if (!doc[id]) { if (cur && !same(cur, {})) { delete S[id]; changed.push(id); } continue; }
+    if (!same(cur, doc[id])) { S[id] = { v: clone(doc[id].v), t: clone(doc[id].t) }; changed.push(id); }
+  }
+  if (changed.length) {
+    if (route === "visao") render(); else changed.forEach(id => rerenderSec(id));
+    updateProgress(); saveLocal();
+  }
+  return changed;
+}
+function notifyConflict(lost, mineText) {
+  const nomes = lost.map(id => SECS[id].titulo).join(", ");
+  const ta = el("textarea", { readonly: true, "aria-label": "Sua versão das seções" }); ta.value = mineText;
+  const close = el("button", { class: "btn primary", type: "button", text: "Entendi" });
+  const m = el("div", { class: "modal", role: "dialog", "aria-modal": "true" }, el("div", { class: "modal-box" },
+    el("b", { text: "Seu sócio salvou a mesma seção antes de você" }),
+    el("p", { class: "uso", text: "Em " + nomes + ", o caderno carregou a versão que já estava salva no GitHub para não apagar o que o outro escreveu. Sua versão está abaixo: copie o que quiser manter e preencha de novo na seção." }),
+    ta, el("div", { class: "row-actions" }, close)));
+  close.addEventListener("click", () => m.remove());
+  $("#overlay-root").append(m);
+}
+function handleSyncError(e) {
+  saveError = true;
+  if (e.code === "auth" || e.code === "notfound") { ghError = e.code; mode = "local"; renderBanner(); }
+  else { clearTimeout(retryTimer); retryTimer = setTimeout(() => { if (dirty.size) pushRemote(); }, 20000); }
+}
+async function pushRemote() {
+  if (mode !== "gh") return;
+  if (pushing) { again = true; return; }
+  pushing = true;
+  try {
+    for (let round = 0; round < 5 && dirty.size; round++) {
+      const ids = [...dirty];
+      ids.forEach(id => { dirty.delete(id); saving.add(id); }); setStatus();
+      const next = clone(remote.doc);
+      ids.forEach(id => { next[id] = norm(clone(st(id))); });
+      try {
+        remote.sha = await putRemote(next, ids); remote.doc = next; saveError = false;
+        ids.forEach(id => delete pending[id]);
+        ids.forEach(id => saving.delete(id));
+      } catch (e) {
+        ids.forEach(id => saving.delete(id));
+        if (e.code !== "conflict") { ids.forEach(id => dirty.add(id)); handleSyncError(e); break; }
+        let fresh;
+        try { fresh = await fetchRemote(); } catch (e2) { ids.forEach(id => dirty.add(id)); handleSyncError(e2); break; }
+        const lost = [];
+        ids.forEach(id => { if (same(fresh.doc[id], remote.doc[id])) dirty.add(id); else lost.push(id); });
+        const mine = lost.map(id => secMarkdown(SECS[id])).join("\n\n");
+        lost.forEach(id => delete pending[id]);
+        remote = fresh;
+        applyRemote(fresh.doc, new Set());
+        if (lost.length) notifyConflict(lost, mine);
+      }
+    }
+  } finally {
+    pushing = false; savePending(); saveLocal(); setStatus(); updateProgress();
+  }
+  if (again) { again = false; if (dirty.size) pushRemote(); }
+}
+async function pullRemote() {
+  if (mode !== "gh" || pushing || dirty.size || saving.size || document.hidden) return;
+  try {
+    const fresh = await fetchRemote();
+    if (fresh.sha === remote.sha || pushing || dirty.size || saving.size) return;
+    remote = fresh; applyRemote(fresh.doc, new Set());
+  } catch (e) { if (e.code === "auth" || e.code === "notfound") handleSyncError(e); }
+}
+async function connectGitHub() {
+  clearTimeout(retryTimer);
+  if (!ghToken()) { mode = "local"; ghError = null; loaded = true; setStatus(); render(); return; }
+  mode = "loading"; setStatus();
+  let fresh;
+  try { fresh = await fetchRemote(); }
+  catch (e) { mode = "local"; ghError = e.code; loaded = true; setStatus(); render(); return; }
+  remote = fresh; ghError = null; saveError = false;
+  // Alterações feitas neste navegador que ainda não subiram: sobem se ninguém mexeu na mesma seção.
+  const lost = [], keep = new Set();
+  for (const id in pending) {
+    if (!SECS[id]) { delete pending[id]; continue; }
+    if (same(fresh.doc[id], pending[id])) { keep.add(id); dirty.add(id); }
+    else if (!same(S[id], fresh.doc[id])) lost.push(id);
+    else delete pending[id];
+  }
+  const mine = lost.map(id => secMarkdown(SECS[id])).join("\n\n");
+  lost.forEach(id => delete pending[id]);
+  for (const id in SECS) if (!keep.has(id)) { if (fresh.doc[id]) S[id] = { v: clone(fresh.doc[id].v), t: clone(fresh.doc[id].t) }; else delete S[id]; }
+  mode = "gh"; loaded = true; savePending(); saveLocal(); setStatus(); render();
+  if (lost.length) notifyConflict(lost, mine);
+  if (dirty.size) pushRemote();
+}
+function openTokenModal() {
+  const has = !!ghToken();
+  const inp = el("input", { type: "password", id: "gh-token", autocomplete: "off", spellcheck: "false", placeholder: "github_pat_…", "aria-label": "Token do GitHub" });
+  const save = el("button", { class: "btn primary", type: "button", text: "Conectar" });
+  const out = has ? el("button", { class: "btn", type: "button", text: "Desconectar este navegador" }) : null;
+  const cancel = el("button", { class: "btn", type: "button", text: has ? "Fechar" : "Agora não" });
+  const m = el("div", { class: "modal", role: "dialog", "aria-modal": "true" }, el("div", { class: "modal-box gh-box" },
+    el("b", { text: has ? "Conexão com o GitHub" : "Conectar o caderno ao GitHub" }),
+    el("p", { class: "uso", html: "As respostas ficam salvas no repositório privado <b>" + GH.owner + "/" + GH.repo + "</b>. Cada sócio usa o próprio token do GitHub, que fica guardado só neste navegador." }),
+    el("ol", { class: "uso gh-steps" },
+      el("li", { html: "<b>Dono do repositório (" + GH.owner + "):</b> crie um <a href=\"https://github.com/settings/personal-access-tokens/new\" target=\"_blank\" rel=\"noopener\">token fine-grained</a>. Em <b>Repository access</b>, escolha <b>Only select repositories</b> e <b>" + GH.repo + "</b>; em <b>Permissions</b>, <b>Contents: Read and write</b>." }),
+      el("li", { html: "<b>Sócio colaborador:</b> o GitHub não deixa token fine-grained acessar repositório de outra pessoa. Crie um <a href=\"https://github.com/settings/tokens/new\" target=\"_blank\" rel=\"noopener\">token clássico</a> com o escopo <b>repo</b> e uma data de validade." }),
+      el("li", { text: "Gere o token, copie e cole abaixo." })),
+    el("label", { class: "f", for: "gh-token" }, el("span", { text: has ? "Trocar token" : "Token" }), inp),
+    el("div", { class: "row-actions" }, out, cancel, save)));
+  const closeM = () => m.remove();
+  save.addEventListener("click", () => {
+    const v = inp.value.trim(); if (!v) { inp.focus(); return; }
+    try { localStorage.setItem(TOKEN_KEY, v); } catch (e) { toast("Este navegador não deixou guardar o token."); return; }
+    closeM(); connectGitHub();
+  });
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") save.click(); });
+  if (out) out.addEventListener("click", () => { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} closeM(); mode = "local"; ghError = null; setStatus(); render(); });
+  cancel.addEventListener("click", closeM);
+  m.addEventListener("click", e => { if (e.target === m) closeM(); });
+  $("#overlay-root").append(m); inp.focus();
+}
+$("#btn-gh").addEventListener("click", openTokenModal);
+setInterval(pullRemote, 45000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pullRemote(); });
+window.addEventListener("online", () => { if (mode === "gh" && dirty.size) pushRemote(); else if (mode === "local" && ghToken() && ghError === "net") connectGitHub(); });
+window.addEventListener("beforeunload", e => { if (mode === "gh" && (dirty.size || saving.size)) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ====================== INICIALIZAÇÃO ====================== */
+loadLocal();
+render();
+if (ghToken()) connectGitHub();
+else { mode = "local"; loaded = true; setStatus(); render(); openTokenModal(); }
+})();
+</script>
