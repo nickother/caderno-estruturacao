@@ -229,21 +229,25 @@ table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
 
 /* frente de marca */
 .bp{display:grid;gap:10px;font-family:var(--fb),var(--f-body)}
-.bp-hero{background:var(--p);color:var(--l);border-radius:12px;padding:clamp(20px,3.5vw,40px);display:grid;gap:10px;min-height:210px;align-content:center}
+.bp-hero{background:var(--p);color:var(--onp);border-radius:12px;padding:clamp(20px,3.5vw,40px);display:grid;gap:10px;min-height:210px;align-content:center}
 .bp-logo{font-family:var(--ft),var(--f-display);font-weight:700;font-size:clamp(28px,4.6vw,48px);line-height:1.05;overflow-wrap:anywhere}
 .bp-tg{margin:0;font-size:17px;max-width:40ch;opacity:.92}
-.bp-btn{justify-self:start;background:var(--a);color:var(--d);padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px}
+.bp-btn{justify-self:start;background:var(--a);color:var(--ona);padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px}
 .bp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .bp-c{border-radius:10px;padding:16px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .bp-card,.bp-ui{background:var(--l);color:var(--d);border:1px solid var(--line)}
-.bp-post{background:var(--s);color:var(--l)}
+.bp-post{background:var(--s);color:var(--ons)}
 .bp-h{font-family:var(--ft),var(--f-display);font-weight:700;font-size:19px;line-height:1.15}
 .bp-sm{font-size:12.5px;opacity:.82}
 .bp-k{font-family:var(--ft),var(--f-display);font-size:32px;font-weight:700;color:var(--p);line-height:1}
-.bp-chip{align-self:flex-start;background:var(--a);color:var(--d);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
-.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.sw label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
-.sw input[type=color]{height:80px;padding:3px;cursor:pointer}
+.bp-chip{align-self:flex-start;background:var(--a);color:var(--ona);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.bp-chip.r{background:var(--r);color:var(--onr)} .bp-chip.v{background:var(--v);color:var(--onv)}
+.bp-chips{display:flex;gap:6px;flex-wrap:wrap}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sw .swc{display:flex;flex-direction:column;gap:6px;font-size:13px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.sw .swc>b{font-size:12.5px;color:var(--muted);font-weight:600}
+.sw input[type=color]{height:64px;padding:3px;cursor:pointer}
+.sw input[type=text],.sw textarea{font-size:13px}
 .sw code{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400}
 .cdot{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;border:1px solid var(--line);margin-right:3px}
 .arq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -265,7 +269,7 @@ table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
 .pml{position:absolute;font-size:12px;color:var(--muted);padding:5px 7px;max-width:45%}
 .pml.l{left:0;top:50%} .pml.r{right:0;top:50%;text-align:right} .pml.t{top:0;left:50%} .pml.b{bottom:0;left:50%}
 .rail a.mk .num{border-style:dashed}
-@media (max-width:900px){.bp-row{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.arq{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.bp-row{grid-template-columns:repeat(2,minmax(0,1fr))}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.arq{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:720px){.bp-row{grid-template-columns:minmax(0,1fr)}.sw,.arq{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media (max-width:900px){
@@ -832,8 +836,8 @@ const PERSONA_F = [["nome", "Nome fictício", "ex.: Carla"], ["cargo", "Cargo", 
   ["objetivos", "Objetivos", "ex.: crescer a carteira sem contratar na mesma proporção", 2], ["dores", "Dores", "ex.: cliente atrasa documentos; quem sai da equipe leva o processo junto", 2],
   ["objecoes", "Objeções", "ex.: já pago o sistema contábil; não tenho tempo para implantar", 2], ["onde", "Onde se informa", "ex.: LinkedIn, grupos de contadores, eventos do setor"],
   ["gatilho", "Gatilho de compra", "ex.: fechamento atrasado; saída de um funcionário", 2], ["frase", "Frase que essa pessoa diria", "ex.: \"Eu cresceria se não precisasse contratar a cada 20 clientes.\"", 2]];
-const CDEF = { c1: "#14325c", c2: "#1f7a63", c3: "#ff8a1f", c4: "#12161c", c5: "#f5f6f2" };
-const CPAPEL = [["c1", "Primária"], ["c2", "Secundária"], ["c3", "Acento"], ["c4", "Escuro (texto)"], ["c5", "Claro (fundo)"]];
+const CDEF = { c1: "#14325c", c2: "#1f7a63", c3: "#ff8a1f", c4: "#12161c", c5: "#f5f6f2", c6: "#1f9d55", c7: "#f2a900", c8: "#6b4fd8" };
+const CPAPEL = [["c1", "Base"], ["c4", "Neutro escuro (texto)"], ["c3", "Acento principal"], ["c2", "Secundária"], ["c6", "Acento de resultado"], ["c7", "Acento de valor"], ["c8", "Acento de personalização"], ["c5", "Neutro claro (fundo)"]];
 const ESTADO_NOME = { dominio: ["", "A verificar", "Livre", "Ocupado"], inpi: ["", "A verificar", "Sem conflito", "Conflito"], redes: ["", "A verificar", "Livres", "Ocupados"] };
 const nomeImpedido = r => [r.dominio, r.inpi, r.redes].some(x => /^(Ocupad|Conflito)/.test(x || ""));
 const nomeScore = r => ["mem", "pro", "ade"].some(k => blank(r[k])) ? null : num(r.mem) + num(r.pro) + num(r.ade);
@@ -982,6 +986,11 @@ const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Brandi
     uso: "Cinco papéis de cor, duas fontes e a direção do logo. A paleta e as fontes iniciais são só exemplo para a prévia não começar vazia: troquem à vontade.",
     blocks: [
       { type: "custom", name: "palette" },
+      { type: "fields", title: "Sobre a paleta", items: [
+        { k: "paleta_nome", label: "Nome da paleta", placeholder: "ex.: Tech Premium" },
+        { k: "paleta_pos", label: "Posicionamento", rows: 2, hint: "O que a paleta comunica" },
+        { k: "paleta_prop", label: "Proporção de uso", rows: 2, placeholder: "ex.: 50% base · 20% acento · 15% neutros claros · 10% resultado · 5% valor" },
+        { k: "paleta_uso", label: "Quando usar", rows: 2, placeholder: "ex.: site, apresentações, painéis" } ] },
       { type: "static", name: "cores" },
       { type: "fields", title: "Tipografia", items: [
         { k: "fonte_titulo", label: "Fonte de títulos", type: "select", options: [""].concat(FONTS) },
@@ -1484,7 +1493,7 @@ const STATIC = {
 };
 
 /* ---------- blocos calculados ---------- */
-const CUSTOM_KEYS = { pe: ["ticket", "imposto", "cvar", "clientes"], fatorR: ["receita12", "folha12"], palette: ["c1", "c2", "c3", "c4", "c5"] };
+const CUSTOM_KEYS = { pe: ["ticket", "imposto", "cvar", "clientes"], fatorR: ["receita12", "folha12"], palette: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"] };
 const sumTable = (secId, k) => { const t = st(secId).t[k]; return Array.isArray(t) ? t.reduce((a, r) => a + num(r.valor), 0) : 0; };
 const tile = (label, tone) => { const b = el("b", { text: "—" }), em = el("em"); const t = el("div", { class: "tile", "data-tone": tone || null }, el("small", { text: label }), b, em); return { t, b, em }; };
 
@@ -1630,6 +1639,8 @@ const colorOf = k => { const v = st("m_visual").v[k]; return /^#[0-9a-f]{6}$/i.t
 const fontOf = k => { const v = st("m_visual").v[k]; return FONTS.includes(v) ? v : (k === "fonte_titulo" ? "Sora" : "Inter"); };
 const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const onColor = k => ratio(colorOf(k), colorOf("c5")) >= ratio(colorOf(k), colorOf("c4")) ? colorOf("c5") : colorOf("c4");
+const tonePill = r => el("span", { class: "pill", "data-tone": r >= 4.5 ? "ok" : r >= 3 ? "warn" : "bad", text: (r >= 4.5 ? "Texto de qualquer tamanho" : r >= 3 ? "Só títulos grandes e ícones" : "Não use para texto") + " · " + r.toFixed(1).replace(".", ",") + ":1" });
 function loadBrandFonts() {
   const fs = [...new Set([fontOf("fonte_titulo"), fontOf("fonte_texto")])].filter(f => f !== "IBM Plex Sans");
   let l = document.getElementById("brand-fonts");
@@ -1648,13 +1659,15 @@ function brandPreview() {
     const nm = (n.escolhido || "").trim() || (st("s0_ficha").v.nome || "").trim() || "Sua marca";
     const tg = (n.tagline || "").trim() || "Sua assinatura aparece aqui";
     loadBrandFonts();
-    const vars = "--p:" + colorOf("c1") + ";--s:" + colorOf("c2") + ";--a:" + colorOf("c3") + ";--d:" + colorOf("c4") + ";--l:" + colorOf("c5") + ";--ft:'" + fontOf("fonte_titulo") + "';--fb:'" + fontOf("fonte_texto") + "'";
+    const vars = "--p:" + colorOf("c1") + ";--s:" + colorOf("c2") + ";--a:" + colorOf("c3") + ";--d:" + colorOf("c4") + ";--l:" + colorOf("c5") + ";--r:" + colorOf("c6") + ";--v:" + colorOf("c7")
+      + ";--onp:" + onColor("c1") + ";--ons:" + onColor("c2") + ";--ona:" + onColor("c3") + ";--onr:" + onColor("c6") + ";--onv:" + onColor("c7")
+      + ";--ft:'" + fontOf("fonte_titulo") + "';--fb:'" + fontOf("fonte_texto") + "'";
     host.replaceChildren(el("div", { class: "bp", style: vars },
       el("div", { class: "bp-hero" }, el("div", { class: "bp-logo", text: nm }), el("p", { class: "bp-tg", text: tg }), el("span", { class: "bp-btn", text: "Agendar diagnóstico" })),
       el("div", { class: "bp-row" },
         el("div", { class: "bp-c bp-card" }, el("div", { class: "bp-h", style: "color:var(--p)", text: nm }), el("div", null, el("b", { text: "Nome Sobrenome" }), el("div", { class: "bp-sm", text: "Sócio · contato@suamarca.com.br" }))),
         el("div", { class: "bp-c bp-post" }, el("span", { class: "bp-chip", text: "Automação" }), el("div", { class: "bp-h", text: "Quanto tempo sua equipe perde por semana cobrando documentos?" }), el("div", { class: "bp-sm", text: nm })),
-        el("div", { class: "bp-c bp-ui" }, el("div", { class: "bp-sm", text: "Horas recuperadas no mês" }), el("div", { class: "bp-k", text: "38 h" }), el("span", { class: "bp-chip", text: "+12% sobre o mês anterior" })))),
+        el("div", { class: "bp-c bp-ui" }, el("div", { class: "bp-sm", text: "Horas recuperadas no mês" }), el("div", { class: "bp-k", text: "38 h" }), el("div", { class: "bp-chips" }, el("span", { class: "bp-chip r", text: "+12% sobre o mês anterior" }), el("span", { class: "bp-chip v", text: "ROI 4,8x" }))))),
       el("p", { class: "note", text: "Textos e números da prévia são de exemplo. As cores e fontes iniciais também, até vocês escolherem as suas em Identidade visual." }));
   });
   return box;
@@ -1662,23 +1675,30 @@ function brandPreview() {
 Object.assign(CUSTOM, {
   palette(sec) {
     const s = st(sec.id), g = el("div", { class: "sw" }), codes = {};
+    const txt = (k, ph, rows) => { const e = rows ? el("textarea", { rows: rows, placeholder: ph, "aria-label": ph }) : el("input", { type: "text", placeholder: ph, "aria-label": ph });
+      e.value = s.v[k] || ""; e.dataset.bind = "v:" + k; if (!canWrite) e.disabled = true; return e; };
     CPAPEL.forEach(([k, l]) => {
-      const inp = el("input", { type: "color", id: "f-" + sec.id + "-" + k }); inp.value = colorOf(k); inp.dataset.bind = "v:" + k; if (!canWrite) inp.disabled = true;
+      const inp = el("input", { type: "color", id: "f-" + sec.id + "-" + k, "aria-label": "Cor: " + l }); inp.value = colorOf(k); inp.dataset.bind = "v:" + k; if (!canWrite) inp.disabled = true;
       const code = el("code", { text: colorOf(k) }); codes[k] = code;
-      g.append(el("label", { for: inp.id }, el("span", { text: l }), inp, code));
+      g.append(el("div", { class: "swc" }, el("b", { text: l }), inp, code, txt("n_" + k, "Nome da cor"), txt("s_" + k, "Significado na marca", 2)));
     });
-    const PARES = [["c4", "c5", "Texto escuro sobre fundo claro"], ["c5", "c1", "Texto claro sobre a primária"], ["c5", "c2", "Texto claro sobre a secundária"], ["c4", "c3", "Texto escuro sobre o acento"], ["c3", "c5", "Acento sobre fundo claro (links, ícones)"]];
+    const nameOf = k => (s.v["n_" + k] || "").trim() || CPAPEL.find(x => x[0] === k)[1];
     const tb = el("tbody");
     addUpd(sec.id, () => {
       for (const k in codes) codes[k].textContent = colorOf(k);
-      tb.replaceChildren(...PARES.map(([a, b, l]) => { const r = ratio(colorOf(a), colorOf(b));
-        return el("tr", null, el("th", null, el("span", { class: "cdot", style: "background:" + colorOf(a) }), el("span", { class: "cdot", style: "background:" + colorOf(b) }), " " + l),
-          el("td", { text: r.toFixed(1).replace(".", ",") + ":1" }),
-          el("td", null, el("span", { class: "pill", "data-tone": r >= 4.5 ? "ok" : r >= 3 ? "warn" : "bad", text: r >= 4.5 ? "Texto de qualquer tamanho" : r >= 3 ? "Só títulos grandes e ícones" : "Não use para texto" }))); }));
+      const rows = [el("tr", null, el("th", null, el("span", { class: "cdot", style: "background:" + colorOf("c4") }), el("span", { class: "cdot", style: "background:" + colorOf("c5") }), " Texto do dia a dia: " + nameOf("c4") + " sobre " + nameOf("c5")),
+        el("td", null, tonePill(ratio(colorOf("c4"), colorOf("c5")))), el("td", { text: "—" }))];
+      ["c1", "c3", "c2", "c6", "c7", "c8"].forEach(k => {
+        const on = onColor(k), onName = on === colorOf("c5") ? "claro" : "escuro";
+        rows.push(el("tr", null, el("th", null, el("span", { class: "cdot", style: "background:" + colorOf(k) }), " " + nameOf(k)),
+          el("td", null, "Texto " + onName + " por cima: ", tonePill(ratio(colorOf(k), on))),
+          el("td", null, tonePill(ratio(colorOf(k), colorOf("c5"))))));
+      });
+      tb.replaceChildren(...rows);
     });
     return el("div", { class: "block" }, el("h4", { text: "Paleta de cores" }), g, el("h4", { text: "Teste de contraste" }),
-      el("div", { class: "ref" }, el("table", null, el("thead", null, el("tr", null, el("th", { text: "Combinação" }), el("th", { text: "Contraste" }), el("th", { text: "Uso permitido" }))), tb)),
-      el("p", { class: "note", text: "Critério WCAG: 4,5:1 para texto normal e 3:1 para texto grande." }));
+      el("div", { class: "ref" }, el("table", null, el("thead", null, el("tr", null, el("th", { text: "Cor" }), el("th", { text: "Como fundo (com o melhor texto)" }), el("th", { text: "Como texto sobre o neutro claro" }))), tb)),
+      el("p", { class: "note", text: "Critério WCAG: 4,5:1 para texto normal e 3:1 para texto grande. A prévia escolhe sozinha o texto claro ou escuro de melhor contraste em cada fundo." }));
   },
   pmap(sec) {
     const s = st(sec.id), host = el("div", { class: "pm" }), pos = v => 8 + (v - 1) / 4 * 84;
@@ -1770,7 +1790,7 @@ function secMarkdown(sec) {
       const f = num(s.v.receita12) ? num(s.v.folha12) / num(s.v.receita12) : null;
       out.push("- Receita 12m: " + (s.v.receita12 || "—") + " · Folha 12m: " + (s.v.folha12 || "—") + " · Fator R: " + (f === null ? "—" : pct(f) + (f >= .28 ? " (Anexo III)" : " (Anexo V)")));
     } else if (b.type === "custom" && b.name === "palette") {
-      CPAPEL.forEach(([k, l]) => out.push("- **" + l + ":** " + (blank(s.v[k]) ? "_(vazio; prévia usa " + CDEF[k] + ")_" : s.v[k])));
+      CPAPEL.forEach(([k, l]) => out.push("- **" + l + ":** " + (blank(s.v["n_" + k]) ? "" : s.v["n_" + k] + " ") + (blank(s.v[k]) ? "_(vazio; prévia usa " + CDEF[k] + ")_" : s.v[k]) + (blank(s.v["s_" + k]) ? "" : " — " + s.v["s_" + k])));
     } else if (b.type === "names") return;
     out.push("");
   });
