@@ -469,6 +469,32 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
 .pml{position:absolute;font-size:12px;color:var(--muted);padding:5px 7px;max-width:45%}
 .pml.l{left:0;top:50%} .pml.r{right:0;top:50%;text-align:right} .pml.t{top:0;left:50%} .pml.b{bottom:0;left:50%}
 
+/* vertentes (nichos) */
+.vt-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:2px 0}
+.vt-row small{color:var(--muted);font-size:12.5px}
+.seg{display:inline-flex;background:var(--sunken);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:600;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow-sm)}
+.toc{align-items:center}
+.toc-l{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--subtle);min-width:118px}
+.toc-l[data-tone="vio"]{color:var(--vio)} .toc-l[data-tone="teal"]{color:var(--teal-text)}
+.vt{display:flex;flex-direction:column;gap:20px}
+.vt[hidden],.toc[hidden]{display:none!important}
+.vt-h{display:flex;gap:14px;align-items:flex-start;padding:18px 22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(90deg,var(--vio-soft),var(--paper) 75%);box-shadow:var(--shadow-sm)}
+.vt-h[data-tone="teal"]{background:linear-gradient(90deg,var(--teal-soft),var(--paper) 75%)}
+.vt-dot{width:12px;height:36px;border-radius:6px;background:var(--vio-fill);flex:none;margin-top:2px}
+.vt-h[data-tone="teal"] .vt-dot{background:var(--teal)}
+.vt-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vt-t h2{font-size:20px;font-weight:600}
+.vt-t p{margin:2px 0 0;color:var(--muted);font-size:13.5px;max-width:80ch}
+.vt .sec{border-left:4px solid var(--vio-fill)}
+.vt[data-vt="frota"] .sec{border-left-color:var(--teal)}
+.vt-pill{margin-left:10px;vertical-align:3px;font-size:11px}
+.mapa-vt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:3px 0;font-size:13px;color:var(--text)}
+.mapa-grid .mapa-vt button.vt-mini{padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--vio-soft);color:var(--vio)}
+.mapa-grid .mapa-vt button.vt-mini[data-tone="teal"]{background:var(--teal-soft);color:var(--teal-text)}
+.mapa-grid .mapa-vt button.vt-mini:hover{text-decoration:underline}
 /* canvas e quadrantes conforme a largura da coluna central */
 @container (max-width:980px){
   .bmc{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"s v" "c r" "a k" "p p" "f g"}
@@ -597,6 +623,14 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
 /* ====================== CONFIGURAÇÃO DO CADERNO ====================== */
 const SCORE = ["", "1", "2", "3", "4", "5"];
 const NICHO_W = { dor: .25, pagar: .20, canal: .15, concorrencia: .15, tecnica: .15, timing: .10 };
+const SCORE_V2 = [["Dor mensurável em R$", 20], ["Capacidade de pagar", 15], ["Espaço competitivo", 15], ["Risco de IA embutida (inverso)", 10], ["Acesso ao canal", 15], ["Gatilho e urgência", 5], ["Viabilidade técnica", 10], ["Recorrência e expansão", 5], ["Fit dos sócios", 5]];
+const PRIMEIRO = ["Demanda revelada (alguém já tentou comprar)", "Já paga por sistema", "Velocidade até o 1º real", "Reaproveitamento entre clientes", "Caso revendível (abre o próximo)"];
+const NIVEL = ["", "Alta", "Média", "Baixa", "Desconhecida"];
+const GATES = ["G1 · Sistema líder com API ou exportação", "G2 · Paga a faixa de entrada (R$ 700–1.500/mês)", "G3 · Líder do setor sem IA nativa cobrindo o fluxo", "G4 · Dados sensíveis com caminho para LGPD", "G5 · Setor não vetado pelos sócios", "G6 · Segunda porta só com 3 pagantes, 1 caso e 70% reaproveitado"];
+const GATE_ST = ["", "Passa", "Atenção", "Em aberto", "Falha"];
+const CONSELHO = ["Estratégia", "CFO", "Comercial", "Vendas", "Marketing e Branding", "Processos e Operações", "Tecnologia e Automação", "Inteligência Artificial", "Logística e Supply Chain", "Tributário", "Compliance e Riscos", "Governança", "Gestão de Projetos"];
+const VOTOS = ["", "Confecção primeiro", "Transportadoras primeiro", "As duas, com papéis diferentes", "Faltam dados para votar"];
+const CAMADAS = ["", "Venda e atendimento", "Operação e produção", "Financeiro e cobrança", "Fiscal e documentos", "Pessoas e jornada", "Gestão e dados"];
 const STATUS = ["⬜ A fazer", "🔄 Em andamento", "✅ Concluído", "⛔ Bloqueado", "✖️ Descartado"];
 
 const PHASES = [
@@ -632,11 +666,11 @@ const PHASES = [
 { n: 1, nome: "Estratégia e modelo de negócio", lider: "Consultor de Estratégia", apoio: "Marketing, Comercial, CFO",
   objetivo: "Proposta de valor, público, concorrência e metas. Aqui moram as matrizes de leitura de ambiente.",
   secs: [
-  { id: "s1_bmc", titulo: "Business Model Canvas", lider: "Consultor de Estratégia", apoio: "CFO, Comercial",
+  { id: "s1_bmc", nicho: true, titulo: "Business Model Canvas", lider: "Consultor de Estratégia", apoio: "CFO, Comercial",
     uso: "Os 9 blocos do modelo de negócio. Preencha da direita para a esquerda: <b>segmentos → proposta → canais → relacionamento → receitas</b>, depois o lado da operação.",
     blocks: [{ type: "canvas" }]
   },
-  { id: "s1_swot", titulo: "Análise SWOT e SWOT cruzada", lider: "Consultor de Estratégia", apoio: "Marketing, CFO",
+  { id: "s1_swot", nicho: true, titulo: "Análise SWOT e SWOT cruzada", lider: "Consultor de Estratégia", apoio: "Marketing, CFO",
     uso: "Forças e fraquezas são <b>internas</b> (vocês controlam). Oportunidades e ameaças são <b>externas</b> (o mercado decide). Depois cruze os quadrantes para virar estratégia.",
     blocks: [
       { type: "grid", cols: 2, title: "SWOT", cells: [
@@ -651,7 +685,7 @@ const PHASES = [
         { k: "wt", label: "DA · Evitar", sub: "reduzir exposição onde fraqueza encontra ameaça", tone: "t" } ] }
     ]
   },
-  { id: "s1_pestel", titulo: "Análise PESTEL", lider: "Consultor de Estratégia", apoio: "Tributário, Compliance",
+  { id: "s1_pestel", nicho: true, titulo: "Análise PESTEL", lider: "Consultor de Estratégia", apoio: "Tributário, Compliance",
     uso: "Fatores do macroambiente: Político, Econômico, Social, Tecnológico, Ambiental e Legal. Marque se cada um é oportunidade ou ameaça e qual a resposta.",
     blocks: [{ type: "table", k: "fatores", add: "Adicionar fator", cols: [
       { k: "fator", label: "Dimensão", type: "select", options: ["", "Político", "Econômico", "Social", "Tecnológico", "Ambiental", "Legal"], w: 9 },
@@ -661,7 +695,7 @@ const PHASES = [
       { k: "resposta", label: "Nossa resposta", type: "long", w: 16 }
     ]}]
   },
-  { id: "s1_porter", titulo: "Cinco Forças de Porter", lider: "Consultor de Estratégia", apoio: "Comercial",
+  { id: "s1_porter", nicho: true, titulo: "Cinco Forças de Porter", lider: "Consultor de Estratégia", apoio: "Comercial",
     uso: "Dê nota de 1 (fraca) a 5 (muito forte) para cada força. Quanto mais fortes as forças, menos atrativo o mercado e mais importante a diferenciação.",
     blocks: [
       { type: "table", k: "forcas", fixed: true, seedRows: [
@@ -678,7 +712,7 @@ const PHASES = [
       { type: "custom", name: "porterSummary" }
     ]
   },
-  { id: "s1_concorrencia", titulo: "Matriz de concorrentes", lider: "Consultor de Estratégia", apoio: "Marketing, Comercial",
+  { id: "s1_concorrencia", nicho: true, titulo: "Matriz de concorrentes", lider: "Consultor de Estratégia", apoio: "Marketing, Comercial",
     uso: "Inclua concorrentes diretos, softwares que resolvem parte do problema e a alternativa \"o cliente faz em casa\". A última coluna é a que importa: a lacuna que vocês ocupam.",
     blocks: [{ type: "table", k: "concorrentes", add: "Adicionar concorrente", cols: [
       { k: "nome", label: "Concorrente", type: "text", w: 10 },
@@ -689,24 +723,31 @@ const PHASES = [
       { k: "lacuna", label: "Lacuna para nós", type: "long", w: 14 }
     ]}]
   },
-  { id: "s1_nichos", titulo: "Matriz de priorização de nichos", lider: "Consultor de Estratégia", apoio: "CFO, Comercial",
-    uso: "Matriz de decisão ponderada. Nota de 1 a 5 em cada critério (5 = melhor para nós). Em <b>Espaço competitivo</b>, 5 significa pouca concorrência. O total vai de 1 a 5.",
-    blocks: [{ type: "table", k: "nichos", add: "Adicionar nicho", cols: [
-      { k: "nicho", label: "Nicho", type: "text", w: 11 },
-      { k: "dor", label: "Dor", weight: NICHO_W.dor, type: "score", w: 5 },
-      { k: "pagar", label: "Disposição a pagar", weight: NICHO_W.pagar, type: "score", w: 5 },
-      { k: "canal", label: "Acesso / canal", weight: NICHO_W.canal, type: "score", w: 5 },
-      { k: "concorrencia", label: "Espaço competitivo", weight: NICHO_W.concorrencia, type: "score", w: 5 },
-      { k: "tecnica", label: "Facilidade técnica", weight: NICHO_W.tecnica, type: "score", w: 5 },
-      { k: "timing", label: "Urgência / timing", weight: NICHO_W.timing, type: "score", w: 5 },
-      { k: "total", label: "Total ponderado", type: "calc", w: 9, fn: (r, rows) => {
-          const t = nichoScore(r); if (t === null) return { text: "—" };
-          const best = Math.max(...rows.map(nichoScore).filter(x => x !== null));
-          return { meter: t / 5, text: t.toFixed(2).replace(".", ","), tone: t === best ? "ok" : "" }; } },
-      { k: "obs", label: "Observação", type: "long", w: 14 }
-    ]}]
+  { id: "s1_nichos", titulo: "Scorecard dos dois nichos", lider: "Consultor de Estratégia", apoio: "CFO, Comercial, Tecnologia",
+    uso: "O scorecard v2 do Analisador de Mercado aplicado às duas vertentes. Nota de 1 a 5 em cada critério (5 = melhor para nós; em <b>Espaço competitivo</b> e <b>Risco de IA embutida</b>, 5 = ninguém ocupando o nosso fluxo). O total vai de 0 a 100. Toda nota precisa de evidência na linha; nota sem evidência é palpite.",
+    blocks: [
+      { type: "table", k: "criterios", fixed: true, seedRows: SCORE_V2.map(([criterio, peso]) => ({ criterio, peso: String(peso) })), cols: [
+        { k: "criterio", label: "Critério", type: "lock", w: 10 },
+        { k: "peso", label: "Peso", type: "lock", w: 4 },
+        { k: "conf", label: "Confecção", type: "score", w: 5 },
+        { k: "frota", label: "Transpor­tadoras", type: "score", w: 5 },
+        { k: "ev_conf", label: "Evidência · Confecção", type: "long", w: 15 },
+        { k: "ev_frota", label: "Evidência · Transportadoras", type: "long", w: 15 }
+      ]},
+      { type: "custom", name: "scoreTotals" },
+      { type: "table", k: "primeiro", fixed: true, title: "Critérios de primeiro cliente", hint: "Para escolher mercado pesam tamanho, dor e espaço. Para escolher o primeiro cliente pesa outra coisa: quem já está com dinheiro na mão e quão rápido sai o primeiro real.", seedRows: PRIMEIRO.map(criterio => ({ criterio })), cols: [
+        { k: "criterio", label: "Critério", type: "lock", w: 11 },
+        { k: "conf", label: "Confecção", type: "select", options: NIVEL, w: 7 },
+        { k: "frota", label: "Transportadoras", type: "select", options: NIVEL, w: 7 },
+        { k: "obs", label: "Por quê", type: "long", w: 22 } ]},
+      { type: "table", k: "gates", fixed: true, title: "Gates de entrada", hint: "Regras de eliminação do analisador. Gate em Falha elimina ou rebaixa a vertente; Em aberto vira ação no plano.", seedRows: GATES.map(gate => ({ gate })), cols: [
+        { k: "gate", label: "Gate", type: "lock", w: 13 },
+        { k: "conf", label: "Confecção", type: "select", options: GATE_ST, w: 7 },
+        { k: "frota", label: "Transportadoras", type: "select", options: GATE_ST, w: 7 },
+        { k: "obs", label: "Situação e próximo passo", type: "long", w: 20 } ]}
+    ]
   },
-  { id: "s1_persona", titulo: "Perfil de cliente ideal (ICP) e persona", lider: "Marketing e Branding", apoio: "Vendas",
+  { id: "s1_persona", nicho: true, titulo: "Perfil de cliente ideal (ICP) e persona", lider: "Marketing e Branding", apoio: "Vendas",
     uso: "ICP é a empresa ideal; persona é a pessoa que decide dentro dela. Escreva com as palavras que o cliente usa.",
     blocks: [{ type: "fields", items: [
       { k: "segmento", label: "Segmento e porte da empresa", rows: 2 },
@@ -748,11 +789,10 @@ const PHASES = [
       { k: "valor", label: "Valor R$/mês", type: "num", w: 8 }
     ], footer: { sum: { valor: "money" } } }]
   },
-  { id: "s2_preco", titulo: "Precificação por oferta", lider: "CFO", apoio: "Comercial, Tributário",
+  { id: "s2_preco", nicho: true, titulo: "Precificação por oferta", lider: "CFO", apoio: "Comercial, Tributário",
     uso: "Margem de contribuição é o que sobra da mensalidade depois dos custos que crescem com cada cliente (mensagens de WhatsApp, chamadas de API de IA, hospedagem).",
     blocks: [{ type: "table", k: "ofertas", add: "Adicionar oferta", cols: [
       { k: "oferta", label: "Oferta", type: "text", w: 12 },
-      { k: "nicho", label: "Nicho", type: "text", w: 9 },
       { k: "implantacao", label: "Implantação R$", type: "num", w: 7 },
       { k: "mensal", label: "Mensalidade R$", type: "num", w: 7 },
       { k: "cvar", label: "Custo variável R$/mês", type: "num", w: 7 },
@@ -894,8 +934,8 @@ const PHASES = [
 { n: 5, nome: "Processos, operação e tecnologia", lider: "Processos e Operações", apoio: "Tecnologia, IA, Logística, BI",
   objetivo: "Mapear o processo central, escolher sistemas e priorizar automação e IA pelo retorno.",
   secs: [
-  { id: "s5_sipoc", titulo: "SIPOC do processo central", lider: "Processos e Operações", apoio: "BI",
-    uso: "Fornecedores → Entradas → Processo → Saídas → Clientes. Comece pelo processo que gera receita (ex.: da assinatura do contrato ao fluxo rodando no cliente).",
+  { id: "s5_sipoc", nicho: true, titulo: "SIPOC do processo central", lider: "Processos e Operações", apoio: "BI",
+    uso: "Fornecedores → Entradas → Processo → Saídas → Clientes, do jeito que a implantação acontece <b>nesta vertente</b>: os sistemas, os dados e os clientes finais mudam de um nicho para o outro.",
     blocks: [
       { type: "fields", items: [{ k: "processo", label: "Processo mapeado" }] },
       { type: "grid", cols: 5, cells: [
@@ -913,7 +953,7 @@ const PHASES = [
       { k: "status", label: "Status", type: "select", options: ["", "Em uso", "Avaliando", "Planejado", "Descartado"], w: 8 }
     ], footer: { sum: { custo: "money" } } }]
   },
-  { id: "s5_automacao", titulo: "Matriz impacto × esforço (automação e IA)", lider: "Inteligência Artificial", apoio: "Tecnologia, Processos",
+  { id: "s5_automacao", nicho: true, titulo: "Matriz impacto × esforço (automação e IA)", lider: "Inteligência Artificial", apoio: "Tecnologia, Processos",
     uso: "Vale para automações internas e para as ofertas aos clientes. Notas de 1 a 5. Comece pelos <b>ganhos rápidos</b>.",
     blocks: [
       { type: "table", k: "iniciativas", add: "Adicionar iniciativa", cols: [
@@ -931,7 +971,7 @@ const PHASES = [
 { n: 6, nome: "Mercado e receita", lider: "Consultor Comercial", apoio: "Marketing, Vendas, BI",
   objetivo: "Como a marca se posiciona, em quais canais aparece e como um contato vira contrato.",
   secs: [
-  { id: "s6_posicionamento", titulo: "Declaração de posicionamento", lider: "Marketing e Branding", apoio: "Comercial",
+  { id: "s6_posicionamento", nicho: true, titulo: "Declaração de posicionamento", lider: "Marketing e Branding", apoio: "Comercial",
     uso: "Preencha os campos; a frase se monta sozinha. Se ela não couber num slide, está longa demais.",
     blocks: [
       { type: "fields", items: [
@@ -942,7 +982,7 @@ const PHASES = [
       { type: "custom", name: "posSentence" }
     ]
   },
-  { id: "s6_canais", titulo: "Matriz de canais de aquisição", lider: "Consultor Comercial", apoio: "Marketing",
+  { id: "s6_canais", nicho: true, titulo: "Matriz de canais de aquisição", lider: "Consultor Comercial", apoio: "Marketing",
     uso: "Pontuação = alcance + 2 × aderência ao ICP − esforço. A aderência pesa mais porque canal com público errado custa caro.",
     blocks: [{ type: "table", k: "canais", add: "Adicionar canal", cols: [
       { k: "canal", label: "Canal", type: "text", w: 12 },
@@ -958,7 +998,7 @@ const PHASES = [
       { k: "obs", label: "Como usar", type: "long", w: 14 }
     ]}]
   },
-  { id: "s6_funil", titulo: "Funil de vendas", lider: "Especialista em Vendas", apoio: "BI",
+  { id: "s6_funil", nicho: true, titulo: "Funil de vendas", lider: "Especialista em Vendas", apoio: "BI",
     uso: "Informe os leads por mês e a conversão de cada etapa em relação à anterior. O volume de cada etapa é calculado.",
     blocks: [
       { type: "fields", items: [{ k: "leads", label: "Leads por mês (topo do funil)", type: "number" }] },
@@ -980,7 +1020,7 @@ const PHASES = [
 { n: 7, nome: "Governança, compliance e riscos", lider: "Governança Corporativa", apoio: "Compliance, Advogado, Contador",
   objetivo: "Quem decide o quê, que riscos existem e quais controles mínimos protegem a empresa e os clientes.",
   secs: [
-  { id: "s7_riscos", titulo: "Matriz de riscos", lider: "Compliance e Gestão de Riscos", apoio: "Advogado, CFO",
+  { id: "s7_riscos", nicho: true, titulo: "Matriz de riscos", lider: "Compliance e Gestão de Riscos", apoio: "Advogado, CFO",
     uso: "Probabilidade e impacto de 1 a 5. Nível = P × I. Acima de 15 exige ação imediata; de 10 a 15, plano com dono e prazo.",
     blocks: [
       { type: "table", k: "riscos", add: "Adicionar risco", cols: [
@@ -1153,7 +1193,7 @@ const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Brandi
         { k: "oque", label: "O quê", sub: "o que vocês vendem" } ] }
     ]
   },
-  { id: "m_publico", titulo: "Segmentação do público", lider: "Marketing e Branding", apoio: "Consultor Comercial",
+  { id: "m_publico", nicho: true, titulo: "Segmentação do público", lider: "Marketing e Branding", apoio: "Consultor Comercial",
     uso: "Compare segmentos antes de escolher quem a marca vai alcançar primeiro. Notas de 1 a 5 (5 = melhor para nós). O perfil de cliente ideal (ICP) continua na Fase 1.",
     blocks: [
       { type: "table", k: "segmentos", add: "Adicionar segmento", cols: [
@@ -1173,12 +1213,12 @@ const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Brandi
         { k: "faixa", label: "Quem decide: cargo e faixa etária", placeholder: "ex.: sócios de 27 a 45 anos" } ] }
     ]
   },
-  { id: "m_personas", titulo: "Personas", lider: "Marketing e Branding", apoio: "Especialista em Vendas",
+  { id: "m_personas", nicho: true, titulo: "Personas", lider: "Marketing e Branding", apoio: "Especialista em Vendas",
     uso: "Duas pessoas concretas dentro do público escolhido: quem decide a compra e quem usa no dia a dia. Escreva com as palavras que elas usam.",
     blocks: [1, 2].map(i => ({ type: "fields", title: i === 1 ? "Persona principal: quem decide" : "Persona secundária: quem usa ou influencia",
       items: PERSONA_F.map(([k, l, ph, rows]) => ({ k: "p" + i + "_" + k, label: l, rows, placeholder: i === 1 ? ph : (k === "cargo" ? "ex.: analista que opera o processo no dia a dia" : "") })) }))
   },
-  { id: "m_empatia", titulo: "Mapa de empatia", lider: "Marketing e Branding", apoio: "Especialista em Vendas",
+  { id: "m_empatia", nicho: true, titulo: "Mapa de empatia", lider: "Marketing e Branding", apoio: "Especialista em Vendas",
     uso: "Da persona principal. Use frases que ela diria, não descrições de vocês sobre ela.",
     blocks: [{ type: "grid", cols: 3, cells: [
       { k: "pensa", label: "Pensa e sente", sub: "preocupações e desejos" },
@@ -1188,7 +1228,7 @@ const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Brandi
       { k: "dores", label: "Dores", sub: "medos, frustrações, obstáculos", tone: "t" },
       { k: "ganhos", label: "Ganhos", sub: "o que seria sucesso", tone: "s" } ] }]
   },
-  { id: "m_jornada", titulo: "Jornada do cliente", lider: "Marketing e Branding", apoio: "Consultor Comercial",
+  { id: "m_jornada", nicho: true, titulo: "Jornada do cliente", lider: "Marketing e Branding", apoio: "Consultor Comercial",
     uso: "Do primeiro contato à indicação: onde a marca aparece, o que o cliente sente em cada etapa e o que dá para melhorar.",
     blocks: [{ type: "table", k: "etapas", add: "Adicionar etapa", seedRows: [
       { etapa: "Descoberta" }, { etapa: "Consideração" }, { etapa: "Decisão" }, { etapa: "Implantação" }, { etapa: "Uso e resultados" }, { etapa: "Renovação e indicação" } ],
@@ -1200,7 +1240,7 @@ const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Brandi
       { k: "oportunidade", label: "Oportunidade para a marca", type: "long", w: 15 }
     ]}]
   },
-  { id: "m_diferenciacao", titulo: "Diferenciação e mapa perceptivo", lider: "Marketing e Branding", apoio: "Consultor de Estratégia",
+  { id: "m_diferenciacao", nicho: true, titulo: "Diferenciação e mapa perceptivo", lider: "Marketing e Branding", apoio: "Consultor de Estratégia",
     uso: "A declaração de posicionamento fica na Fase 6. Aqui, o que vocês têm igual aos concorrentes, o que só vocês têm e onde cada marca está na cabeça do cliente.",
     blocks: [
       { type: "fields", items: [
@@ -1357,15 +1397,90 @@ const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Brandi
     ]}]
   }
 ]};
-const ALLP = [PHASES[0], PHASES[1], MARCA].concat(PHASES.slice(2));
+/* ---------- vertentes: os dois nichos em teste ---------- */
+const NICHOS = [
+  { id: "conf", curto: "Confecção", nome: "Confecção média do Bom Retiro", tom: "vio",
+    desc: "Indústrias de 15 a 40 pessoas, com produção própria e facções terceirizadas, que vendem no atacado para lojistas de fora de São Paulo." },
+  { id: "frota", curto: "Transportadoras", nome: "Transportadoras e frotas pequenas", tom: "teal",
+    desc: "Transportadoras de carga e frotas próprias pequenas (inclusive fretamento de ônibus) que vivem de cotação, ordem de serviço e comprovante de entrega no WhatsApp." }
+];
+PHASES[1].secs.push(
+  { id: "s1_conselho", titulo: "Parecer do conselho e decisão do nicho", lider: "Consultor de Estratégia", apoio: "Especialistas convocados",
+    uso: "Reunião <b>/conselho</b> sobre por onde começar. Cada especialista dá o parecer da sua área para cada vertente e um voto. <b>A decisão é dos sócios</b>: registrem-na no fim, com o critério que faria vocês mudarem de ideia.",
+    blocks: [
+      { type: "table", k: "pareceres", fixed: true, seedRows: CONSELHO.map(especialista => ({ especialista })), cols: [
+        { k: "especialista", label: "Especialista", type: "lock", w: 8 },
+        { k: "conf", label: "Sobre Confecção", type: "long", w: 17 },
+        { k: "frota", label: "Sobre Transportadoras", type: "long", w: 17 },
+        { k: "voto", label: "Voto", type: "select", options: VOTOS, w: 9 } ]},
+      { type: "custom", name: "votos" },
+      { type: "fields", title: "Decisão", items: [
+        { k: "recomendacao", label: "Recomendação do conselho", rows: 4 },
+        { k: "decisao", label: "Decisão dos sócios", options: [""].concat(VOTOS.slice(1, 4)), hint: "Preencham vocês. O conselho recomenda; quem decide são os sócios." },
+        { k: "data", label: "Data da decisão", placeholder: "dd/mm/aaaa" },
+        { k: "virada", label: "O que faria a decisão mudar (critério de virada)", rows: 3 },
+        { k: "revisao", label: "Quando revisar", rows: 2 } ] }
+    ] },
+  { id: "s1_mercado", nicho: true, titulo: "Raio-X do mercado", lider: "Consultor de Estratégia", apoio: "BI, Comercial",
+    uso: "O retrato do nicho com número e fonte: quantos são, onde estão, o que já usam e pagam, e o que pressiona agora. Marque <b>[Dado]</b>, <b>[Sinal]</b> ou <b>[Hipótese]</b>.",
+    blocks: [{ type: "fields", items: [
+      { k: "tamanho", label: "Tamanho do mercado", rows: 3 },
+      { k: "perfil", label: "Perfil típico do cliente", rows: 3 },
+      { k: "onde", label: "Onde estão (geografia e concentração)", rows: 2 },
+      { k: "sistemas", label: "Sistemas que já usam e quanto pagam", rows: 3 },
+      { k: "gatilhos", label: "Gatilhos de 2026–2027", rows: 3 },
+      { k: "sazonal", label: "Sazonalidade e janela de venda", rows: 2 },
+      { k: "canal", label: "Canal de acesso", rows: 2 },
+      { k: "fontes", label: "Fontes principais", rows: 3 } ] }] },
+  { id: "s1_dores", nicho: true, titulo: "Mapa de dores do cliente", lider: "Consultor Comercial", apoio: "Processos, CFO",
+    uso: "Uma linha por dor. O que importa é a coluna de custo em R$: dor sem número não vira venda. A <b>dor de entrada</b> é a que abre a conversa e cabe num piloto de 30 dias.",
+    blocks: [
+      { type: "table", k: "dores", add: "Adicionar dor", cols: [
+        { k: "dor", label: "Dor", type: "long", w: 13 },
+        { k: "camada", label: "Camada", type: "select", options: CAMADAS, w: 8 },
+        { k: "freq", label: "Frequência", type: "select", options: ["", "Diária", "Semanal", "Mensal", "Sazonal"], w: 6 },
+        { k: "custo", label: "Custo estimado", type: "long", w: 8 },
+        { k: "quem", label: "Quem sente", type: "long", w: 7 },
+        { k: "gambiarra", label: "Como resolve hoje", type: "long", w: 10 },
+        { k: "evidencia", label: "Evidência", type: "long", w: 11 },
+        { k: "conf", label: "Confiança", type: "select", options: ["", "Dado", "Sinal", "Hipótese"], w: 6 } ]},
+      { type: "fields", items: [
+        { k: "entrada", label: "Dor de entrada (abre a conversa)", rows: 2 },
+        { k: "pergunta", label: "Pergunta de qualificação", rows: 2 } ] }
+    ] },
+  { id: "s1_validacao", nicho: true, titulo: "Roteiro e diário de validação", lider: "Consultor Comercial", apoio: "Vendas, BI",
+    uso: "O roteiro de campo e o registro de cada conversa, com o mesmo método nas duas vertentes. Sem entrevista registrada, o scorecard continua sendo opinião.",
+    blocks: [
+      { type: "fields", items: [
+        { k: "meta", label: "Meta de validação", rows: 2 },
+        { k: "roteiro", label: "Roteiro (perguntas na ordem)", rows: 7 },
+        { k: "go", label: "Sinal para seguir", rows: 2 },
+        { k: "stop", label: "Sinal para parar", rows: 2 } ] },
+      { type: "table", k: "entrevistas", add: "Registrar conversa", title: "Diário de conversas", cols: [
+        { k: "empresa", label: "Empresa", type: "text", w: 9 },
+        { k: "data", label: "Data", type: "date", w: 8 },
+        { k: "porte", label: "Porte", type: "text", w: 7 },
+        { k: "sistema", label: "Sistemas e API", type: "text", w: 9 },
+        { k: "dor", label: "Dor medida (R$/mês)", type: "text", w: 8 },
+        { k: "pagaria", label: "Pagaria?", type: "select", options: ["", "Sim", "Talvez", "Não"], w: 6 },
+        { k: "proximo", label: "Próximo passo", type: "long", w: 12 } ]}
+    ] }
+);
+const ORDEM = { 1: ["s1_nichos", "s1_conselho", "s1_mercado", "s1_dores", "s1_validacao", "s1_persona", "s1_bmc", "s1_swot", "s1_pestel", "s1_porter", "s1_concorrencia", "s1_metas"] };
+for (const n in ORDEM) { const p = PHASES[+n], all = p.secs.slice(); p.secs = ORDEM[n].map(id => all.find(x => x.id === id)); if (p.secs.some(x => !x) || p.secs.length !== all.length) throw new Error("ORDEM incompleta na fase " + n); }
+const ALLP = [MARCA].concat(PHASES);
+ALLP.forEach(p => { p.secs = p.secs.flatMap(x => x.nicho ? NICHOS.map(v => Object.assign({}, x, { id: x.id + "__" + v.id, base: x.id, vertente: v, nicho: false })) : [x]); });
+const secTitle = x => x.titulo + (x.vertente ? " · " + x.vertente.curto : "");
 const hrefOf = p => p.n === "M" ? "marca" : "fase-" + p.n;
 const routeP = () => route === "marca" ? MARCA : PHASES[+route.split("-")[1]];
 
 const SECS = {}; ALLP.forEach(p => p.secs.forEach(s => { s.phase = p.n; SECS[s.id] = s; }));
+const variantsOf = id => SECS[id] ? [SECS[id]] : NICHOS.map(v => SECS[id + "__" + v.id]).filter(Boolean);
 
 const CATEGORIAS = [
   ["Leitura de ambiente", ["s1_swot", "s1_pestel", "s1_porter", "s1_concorrencia"]],
-  ["Modelo e foco", ["s1_bmc", "s1_nichos", "s1_persona", "s6_posicionamento"]],
+  ["Decisão do nicho", ["s1_nichos", "s1_conselho", "s1_mercado", "s1_dores", "s1_validacao"]],
+  ["Modelo e foco", ["s1_bmc", "s1_persona", "s6_posicionamento"]],
   ["Finanças", ["s2_invest", "s2_custos", "s2_preco", "s2_pe", "s3_regime"]],
   ["Pessoas e decisão", ["s0_socios", "s4_raci", "s4_papeis", "s7_alcadas", "s3_acordo"]],
   ["Operação", ["s5_sipoc", "s5_sistemas", "s5_automacao", "s6_funil", "s6_canais"]],
@@ -1628,7 +1743,7 @@ function renderHeader() {
       el("p", { text: "Agora em: " + phaseLabel(cp) + ". " + cp.nome + " · " + pc(totalProgress()) + " do caderno preenchido · " + pi.info.length + " ações em aberto" }));
   } else {
     const p = routeP();
-    h.append(el("span", { class: "overline", text: p.n === "M" ? "Frente de marca · liga as fases 1 e 6" : "Fase " + p.n + " de 8" }),
+    h.append(el("span", { class: "overline", text: p.n === "M" ? "Frente de marca · antes da Fase 0, liga as fases 1 e 6" : "Fase " + p.n + " de 8" }),
       el("h1", { text: p.nome }), el("p", { text: p.objetivo }));
   }
 }
@@ -1742,28 +1857,72 @@ function renderOverview() {
   const mapa = el("section", { class: "card", "aria-labelledby": "mapa-t" },
     el("div", { class: "path-h" }, el("h3", { id: "mapa-t" }, icx("grid", 18), "Matrizes por categoria"), el("span", { class: "chipx", text: Object.keys(SECS).length + " seções" })),
     el("div", { class: "mapa-grid" }, CATEGORIAS.map(([cat, ids]) => el("div", null, el("b", { text: cat }),
-      ids.map(id => el("button", { type: "button", text: SECS[id].titulo, onclick: () => goSec(id) }))))));
+      ids.map(id => { const vs = variantsOf(id); if (!vs.length) return null;
+        if (vs.length === 1) return el("button", { type: "button", text: vs[0].titulo, onclick: () => goSec(vs[0].id) });
+        return el("span", { class: "mapa-vt" }, el("span", { text: vs[0].titulo }), vs.map(x => el("button", { type: "button", class: "vt-mini", "data-tone": x.vertente.tom, text: x.vertente.curto, "aria-label": secTitle(x), onclick: () => goSec(x.id) })));
+      })))));
   main.append(hero, path, mapa);
 }
 
 function goSec(id) {
+  if (!SECS[id]) { const vs = variantsOf(id); if (!vs.length) return; id = (vs.find(x => x.vertente && (VT === "todas" || x.vertente.id === VT)) || vs[0]).id; }
+  if (SECS[id].vertente && VT !== "todas" && SECS[id].vertente.id !== VT) { VT = "todas"; try { localStorage.setItem("caderno-vertente", VT); } catch (e) {} }
   const target = SECS[id].phase === "M" ? "marca" : "fase-" + SECS[id].phase;
   if (route !== target) { location.hash = target; setTimeout(() => scrollToSec(id), 60); } else scrollToSec(id);
 }
 function scrollToSec(id) { const e = document.getElementById("sec-" + id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
+let VT = "todas";
+try { VT = localStorage.getItem("caderno-vertente") || "todas"; } catch (e) {}
+function applyVT() {
+  main.querySelectorAll("[data-vt]").forEach(e => { e.hidden = VT !== "todas" && e.dataset.vt !== VT; });
+  main.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === VT)));
+}
+function tocBtn(s) {
+  const sp = secProgress(s);
+  return el("button", { type: "button", class: sp >= .999 ? "full" : null, "data-toc": s.id, onclick: () => scrollToSec(s.id) }, s.titulo, el("span", { class: "tp", text: sp >= .999 ? "✓" : pc(sp) }));
+}
 function renderPhase(p) {
-  const v = phaseProgress(p);
+  const v = phaseProgress(p), comuns = p.secs.filter(s => !s.vertente), temVt = p.secs.some(s => s.vertente);
+  const toc = [];
+  if (comuns.length) toc.push(el("div", { class: "toc", "aria-label": temVt ? "Seções gerais da empresa" : "Seções da fase" }, temVt ? el("span", { class: "toc-l", text: "Geral" }) : null, comuns.map(tocBtn)));
+  if (temVt) NICHOS.forEach(n => toc.push(el("div", { class: "toc", "data-vt": n.id, "aria-label": "Seções da vertente " + n.nome },
+    el("span", { class: "toc-l", "data-tone": n.tom, text: n.curto }), p.secs.filter(s => s.vertente === n).map(tocBtn))));
+  let seg = null;
+  if (temVt) {
+    seg = el("div", { class: "seg", role: "group", "aria-label": "Mostrar vertente" });
+    [["todas", "As duas"]].concat(NICHOS.map(n => [n.id, n.curto])).forEach(([id, lbl]) => {
+      const b = el("button", { type: "button", "data-v": id, "aria-pressed": String(VT === id), text: lbl });
+      b.addEventListener("click", () => { VT = id; try { localStorage.setItem("caderno-vertente", id); } catch (e) {} applyVT(); });
+      seg.append(b);
+    });
+  }
   const head = el("section", { class: "card phase-head", "aria-label": "Resumo da fase" },
     el("div", { class: "meta-row" },
       el("span", { class: "tag" }, el("b", { text: "Líder da fase" }), p.lider),
       el("span", { class: "tag" }, el("b", { text: "Apoios" }), p.apoio),
       el("span", { class: "prog", "data-phase-prog": "1", style: "margin-left:auto" }, el("span", { class: "bar" }, el("i", { style: "width:" + pc(v) })), el("b", { text: pc(v) }))),
-    el("div", { class: "toc", "aria-label": "Seções da fase" }, p.secs.map(s => { const sp = secProgress(s);
-      return el("button", { type: "button", class: sp >= .999 ? "full" : null, "data-toc": s.id, onclick: () => scrollToSec(s.id) }, s.titulo, el("span", { class: "tp", text: sp >= .999 ? "✓" : pc(sp) })); })));
+    seg ? el("div", { class: "vt-row" }, el("span", { class: "overline", text: "Vertentes" }), seg,
+      el("small", { text: "Cada vertente tem as próprias matrizes, só com dados do seu nicho." })) : null,
+    toc);
   main.append(head);
   if (p.preview) main.append(brandPreview());
-  p.secs.forEach(s => main.append(renderSec(s)));
+  const secs = p.secs;
+  for (let i = 0; i < secs.length;) {
+    if (!secs[i].vertente) { main.append(renderSec(secs[i])); i++; continue; }
+    let j = i; while (j < secs.length && secs[j].vertente) j++;
+    const run = secs.slice(i, j);
+    NICHOS.forEach(n => {
+      const list = run.filter(x => x.vertente === n); if (!list.length) return;
+      main.append(el("div", { class: "vt", "data-vt": n.id },
+        el("header", { class: "vt-h", "data-tone": n.tom },
+          el("span", { class: "vt-dot", "aria-hidden": "true" }),
+          el("div", { class: "vt-t" }, el("span", { class: "overline", text: "Vertente · " + list.length + (list.length === 1 ? " seção" : " seções") }), el("h2", { text: n.nome }), el("p", { text: n.desc }))),
+        list.map(renderSec)));
+    });
+    i = j;
+  }
+  applyVT();
   const i = ALLP.indexOf(p), prev = ALLP[i - 1], next = ALLP[i + 1];
   main.append(el("nav", { class: "pager", "aria-label": "Fases vizinhas" },
     prev ? el("a", { href: "#" + hrefOf(prev) }, el("small", { text: "← " + phaseLabel(prev) }), prev.nome) : null,
@@ -1811,7 +1970,7 @@ function gapsCard(title, secs, note) {
     const v = secProgress(s), [tone, txt] = secState(v);
     box.append(el("button", { class: "gap-row", type: "button", onclick: () => goSec(s.id) },
       donut(v, tone),
-      el("span", { style: "min-width:0" }, el("b", { text: s.titulo }), el("small", { text: (s.phase === "M" ? "Marca" : "Fase " + s.phase) + " · " + s.lider })),
+      el("span", { style: "min-width:0" }, el("b", { text: secTitle(s) }), el("small", { text: (s.phase === "M" ? "Marca" : "Fase " + s.phase) + " · " + s.lider })),
       el("span", { class: "pill", "data-tone": tone || null, text: txt })));
   });
   return box;
@@ -1993,7 +2152,7 @@ function setupShell() {
   const q = $("#q"), res = $("#q-res");
   const index = [];
   ALLP.forEach(p => index.push({ t: p.nome, s: phaseLabel(p), go: () => { location.hash = hrefOf(p); }, k: (p.nome + " " + phaseLabel(p) + " " + p.lider).toLowerCase() }));
-  Object.values(SECS).forEach(s => index.push({ t: s.titulo, s: (s.phase === "M" ? "Marca" : "Fase " + s.phase) + " · " + s.lider, go: () => goSec(s.id), k: (s.titulo + " " + s.lider + " " + s.apoio).toLowerCase() }));
+  Object.values(SECS).forEach(s => index.push({ t: secTitle(s), s: (s.phase === "M" ? "Marca" : "Fase " + s.phase) + " · " + s.lider, go: () => goSec(s.id), k: (secTitle(s) + " " + (s.vertente ? s.vertente.nome : "") + " " + s.lider + " " + s.apoio).toLowerCase() }));
   const fold = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "");
   let hits = [], sel = -1;
   const paint = () => {
@@ -2033,7 +2192,7 @@ function renderSec(sec) {
   const box = el("section", { class: "sec", id: "sec-" + sec.id, "data-sec": sec.id });
   box.append(el("div", { class: "sec-head" },
     el("div", { class: "t" },
-      el("h3", { text: sec.titulo }),
+      el("h3", null, sec.titulo, sec.vertente ? el("span", { class: "pill vt-pill", "data-tone": sec.vertente.tom, text: sec.vertente.curto }) : null),
       el("div", { class: "who" }, el("b", { text: "Líder: " }), sec.lider, "  ·  ", el("b", { text: "Apoio: " }), sec.apoio)),
     el("div", { class: "prog", "data-prog": sec.id }, el("span", { class: "bar" }, el("i", { style: "width:" + Math.round(pr * 100) + "%" })), el("b", { text: Math.round(pr * 100) + "%" }))));
   box.append(el("p", { class: "uso", html: sec.uso }));
@@ -2489,6 +2648,28 @@ function brandPreview() {
   return box;
 }
 Object.assign(CUSTOM, {
+  scoreTotals(sec) {
+    const s = st(sec.id), box = el("div", { class: "tiles" });
+    addUpd(sec.id, () => {
+      const rows = s.t.criterios || [];
+      const tot = k => { let t = 0, ok = rows.length > 0; rows.forEach(r => { if (blank(r[k])) ok = false; else t += num(r[k]) / 5 * num(r.peso); }); return { t: Math.round(t), ok }; };
+      const a = tot("conf"), b = tot("frota"), both = a.ok && b.ok;
+      const tile = (lbl, o, lead) => el("div", { class: "tile", "data-tone": lead ? "acc" : null }, el("small", { text: lbl }), el("b", { text: o.ok ? o.t + " de 100" : "—" }), el("em", { text: o.ok ? (lead ? "maior nota" : "") : "faltam notas" }));
+      const leitura = !both ? "Complete as notas das duas colunas" : a.t === b.t ? "Empate" : (a.t > b.t ? "Confecção" : "Transportadoras") + " à frente por " + Math.abs(a.t - b.t) + " pontos";
+      box.replaceChildren(tile("Confecção", a, both && a.t > b.t), tile("Transportadoras", b, both && b.t > a.t),
+        el("div", { class: "tile" }, el("small", { text: "Leitura" }), el("b", { style: "font-size:15px;line-height:1.3", text: leitura }), el("em", { text: "O scorecard orienta; os gates e o conselho completam a decisão" })));
+    });
+    return el("div", { class: "block" }, box);
+  },
+  votos(sec) {
+    const s = st(sec.id), box = el("div", { class: "status-strip" });
+    addUpd(sec.id, () => {
+      const rows = (s.t.pareceres || []).filter(r => !blank(r.voto));
+      box.replaceChildren(el("span", { class: "pill", text: rows.length + " de " + CONSELHO.length + " votaram" }),
+        ...VOTOS.slice(1).map((v, i) => { const n = rows.filter(r => r.voto === v).length; return el("span", { class: "pill", "data-tone": n ? ["vio", "teal", "acc", "warn"][i] : null, text: v + ": " + n }); }));
+    });
+    return box;
+  },
   logoGallery(sec) {
     const s = st(sec.id), grid = el("div", { class: "lg-grid" }), btns = {};
     LOGOS.forEach(l => {
@@ -2613,7 +2794,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => main
 const mdCell = v => String(v ?? "").replace(/\|/g, "\\|").replace(/\n+/g, "<br>").trim();
 function calcText(c, r, rows, s) { const o = c.fn(r, rows, s); return o ? (o.pill !== undefined ? o.pill : o.text) : ""; }
 function secMarkdown(sec) {
-  const s = st(sec.id), out = ["### " + sec.titulo, "_Líder: " + sec.lider + " · Apoio: " + sec.apoio + "_", ""];
+  const s = st(sec.id), out = ["### " + secTitle(sec), "_Líder: " + sec.lider + " · Apoio: " + sec.apoio + "_", ""];
   sec.blocks.forEach(b => {
     if (b.title) out.push("**" + b.title + "**", "");
     if (b.type === "fields") b.items.forEach(i => out.push("- **" + i.label + ":** " + (blank(s.v[i.k]) ? "_(vazio)_" : mdCell(s.v[i.k]))));
@@ -2703,7 +2884,7 @@ async function fetchRemote() {
 }
 async function putRemote(doc, ids) {
   const file = { formato: "caderno-estruturacao-v1", atualizadoEm: new Date().toISOString(), secoes: Object.assign({}, remote.extra || {}, doc) };
-  const nomes = ids.map(id => SECS[id] ? SECS[id].titulo : id).slice(0, 4).join(", ");
+  const nomes = ids.map(id => SECS[id] ? secTitle(SECS[id]) : id).slice(0, 4).join(", ");
   const body = { message: "Caderno: " + nomes + (ids.length > 4 ? " e mais " + (ids.length - 4) : ""), content: b64enc(JSON.stringify(file, null, 1) + "\n"), branch: GH.branch };
   if (remote.sha) body.sha = remote.sha;
   const r = await ghFetch("PUT", body);
@@ -2725,7 +2906,7 @@ function applyRemote(doc, keep) {
   return changed;
 }
 function notifyConflict(lost, mineText) {
-  const nomes = lost.map(id => SECS[id].titulo).join(", ");
+  const nomes = lost.map(id => secTitle(SECS[id])).join(", ");
   const ta = el("textarea", { readonly: true, "aria-label": "Sua versão das seções" }); ta.value = mineText;
   const close = el("button", { class: "btn primary", type: "button", text: "Entendi" });
   const m = el("div", { class: "modal", role: "dialog", "aria-modal": "true" }, el("div", { class: "modal-box" },
