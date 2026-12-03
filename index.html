@@ -467,6 +467,26 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
   .bmc{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "v" "c" "r" "g" "a" "k" "p" "f"}
   .quad{grid-template-columns:minmax(0,1fr)}
 }
+/* sugestões de logo */
+.lg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lg-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:var(--paper);transition:border-color .2s,box-shadow .2s}
+.lg-card.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.lg-art{background:#0B1F3A;color:#F7F9FC;padding:14px 16px 20px;display:flex;flex-direction:column;gap:14px;min-height:150px}
+.lg-n{font-size:12px;color:#C9D4E5;font-weight:500}
+.lg-lock{display:flex;align-items:center;gap:12px;margin:auto 0}
+.lg-lock.only{justify-content:center;text-align:center}
+.lg-lock svg{flex:none}
+.lg-word{display:block;font-weight:600;font-size:27px;letter-spacing:-.02em;line-height:1.05;color:#F7F9FC}
+.lg-lock.only .lg-word{font-size:40px;font-weight:700}
+.lg-lock small{display:block;margin-top:5px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#AEBBD0}
+.lw-mut{color:#AEBBD0}.lw-blue{color:#3D8BFF}.lw-vio{color:#9B83FF}.lw-teal{color:#00B8A9}
+.lg-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.lg-b b{font-size:13.5px;color:var(--ink)}
+.lg-b p{margin:0 0 4px;font-size:12.5px;color:var(--muted);flex:1}
+.lg-b .btn{align-self:flex-start}
+.bp-logo{display:flex;align-items:center;gap:14px}
+@container (max-width:860px){.lg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:520px){.lg-grid{grid-template-columns:minmax(0,1fr)}}
 /* responsivo */
 @media (max-width:1240px){
   .cols{grid-template-columns:minmax(0,1fr)}
@@ -1089,6 +1109,15 @@ const nomeScore = r => ["mem", "pro", "ade"].some(k => blank(r[k])) ? null : num
 const segScore = r => ["tamanho", "dor", "pagar", "acesso"].some(k => blank(r[k])) ? null : num(r.tamanho) + num(r.dor) + num(r.pagar) + num(r.acesso);
 const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
 
+const LOGOS = [
+  { n: 1, id: "vortice", conceito: "Nó de automação", nome: "Vórtice", parts: [["Vórtice", ""]], tag: "Automação inteligente", ideia: "Segurança tecnológica e inovação com integração.", sim: "Hexágono com nós conectados ao centro: sistemas ligados num só fluxo." },
+  { n: 2, id: "alfa", conceito: "Monograma “A” em fluxo", nome: "AlfaTech", parts: [["Alfa", ""], ["Tech", "mut"]], tag: "Automação e processos", ideia: "Precisão, engenharia e movimento.", sim: "Duas setas em “A” sobrepostas: subida, avanço e processo em camadas." },
+  { n: 3, id: "nexo", conceito: "Loop de eficiência", nome: "NexoIA", parts: [["Nexo", ""], ["IA", "blue"]], tag: "Automação que gera resultado", ideia: "Automação contínua, eficiência e crescimento.", sim: "Laço infinito em azul e turquesa com um losango âmbar no cruzamento: o ponto de valor." },
+  { n: 4, id: "dataflow", conceito: "Portal de dados / radar inteligente", nome: "DataFlow", parts: [["Data", ""], ["Flow", "blue"]], tag: "Monitoramento inteligente", ideia: "Visão estratégica, controle e inteligência.", sim: "Arcos concêntricos em volta de um ponto: radar que acompanha os números do cliente." },
+  { n: 5, id: "integrax", conceito: "Cubo modular / peça de integração", nome: "IntegraX", parts: [["Integra", ""], ["X", "vio"]], tag: "Soluções em automação", ideia: "Engenharia, modularidade e integração.", sim: "Cubo isométrico com uma peça violeta encaixando: módulos que se conectam." },
+  { n: 6, id: "fluxa", conceito: "Wordmark tecnológico minimalista", nome: "Fluxa", parts: [["flu", ""], ["x", "teal"], ["a", ""]], tag: "Automação inteligente", ideia: "Clareza, sofisticação e foco em software.", sim: "Só a palavra, com o “x” em turquesa como ponto de cruzamento de fluxos." }
+];
+const logoScore = r => { const v = ["pequeno", "nicho", "unico"].map(k => num(r[k])); return v.some(x => !x) ? null : v.reduce((a, b) => a + b, 0); };
 const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Branding", apoio: "Estratégia, Comercial, Advogado",
   objetivo: "Criar a marca e construir o valor dela: público, personas, posicionamento, personalidade, nome, identidade visual e indicadores de brand equity.",
   preview: true,
@@ -1227,6 +1256,28 @@ const MARCA = { n: "M", nome: "Marca e brand equity", lider: "Marketing e Brandi
         { k: "tagline", label: "Assinatura (tagline)", hint: "Frase curta que acompanha o nome" } ] }
     ]
   },
+  { id: "m_logo", titulo: "Sugestões de logo", lider: "Marketing e Branding", apoio: "Tecnologia e Automação",
+    uso: "Seis caminhos de logo na paleta Tech Premium, cada um com um nome de trabalho. Comparem os <b>símbolos</b> e as <b>ideias</b>: o nome final sai de Nome e assinatura. Deem notas, escolham um caminho e anotem os ajustes para o designer.",
+    blocks: [
+      { type: "custom", name: "logoGallery" },
+      { type: "table", k: "avaliacao", fixed: true, seedRows: LOGOS.map(l => ({ conceito: l.n + ". " + l.conceito + " (" + l.nome + ")" })), cols: [
+        { k: "conceito", label: "Caminho", type: "lock", w: 14 },
+        { k: "pequeno", label: "Lê bem pequeno (favicon, WhatsApp)", type: "score", w: 6 },
+        { k: "nicho", label: "Combina com o público", type: "score", w: 6 },
+        { k: "unico", label: "Diferente dos concorrentes", type: "score", w: 6 },
+        { k: "nota", label: "Nota", type: "calc", w: 7, fn: (r, rows) => {
+            const v = logoScore(r); if (v === null) return { text: "—" };
+            const best = Math.max(...rows.map(logoScore).filter(x => x !== null));
+            return { pill: v + " de 15", tone: v === best ? "ok" : "" }; } },
+        { k: "obs", label: "Comentários", type: "long", w: 14 }
+      ]},
+      { type: "fields", items: [
+        { k: "escolhido", label: "Caminho escolhido", options: [""].concat(LOGOS.map(l => l.nome), ["Outro caminho"]), hint: "Também dá para escolher pelo botão em cada cartão" },
+        { k: "ajustes", label: "Ajustes para o designer", rows: 3, hint: "O que manter, o que mudar, onde o logo vai aparecer" },
+        { k: "aplicacoes", label: "Onde o logo precisa funcionar", rows: 2, hint: "Ex.: foto do WhatsApp, assinatura de e-mail, proposta, site, camiseta" } ] },
+      { type: "note", tone: "warn", text: "Os nomes dos cartões são de trabalho. Vórtice, AlfaTech, NexoIA, DataFlow, IntegraX e Fluxa podem já estar registrados ou em uso por empresas de tecnologia: antes de adotar um deles, passem pela busca no INPI (classes 35 e 42) e pelo domínio, como em Nome e assinatura. A arte final do símbolo deve ser feita por um designer em vetor." }
+    ]
+  },
   { id: "m_visual", titulo: "Identidade visual", lider: "Marketing e Branding", apoio: "Tecnologia e Automação",
     uso: "Oito papéis de cor (com nome e significado), duas fontes e a direção do logo. Cor ainda vazia aparece na prévia com um exemplo até ser escolhida.",
     blocks: [
@@ -1305,7 +1356,7 @@ const CATEGORIAS = [
   ["Operação", ["s5_sipoc", "s5_sistemas", "s5_automacao", "s6_funil", "s6_canais"]],
   ["Risco e conformidade", ["s7_riscos", "s7_lgpd", "s3_abertura", "s3_natureza"]],
   ["Priorização e execução", ["s8_plano", "s8_gut", "s8_okr", "s8_kpis", "s1_metas"]],
-  ["Marca", ["m_plataforma", "m_publico", "m_personas", "m_diferenciacao", "m_arquetipo", "m_voz", "m_nome", "m_visual", "m_equity"]]
+  ["Marca", ["m_plataforma", "m_publico", "m_personas", "m_diferenciacao", "m_arquetipo", "m_voz", "m_nome", "m_logo", "m_visual", "m_equity"]]
 ];
 
 /* ====================== UTILITÁRIOS ====================== */
@@ -2193,7 +2244,7 @@ const STATIC = {
 };
 
 /* ---------- blocos calculados ---------- */
-const CUSTOM_KEYS = { pe: ["ticket", "imposto", "cvar", "clientes"], fatorR: ["receita12", "folha12"], palette: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"] };
+const CUSTOM_KEYS = { pe: ["ticket", "imposto", "cvar", "clientes"], fatorR: ["receita12", "folha12"], palette: ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"], logoGallery: ["escolhido"] };
 const sumTable = (secId, k) => { const t = st(secId).t[k]; return Array.isArray(t) ? t.reduce((a, r) => a + num(r.valor), 0) : 0; };
 const tile = (label, tone) => { const b = el("b", { text: "—" }), em = el("em"); const t = el("div", { class: "tile", "data-tone": tone || null }, el("small", { text: label }), b, em); return { t, b, em }; };
 
@@ -2349,21 +2400,62 @@ function loadBrandFonts() {
   if (!l) { l = el("link", { id: "brand-fonts", rel: "stylesheet" }); document.head.append(l); }
   if (l.getAttribute("href") !== href) l.setAttribute("href", href);
 }
+function logoMark(id, size) {
+  const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("width", size); svg.setAttribute("height", size); svg.setAttribute("aria-hidden", "true");
+  const uid = "g" + id + Math.random().toString(36).slice(2, 7);
+  const mk = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); svg.append(n); return n; };
+  const defs = mk("defs", {}), lg = document.createElementNS(NS, "linearGradient");
+  lg.setAttribute("id", uid); lg.setAttribute("x1", "0"); lg.setAttribute("y1", "0"); lg.setAttribute("x2", "1"); lg.setAttribute("y2", "1");
+  [["0", "#0066FF"], ["1", "#00B8A9"]].forEach(([o, c]) => { const st_ = document.createElementNS(NS, "stop"); st_.setAttribute("offset", o); st_.setAttribute("stop-color", c); lg.append(st_); });
+  defs.append(lg); const G = "url(#" + uid + ")";
+  if (id === "vortice") {
+    const pts = [[50, 8], [86, 29], [86, 71], [50, 92], [14, 71], [14, 29]];
+    mk("polygon", { points: pts.map(p => p.join(",")).join(" "), fill: "none", stroke: G, "stroke-width": "7", "stroke-linejoin": "round" });
+    [0, 2, 4].forEach(i => mk("line", { x1: 50, y1: 50, x2: pts[i][0], y2: pts[i][1], stroke: G, "stroke-width": "6", "stroke-linecap": "round" }));
+    pts.forEach((p, i) => mk("circle", { cx: p[0], cy: p[1], r: 7.5, fill: i % 2 ? "#00B8A9" : "#0066FF" }));
+    mk("circle", { cx: 50, cy: 50, r: 10, fill: "#0066FF" });
+  } else if (id === "alfa") {
+    mk("path", { d: "M8 84 L44 14 Q50 4 56 14 L92 84 L74 84 L50 38 L26 84 Z", fill: "#F7F9FC" });
+    mk("path", { d: "M50 14 Q55 6 60 15 L92 84 L74 84 L50 38 Z", fill: "#0066FF" });
+    mk("path", { d: "M30 92 L50 54 L70 92 L58 92 L50 76 L42 92 Z", fill: G });
+  } else if (id === "nexo") {
+    mk("path", { d: "M50 50 C40 30 12 30 12 50 C12 70 40 70 50 50", fill: "none", stroke: "#0066FF", "stroke-width": "11", "stroke-linecap": "round" });
+    mk("path", { d: "M50 50 C60 30 88 30 88 50 C88 70 60 70 50 50", fill: "none", stroke: "#00B8A9", "stroke-width": "11", "stroke-linecap": "round" });
+    mk("rect", { x: 43, y: 43, width: 14, height: 14, fill: "#FFB020", transform: "rotate(45 50 50)", rx: 2 });
+  } else if (id === "dataflow") {
+    mk("path", { d: "M50 8 A42 42 0 1 0 92 50", fill: "none", stroke: "#0066FF", "stroke-width": "8", "stroke-linecap": "round" });
+    mk("path", { d: "M50 22 A28 28 0 1 0 78 50", fill: "none", stroke: G, "stroke-width": "8", "stroke-linecap": "round" });
+    mk("path", { d: "M74 16 A42 42 0 0 1 86 28", fill: "none", stroke: "#00B8A9", "stroke-width": "8", "stroke-linecap": "round" });
+    mk("circle", { cx: 50, cy: 50, r: 10, fill: "#00B8A9" });
+  } else if (id === "integrax") {
+    mk("path", { d: "M50 30 L84 48 L84 82 L50 100 L16 82 L16 48 Z", fill: "#16325A" });
+    mk("path", { d: "M50 30 L84 48 L50 66 L16 48 Z", fill: "#2A4F80" });
+    mk("path", { d: "M50 66 L84 48 L84 82 L50 100 Z", fill: "#0F2645" });
+    mk("path", { d: "M42 4 L86 24 L62 36 L60 50 L40 40 L42 26 L30 20 Z", fill: "#7A5AF8" });
+    mk("path", { d: "M62 36 L86 24 L86 34 L62 46 Z", fill: "#5B3FD6" });
+  } else {
+    mk("path", { d: "M22 22 L78 78", stroke: "#F7F9FC", "stroke-width": "14", "stroke-linecap": "round" });
+    mk("path", { d: "M78 22 L22 78", stroke: G, "stroke-width": "14", "stroke-linecap": "round" });
+  }
+  return svg;
+}
+function logoWord(l) { return el("span", { class: "lg-word" }, l.parts.map(([t, c]) => el("span", { class: c ? "lw-" + c : null, text: t }))); }
 function brandPreview() {
   const host = el("div");
   const box = el("section", { class: "sec", id: "sec-m_previa" },
     el("div", { class: "sec-head" }, el("div", { class: "t" }, el("h3", { text: "Prévia da marca" }),
       el("div", { class: "who", text: "Atualiza enquanto vocês preenchem nome, assinatura, cores e fontes nas seções abaixo." }))), host);
   addUpd("m_previa", () => {
-    const n = st("m_nome").v;
-    const nm = (n.escolhido || "").trim() || (st("s0_ficha").v.nome || "").trim() || "Sua marca";
-    const tg = (n.tagline || "").trim() || "Sua assinatura aparece aqui";
+    const n = st("m_nome").v, lgSel = LOGOS.find(l => l.nome === st("m_logo").v.escolhido);
+    const nm = (n.escolhido || "").trim() || (lgSel && lgSel.nome) || (st("s0_ficha").v.nome || "").trim() || "Sua marca";
+    const tg = (n.tagline || "").trim() || (lgSel && lgSel.tag) || "Sua assinatura aparece aqui";
     loadBrandFonts();
     const vars = "--p:" + colorOf("c1") + ";--s:" + colorOf("c2") + ";--a:" + colorOf("c3") + ";--d:" + colorOf("c4") + ";--l:" + colorOf("c5") + ";--r:" + colorOf("c6") + ";--v:" + colorOf("c7")
       + ";--onp:" + onColor("c1") + ";--ons:" + onColor("c2") + ";--ona:" + onColor("c3") + ";--onr:" + onColor("c6") + ";--onv:" + onColor("c7")
       + ";--ft:'" + fontOf("fonte_titulo") + "';--fb:'" + fontOf("fonte_texto") + "'";
     host.replaceChildren(el("div", { class: "bp", style: vars },
-      el("div", { class: "bp-hero" }, el("div", { class: "bp-logo", text: nm }), el("p", { class: "bp-tg", text: tg }), el("span", { class: "bp-btn", text: "Agendar diagnóstico" })),
+      el("div", { class: "bp-hero" }, el("div", { class: "bp-logo" }, lgSel && lgSel.id !== "fluxa" ? logoMark(lgSel.id, 52) : null, el("span", { text: nm })), el("p", { class: "bp-tg", text: tg }), el("span", { class: "bp-btn", text: "Agendar diagnóstico" })),
       el("div", { class: "bp-row" },
         el("div", { class: "bp-c bp-card" }, el("div", { class: "bp-h", style: "color:var(--p)", text: nm }), el("div", null, el("b", { text: "Nome Sobrenome" }), el("div", { class: "bp-sm", text: "Sócio · contato@suamarca.com.br" }))),
         el("div", { class: "bp-c bp-post" }, el("span", { class: "bp-chip", text: "Automação" }), el("div", { class: "bp-h", text: "Quanto tempo sua equipe perde por semana cobrando documentos?" }), el("div", { class: "bp-sm", text: nm })),
@@ -2373,6 +2465,30 @@ function brandPreview() {
   return box;
 }
 Object.assign(CUSTOM, {
+  logoGallery(sec) {
+    const s = st(sec.id), grid = el("div", { class: "lg-grid" }), btns = {};
+    LOGOS.forEach(l => {
+      const b = el("button", { class: "btn small", type: "button", "aria-pressed": "false" });
+      b.addEventListener("click", () => {
+        const sel = document.getElementById("f-" + sec.id + "-escolhido"); if (!sel || !canWrite) return;
+        sel.value = s.v.escolhido === l.nome ? "" : l.nome; sel.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      if (!canWrite) b.disabled = true;
+      btns[l.nome] = b;
+      grid.append(el("article", { class: "lg-card", "data-logo": l.nome, "aria-label": "Caminho " + l.n + ": " + l.conceito },
+        el("div", { class: "lg-art" }, el("span", { class: "lg-n", text: l.n + ". " + l.conceito }),
+          el("div", { class: "lg-lock" + (l.id === "fluxa" ? " only" : "") }, l.id === "fluxa" ? null : logoMark(l.id, 64),
+            el("div", null, logoWord(l), el("small", { text: l.tag })))),
+        el("div", { class: "lg-b" }, el("b", { text: l.ideia }), el("p", { text: l.sim }), b)));
+    });
+    addUpd(sec.id, () => LOGOS.forEach(l => {
+      const on = s.v.escolhido === l.nome, b = btns[l.nome];
+      b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✓ Escolhido" : "Escolher este caminho";
+      b.classList.toggle("primary", on); b.closest(".lg-card").classList.toggle("on", on);
+    }));
+    return el("div", { class: "block" }, grid,
+      el("p", { class: "note", text: "Símbolos redesenhados a partir da prancha de referência, só para comparar caminhos. Cores: azul-noite de fundo, azul elétrico e turquesa no símbolo, âmbar e violeta só como detalhe." }));
+  },
   palette(sec) {
     const s = st(sec.id), g = el("div", { class: "sw" }), codes = {};
     const txt = (k, ph, rows) => { const e = rows ? el("textarea", { rows: rows, placeholder: ph, "aria-label": ph }) : el("input", { type: "text", placeholder: ph, "aria-label": ph });
@@ -2489,6 +2605,10 @@ function secMarkdown(sec) {
     } else if (b.type === "custom" && b.name === "fatorR") {
       const f = num(s.v.receita12) ? num(s.v.folha12) / num(s.v.receita12) : null;
       out.push("- Receita 12m: " + (s.v.receita12 || "—") + " · Folha 12m: " + (s.v.folha12 || "—") + " · Fator R: " + (f === null ? "—" : pct(f) + (f >= .28 ? " (Anexo III)" : " (Anexo V)")));
+    } else if (b.type === "custom" && b.name === "logoGallery") {
+      out.push("**Caminhos de logo** (paleta Tech Premium)", "");
+      LOGOS.forEach(l => out.push("- " + l.n + ". " + l.conceito + " · " + l.nome + " (“" + l.tag + "”): " + l.ideia + " " + l.sim + (s.v.escolhido === l.nome ? " **[escolhido]**" : "")));
+      out.push("");
     } else if (b.type === "custom" && b.name === "palette") {
       CPAPEL.forEach(([k, l]) => out.push("- **" + l + ":** " + (blank(s.v["n_" + k]) ? "" : s.v["n_" + k] + " ") + (blank(s.v[k]) ? "_(vazio; prévia usa " + CDEF[k] + ")_" : s.v[k]) + (blank(s.v["s_" + k]) ? "" : " — " + s.v["s_" + k])));
     } else if (b.type === "names") return;
