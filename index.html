@@ -469,6 +469,35 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
 .pml{position:absolute;font-size:12px;color:var(--muted);padding:5px 7px;max-width:45%}
 .pml.l{left:0;top:50%} .pml.r{right:0;top:50%;text-align:right} .pml.t{top:0;left:50%} .pml.b{bottom:0;left:50%}
 
+/* menu: subcategorias de vertente */
+.navg{display:flex;flex-direction:column}
+.navrow{display:flex;align-items:center;gap:2px}
+.navrow > a{flex:1;min-width:0}
+.nav a.in{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.nav a.in .n{background:var(--accent-soft);color:var(--accent-text)}
+.nav a.mk.in .n{background:var(--vio-soft);color:var(--vio)}
+.nav .tg{width:26px;height:26px;border:0;background:none;border-radius:8px;color:var(--subtle);display:grid;place-items:center;flex:none;transition:background .2s}
+.nav .tg:hover{background:var(--paper);color:var(--ink)}
+.nav .tg .i{transition:transform .2s}
+.nav .tg[aria-expanded="true"] .i{transform:rotate(180deg)}
+.nav .sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 21px;padding-left:10px;border-left:1.5px solid var(--line)}
+.nav .sub a{padding:5px 8px;font-size:12.5px;border-radius:10px}
+.nav .sd{width:8px;height:8px;border-radius:3px;background:var(--line-strong);flex:none;margin:0 2px}
+.nav .sd[data-tone="vio"]{background:var(--vio-fill)} .nav .sd[data-tone="teal"]{background:var(--teal)}
+.vt-sq{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--vio-fill);margin-right:10px;vertical-align:1px}
+.vt-sq[data-tone="teal"]{background:var(--teal)}
+.tag-link{text-decoration:none;color:var(--accent-text);font-weight:600}
+.tag-link:hover{background:var(--accent-soft)}
+.tag-link[data-tone="vio"]{color:var(--vio)} .tag-link[data-tone="teal"]{color:var(--teal-text)}
+.vt-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vt-card{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(135deg,var(--vio-soft),var(--paper) 70%);text-decoration:none;color:var(--text);border-left:5px solid var(--vio-fill);box-shadow:var(--shadow-sm)}
+.vt-card[data-tone="teal"]{background:linear-gradient(135deg,var(--teal-soft),var(--paper) 70%);border-left-color:var(--teal)}
+.vt-card b{font-size:17px;color:var(--ink)}
+.vt-card small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.vt-card .mini .bar{width:120px}
+.vt-card .go{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:13px;color:var(--accent-text);margin-top:2px}
+.vt-card[data-tone="vio"] .go{color:var(--vio)} .vt-card[data-tone="teal"] .go{color:var(--teal-text)}
+@media (max-width:720px){.vt-cards{grid-template-columns:minmax(0,1fr)}}
 /* vertentes (nichos) */
 .vt-row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:2px 0}
 .vt-row small{color:var(--muted);font-size:12.5px}
@@ -603,7 +632,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
         <button class="btn icon menu-btn" id="btn-menu" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="side"></button>
         <button class="ask" id="btn-ask" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="ask-menu"><span class="ai-dot" id="ask-dot"></span><span class="lbl">Levar à consultoria</span></button>
         <div class="menu" id="ask-menu" role="menu" aria-label="Copiar para a consultoria" hidden>
-          <button type="button" role="menuitem" id="btn-copy-phase"><span class="ic" data-i="copy"></span><span>Copiar esta fase<small>Markdown da fase aberta</small></span></button>
+          <button type="button" role="menuitem" id="btn-copy-phase"><span class="ic" data-i="copy"></span><span>Copiar esta página<small>Markdown da fase ou vertente aberta</small></span></button>
           <button type="button" role="menuitem" id="btn-copy-all"><span class="ic" data-i="layers"></span><span>Copiar caderno inteiro<small>Todas as fases e a frente de marca</small></span></button>
         </div>
       </div>
@@ -1472,7 +1501,13 @@ const ALLP = [MARCA].concat(PHASES);
 ALLP.forEach(p => { p.secs = p.secs.flatMap(x => x.nicho ? NICHOS.map(v => Object.assign({}, x, { id: x.id + "__" + v.id, base: x.id, vertente: v, nicho: false })) : [x]); });
 const secTitle = x => x.titulo + (x.vertente ? " · " + x.vertente.curto : "");
 const hrefOf = p => p.n === "M" ? "marca" : "fase-" + p.n;
-const routeP = () => route === "marca" ? MARCA : PHASES[+route.split("-")[1]];
+const routeP = () => routeBase === "marca" ? MARCA : PHASES[+routeBase.split("-")[1]];
+const hasVt = p => p.secs.some(s => s.vertente);
+const pageSecs = (p, vt) => p.secs.filter(s => vt ? s.vertente === vt : !s.vertente);
+const pageHref = (p, vt) => hrefOf(p) + (vt ? "/" + vt.id : "");
+const PAGES = () => ALLP.flatMap(p => [{ p, vt: null }].concat(hasVt(p) ? NICHOS.map(vt => ({ p, vt })) : []));
+const pageOf = key => { const [b, v] = key.split("/"); const p = b === "marca" ? MARCA : PHASES[+b.split("-")[1]]; return { p, vt: v ? NICHOS.find(n => n.id === v) : null }; };
+const avgProg = secs => secs.length ? secs.reduce((a, x) => a + secProgress(x), 0) / secs.length : 0;
 
 const SECS = {}; ALLP.forEach(p => p.secs.forEach(s => { s.phase = p.n; SECS[s.id] = s; }));
 const variantsOf = id => SECS[id] ? [SECS[id]] : NICHOS.map(v => SECS[id + "__" + v.id]).filter(Boolean);
@@ -1614,7 +1649,14 @@ function ic(name, size = 18) {
 }
 const icx = (name, size, cls) => el("span", { class: "ic" + (cls ? " " + cls : "") }, ic(name, size));
 
-function parseRoute() { const h = (location.hash || "").slice(1); route = /^(fase-[0-8]|marca)$/.test(h) ? h : "visao"; }
+let routeBase = "visao", routeVt = null;
+function parseRoute() {
+  const h = (location.hash || "").slice(1), m = /^(fase-[0-8]|marca)(?:\/(conf|frota))?$/.exec(h);
+  if (!m) { route = routeBase = "visao"; routeVt = null; return; }
+  routeBase = m[1]; routeVt = m[2] ? NICHOS.find(n => n.id === m[2]) : null;
+  if (routeVt && !hasVt(routeP())) routeVt = null;
+  route = routeBase + (routeVt ? "/" + routeVt.id : "");
+}
 
 function secProgress(sec) {
   const s = st(sec.id); let parts = [];
@@ -1682,16 +1724,30 @@ function nextSection() {
 }
 
 /* ---------- barra lateral ---------- */
+const openGroups = new Set();
 function renderRail() {
   rail.replaceChildren();
-  const mk = (href, n, name, prog) => {
-    const a = el("a", { href: "#" + href, "aria-current": route === href ? "page" : null }, n, el("span", { class: "nm", text: name }));
+  const mk = (href, n, name, prog, cls) => {
+    const a = el("a", { href: "#" + href, class: cls || null, "aria-current": route === href ? "page" : null }, n, el("span", { class: "nm", text: name }));
     if (prog !== undefined) { const b = el("span", { class: "bd", text: pc(prog), "data-t": prog >= .999 ? "ok" : route === href ? "acc" : null }); b.dataset.phase = href; a.append(b); }
     a.addEventListener("click", closeSide);
     return a;
   };
   rail.append(mk("visao", el("span", { class: "n" }, ic("home", 15)), "Visão geral"), el("span", { class: "overline", text: "Jornada" }));
-  ALLP.forEach(p => { const a = mk(hrefOf(p), el("span", { class: "n", text: String(p.n) }), p.nome, phaseProgress(p)); if (p.n === "M") a.classList.add("mk"); a.title = phaseLabel(p) + " · " + p.nome; rail.append(a); });
+  ALLP.forEach(p => {
+    const href = hrefOf(p), a = mk(href, el("span", { class: "n", text: String(p.n) }), p.nome, phaseProgress(p));
+    if (p.n === "M") a.classList.add("mk"); a.title = phaseLabel(p) + " · " + p.nome;
+    if (!hasVt(p)) { rail.append(a); return; }
+    if (routeBase === href) { openGroups.add(href); if (routeVt) a.classList.add("in"); }
+    const open = openGroups.has(href), subId = "sub-" + href;
+    const tg = el("button", { class: "tg", type: "button", "aria-expanded": String(open), "aria-controls": subId, "aria-label": (open ? "Recolher" : "Mostrar") + " vertentes de " + p.nome }, ic("chevD", 14));
+    const sub = el("div", { class: "sub", id: subId, role: "group", "aria-label": "Vertentes de " + p.nome },
+      mk(href, el("span", { class: "sd" }), "Geral", avgProg(pageSecs(p, null))),
+      NICHOS.map(vt => mk(pageHref(p, vt), el("span", { class: "sd", "data-tone": vt.tom }), vt.curto, avgProg(pageSecs(p, vt)))));
+    sub.hidden = !open;
+    tg.addEventListener("click", () => { const o = tg.getAttribute("aria-expanded") === "true"; tg.setAttribute("aria-expanded", String(!o)); tg.setAttribute("aria-label", (o ? "Mostrar" : "Recolher") + " vertentes de " + p.nome); sub.hidden = o; if (o) openGroups.delete(href); else openGroups.add(href); });
+    rail.append(el("div", { class: "navg" + (open ? " open" : "") }, el("div", { class: "navrow" }, a, tg), sub));
+  });
 }
 function renderGoal() {
   const tp = totalProgress(), pi = planInfo(), g = $("#goal");
@@ -1703,10 +1759,10 @@ function renderGoal() {
     el("div", { class: "row" }, el("span", { text: "Ações concluídas" }), el("span", { text: pi.doneN + "/" + pi.active.length })));
 }
 function updateProgress() {
-  rail.querySelectorAll(".bd[data-phase]").forEach(b => { const k = b.dataset.phase, p = k === "marca" ? MARCA : PHASES[+k.split("-")[1]], v = phaseProgress(p); b.textContent = pc(v); if (v >= .999) b.dataset.t = "ok"; else if (route === k) b.dataset.t = "acc"; else delete b.dataset.t; });
+  rail.querySelectorAll(".bd[data-phase]").forEach(b => { const k = b.dataset.phase, pg = pageOf(k), inSub = !!b.closest(".sub"), v = inSub ? avgProg(pageSecs(pg.p, pg.vt)) : phaseProgress(pg.p); b.textContent = pc(v); if (v >= .999) b.dataset.t = "ok"; else if (route === k) b.dataset.t = "acc"; else delete b.dataset.t; });
   main.querySelectorAll("[data-prog]").forEach(x => { const p = secProgress(SECS[x.dataset.prog]); x.querySelector("i").style.width = pc(p); x.querySelector("b").textContent = pc(p); });
   main.querySelectorAll("[data-toc]").forEach(b => { const sp = secProgress(SECS[b.dataset.toc]); b.classList.toggle("full", sp >= .999); b.querySelector(".tp").textContent = sp >= .999 ? "✓" : pc(sp); });
-  const ph = main.querySelector("[data-phase-prog]"); if (ph && route !== "visao") { const v = phaseProgress(routeP()); ph.querySelector("i").style.width = pc(v); ph.querySelector("b").textContent = pc(v); }
+  const ph = main.querySelector("[data-phase-prog]"); if (ph && route !== "visao") { const v = routeVt ? avgProg(pageSecs(routeP(), routeVt)) : phaseProgress(routeP()); ph.querySelector("i").style.width = pc(v); ph.querySelector("b").textContent = pc(v); }
   renderGoal(); renderCtx();
 }
 
@@ -1743,8 +1799,10 @@ function renderHeader() {
       el("p", { text: "Agora em: " + phaseLabel(cp) + ". " + cp.nome + " · " + pc(totalProgress()) + " do caderno preenchido · " + pi.info.length + " ações em aberto" }));
   } else {
     const p = routeP();
-    h.append(el("span", { class: "overline", text: p.n === "M" ? "Frente de marca · antes da Fase 0, liga as fases 1 e 6" : "Fase " + p.n + " de 8" }),
-      el("h1", { text: p.nome }), el("p", { text: p.objetivo }));
+    if (routeVt) h.append(el("span", { class: "overline", text: (p.n === "M" ? "Frente de marca" : "Fase " + p.n) + " · " + p.nome + " · Vertente" }),
+      el("h1", null, el("span", { class: "vt-sq", "data-tone": routeVt.tom, "aria-hidden": "true" }), routeVt.nome), el("p", { text: routeVt.desc }));
+    else h.append(el("span", { class: "overline", text: p.n === "M" ? "Frente de marca · antes da Fase 0, liga as fases 1 e 6" : "Fase " + p.n + " de 8" }),
+      el("h1", { text: p.nome }), el("p", { text: p.objetivo + (hasVt(p) ? " As matrizes de cada nicho ficam nas páginas de vertente." : "") }));
   }
 }
 
@@ -1865,68 +1923,50 @@ function renderOverview() {
 }
 
 function goSec(id) {
-  if (!SECS[id]) { const vs = variantsOf(id); if (!vs.length) return; id = (vs.find(x => x.vertente && (VT === "todas" || x.vertente.id === VT)) || vs[0]).id; }
-  if (SECS[id].vertente && VT !== "todas" && SECS[id].vertente.id !== VT) { VT = "todas"; try { localStorage.setItem("caderno-vertente", VT); } catch (e) {} }
-  const target = SECS[id].phase === "M" ? "marca" : "fase-" + SECS[id].phase;
+  if (!SECS[id]) { const vs = variantsOf(id); if (!vs.length) return; id = (vs.find(x => routeVt && x.vertente === routeVt) || vs[0]).id; }
+  const target = (SECS[id].phase === "M" ? "marca" : "fase-" + SECS[id].phase) + (SECS[id].vertente ? "/" + SECS[id].vertente.id : "");
   if (route !== target) { location.hash = target; setTimeout(() => scrollToSec(id), 60); } else scrollToSec(id);
 }
 function scrollToSec(id) { const e = document.getElementById("sec-" + id); if (e) e.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
-let VT = "todas";
-try { VT = localStorage.getItem("caderno-vertente") || "todas"; } catch (e) {}
-function applyVT() {
-  main.querySelectorAll("[data-vt]").forEach(e => { e.hidden = VT !== "todas" && e.dataset.vt !== VT; });
-  main.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === VT)));
-}
 function tocBtn(s) {
   const sp = secProgress(s);
   return el("button", { type: "button", class: sp >= .999 ? "full" : null, "data-toc": s.id, onclick: () => scrollToSec(s.id) }, s.titulo, el("span", { class: "tp", text: sp >= .999 ? "✓" : pc(sp) }));
 }
+function vtCards(p) {
+  return el("section", { class: "vt-cards", "aria-label": "Vertentes desta fase" }, NICHOS.map(vt => {
+    const secs = pageSecs(p, vt), v = avgProg(secs);
+    return el("a", { class: "vt-card lift", href: "#" + pageHref(p, vt), "data-tone": vt.tom },
+      el("span", { class: "overline", text: "Vertente · " + secs.length + (secs.length === 1 ? " seção" : " seções") }),
+      el("b", { text: vt.nome }), el("small", { text: secs.map(x => x.titulo).join(" · ") }),
+      el("span", { class: "mini" }, el("span", { class: "bar" }, el("i", { style: "width:" + pc(v) })), pc(v)),
+      el("span", { class: "go" }, "Abrir página", ic("chevR", 14)));
+  }));
+}
 function renderPhase(p) {
-  const v = phaseProgress(p), comuns = p.secs.filter(s => !s.vertente), temVt = p.secs.some(s => s.vertente);
-  const toc = [];
-  if (comuns.length) toc.push(el("div", { class: "toc", "aria-label": temVt ? "Seções gerais da empresa" : "Seções da fase" }, temVt ? el("span", { class: "toc-l", text: "Geral" }) : null, comuns.map(tocBtn)));
-  if (temVt) NICHOS.forEach(n => toc.push(el("div", { class: "toc", "data-vt": n.id, "aria-label": "Seções da vertente " + n.nome },
-    el("span", { class: "toc-l", "data-tone": n.tom, text: n.curto }), p.secs.filter(s => s.vertente === n).map(tocBtn))));
-  let seg = null;
-  if (temVt) {
-    seg = el("div", { class: "seg", role: "group", "aria-label": "Mostrar vertente" });
-    [["todas", "As duas"]].concat(NICHOS.map(n => [n.id, n.curto])).forEach(([id, lbl]) => {
-      const b = el("button", { type: "button", "data-v": id, "aria-pressed": String(VT === id), text: lbl });
-      b.addEventListener("click", () => { VT = id; try { localStorage.setItem("caderno-vertente", id); } catch (e) {} applyVT(); });
-      seg.append(b);
-    });
-  }
-  const head = el("section", { class: "card phase-head", "aria-label": "Resumo da fase" },
+  const vt = routeVt, secs = pageSecs(p, vt), v = vt ? avgProg(secs) : phaseProgress(p);
+  const outra = vt ? NICHOS.find(n => n !== vt) : null;
+  const head = el("section", { class: "card phase-head", "aria-label": "Resumo da página" },
     el("div", { class: "meta-row" },
       el("span", { class: "tag" }, el("b", { text: "Líder da fase" }), p.lider),
       el("span", { class: "tag" }, el("b", { text: "Apoios" }), p.apoio),
+      vt ? el("a", { class: "tag tag-link", href: "#" + hrefOf(p) }, "← Geral da fase") : null,
+      vt ? el("a", { class: "tag tag-link", href: "#" + pageHref(p, outra), "data-tone": outra.tom }, "Ver " + outra.curto + " →") : null,
       el("span", { class: "prog", "data-phase-prog": "1", style: "margin-left:auto" }, el("span", { class: "bar" }, el("i", { style: "width:" + pc(v) })), el("b", { text: pc(v) }))),
-    seg ? el("div", { class: "vt-row" }, el("span", { class: "overline", text: "Vertentes" }), seg,
-      el("small", { text: "Cada vertente tem as próprias matrizes, só com dados do seu nicho." })) : null,
-    toc);
+    secs.length ? el("div", { class: "toc", "aria-label": "Seções desta página" }, secs.map(tocBtn)) : null);
   main.append(head);
-  if (p.preview) main.append(brandPreview());
-  const secs = p.secs;
-  for (let i = 0; i < secs.length;) {
-    if (!secs[i].vertente) { main.append(renderSec(secs[i])); i++; continue; }
-    let j = i; while (j < secs.length && secs[j].vertente) j++;
-    const run = secs.slice(i, j);
-    NICHOS.forEach(n => {
-      const list = run.filter(x => x.vertente === n); if (!list.length) return;
-      main.append(el("div", { class: "vt", "data-vt": n.id },
-        el("header", { class: "vt-h", "data-tone": n.tom },
-          el("span", { class: "vt-dot", "aria-hidden": "true" }),
-          el("div", { class: "vt-t" }, el("span", { class: "overline", text: "Vertente · " + list.length + (list.length === 1 ? " seção" : " seções") }), el("h2", { text: n.nome }), el("p", { text: n.desc }))),
-        list.map(renderSec)));
-    });
-    i = j;
-  }
-  applyVT();
-  const i = ALLP.indexOf(p), prev = ALLP[i - 1], next = ALLP[i + 1];
-  main.append(el("nav", { class: "pager", "aria-label": "Fases vizinhas" },
-    prev ? el("a", { href: "#" + hrefOf(prev) }, el("small", { text: "← " + phaseLabel(prev) }), prev.nome) : null,
-    next ? el("a", { class: "nx", href: "#" + hrefOf(next) }, el("small", { text: phaseLabel(next) + " →" }), next.nome) : null));
+  if (!vt && hasVt(p)) main.append(vtCards(p));
+  if (!vt && p.preview) main.append(brandPreview());
+  const wrap = vt ? el("div", { class: "vt", "data-vt": vt.id }) : main;
+  secs.forEach(x => wrap.append(renderSec(x)));
+  if (vt) main.append(wrap);
+  if (!secs.length) main.append(el("div", { class: "empty", text: "As seções desta fase ficam nas páginas de vertente acima." }));
+  const pages = PAGES(), i = pages.findIndex(x => x.p === p && x.vt === vt), prev = pages[i - 1], next = pages[i + 1];
+  const lbl = x => x.vt ? (x.p.n === "M" ? "Marca" : "Fase " + x.p.n) + " · " + x.vt.curto : phaseLabel(x.p);
+  const nm = x => x.vt ? x.vt.nome : x.p.nome;
+  main.append(el("nav", { class: "pager", "aria-label": "Páginas vizinhas" },
+    prev ? el("a", { href: "#" + pageHref(prev.p, prev.vt) }, el("small", { text: "← " + lbl(prev) }), nm(prev)) : null,
+    next ? el("a", { class: "nx", href: "#" + pageHref(next.p, next.vt) }, el("small", { text: lbl(next) + " →" }), nm(next)) : null));
 }
 
 /* ---------- coluna de contexto ---------- */
@@ -2012,11 +2052,12 @@ function renderCtx() {
     ctx.append(gapsCard("Onde falta preencher", gaps, "na ordem da jornada"));
     ctx.append(actionsCard("Próximas ações", pi.info.slice(0, 5), "Sem ações em aberto no plano."));
   } else {
-    const p = routeP(), v = phaseProgress(p), full = p.secs.filter(s => secProgress(s) >= .999).length;
-    const acts = p.n === 8 ? pi.info : pi.info.filter(x => phaseOfCode(x.code) === String(p.n));
+    const p = routeP(), pSecs = routeVt ? pageSecs(p, routeVt) : p.secs, v = routeVt ? avgProg(pSecs) : phaseProgress(p), full = pSecs.filter(s => secProgress(s) >= .999).length;
+    const outraVt = routeVt ? NICHOS.find(x => x !== routeVt) : null, kw = { conf: /confec/i, frota: /transport|frota/i };
+    const acts = (p.n === 8 ? pi.info : pi.info.filter(x => phaseOfCode(x.code) === String(p.n))).filter(x => !outraVt || !kw[outraVt.id].test(JSON.stringify(x)) || kw[routeVt.id].test(JSON.stringify(x)));
     ctx.append(el("div", { class: "stack" }, el("div", { class: "kpis" },
-      kpi("target", "blue", "Esta fase", pc(v)),
-      kpi("grid", "green", "Seções completas", String(full), "de " + p.secs.length),
+      kpi("target", "blue", routeVt ? "Esta vertente" : "Esta fase", pc(v)),
+      kpi("grid", "green", "Seções completas", String(full), "de " + pSecs.length),
       kpi("flag", acts.some(x => x.late) ? "amber" : "vio", "Ações abertas", String(acts.length))),
       changedCard()),
       actionsCard(p.n === 8 ? "Próximas ações" : "Ações desta fase", acts.slice(0, 3), "Nenhuma ação com o código F" + p.n + " em aberto no plano."));
@@ -2152,6 +2193,7 @@ function setupShell() {
   const q = $("#q"), res = $("#q-res");
   const index = [];
   ALLP.forEach(p => index.push({ t: p.nome, s: phaseLabel(p), go: () => { location.hash = hrefOf(p); }, k: (p.nome + " " + phaseLabel(p) + " " + p.lider).toLowerCase() }));
+  ALLP.filter(hasVt).forEach(p => NICHOS.forEach(vt => index.push({ t: vt.curto + " · " + p.nome, s: "Página de vertente · " + phaseLabel(p), go: () => { location.hash = pageHref(p, vt); }, k: (vt.nome + " " + vt.curto + " " + p.nome + " " + phaseLabel(p)).toLowerCase() })));
   Object.values(SECS).forEach(s => index.push({ t: secTitle(s), s: (s.phase === "M" ? "Marca" : "Fase " + s.phase) + " · " + s.lider, go: () => goSec(s.id), k: (secTitle(s) + " " + (s.vertente ? s.vertente.nome : "") + " " + s.lider + " " + s.apoio).toLowerCase() }));
   const fold = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "");
   let hits = [], sel = -1;
@@ -2830,7 +2872,11 @@ async function copyText(txt, label) {
   catch (e) { showModal(txt); }
 }
 $("#btn-copy-all").addEventListener("click", () => copyText("# Caderno de Estruturação\n\n" + ALLP.map(phaseMarkdown).join("\n\n"), "Caderno"));
-$("#btn-copy-phase").addEventListener("click", () => { if (route === "visao") return; copyText(phaseMarkdown(routeP()), "Fase"); });
+$("#btn-copy-phase").addEventListener("click", () => {
+  if (route === "visao") return; const p = routeP();
+  if (!routeVt) return copyText(phaseMarkdown(p), "Fase");
+  copyText([(p.n === "M" ? "## Frente de marca. " : "## Fase " + p.n + ". ") + p.nome + " · " + routeVt.nome, "_Líder da fase: " + p.lider + " · Apoios: " + p.apoio + "_", ""].concat(pageSecs(p, routeVt).map(secMarkdown)).join("\n"), "Vertente");
+});
 function showModal(txt) {
   const ta = el("textarea", { id: "export-text", readonly: true, "aria-label": "Texto do caderno em Markdown" }); ta.value = txt;
   const close = el("button", { class: "btn", type: "button", text: "Fechar" });
