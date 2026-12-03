@@ -469,6 +469,34 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
 .pml{position:absolute;font-size:12px;color:var(--muted);padding:5px 7px;max-width:45%}
 .pml.l{left:0;top:50%} .pml.r{right:0;top:50%;text-align:right} .pml.t{top:0;left:50%} .pml.b{bottom:0;left:50%}
 
+/* plano: ferramentas */
+.pl-tools{display:flex;flex-direction:column;gap:10px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--line);border-radius:16px;background:var(--field)}
+.pl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pl-lbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--subtle);min-width:58px}
+.pl-q{display:flex;align-items:center;gap:6px;flex:1 1 220px;max-width:340px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0 10px;color:var(--subtle)}
+.pl-q input{border:0;background:none;padding:7px 0;flex:1;min-width:0}
+.pl-q input:focus{outline:none;box-shadow:none}
+.pl-q:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pl-tools select{width:auto;padding:7px 30px 7px 10px;font-size:13px;background-color:var(--paper)}
+.pl-count{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-hint{margin:0;font-size:12.5px;color:var(--muted)}
+.tbl td.pri{width:58px;padding:6px 2px 0 4px}
+.pri-w{display:flex;align-items:center;gap:1px}
+.pri-w .pn{font-size:12.5px;color:var(--ink);min-width:16px;text-align:center;font-variant-numeric:tabular-nums}
+.pri-w .grip{border:0;background:none;color:var(--subtle);font-size:14px;line-height:1;padding:4px 2px;border-radius:6px;cursor:default;display:none}
+.pri-w .mvs{display:none;flex-direction:column}
+.pri-w .mv{border:0;background:none;color:var(--subtle);padding:0 3px;height:14px;display:grid;place-items:center;border-radius:5px}
+.pri-w .mv-up .i{transform:rotate(180deg)}
+.pri-w .mv:hover:not(:disabled),.pri-w .grip:hover{background:var(--accent-soft);color:var(--accent-text)}
+.pri-w .mv:disabled{opacity:.25}
+.tbl.is-manual .pri-w .grip{display:block;cursor:grab}
+.tbl.is-manual .pri-w .mvs{display:flex}
+.tbl tr.dragging td{opacity:.45}
+.tbl tr.drop-a td{box-shadow:inset 0 2px 0 var(--accent)}
+.tbl tr.drop-b td{box-shadow:inset 0 -2px 0 var(--accent)}
+.pl-tools .seg{flex-wrap:wrap;max-width:100%}.pl-tools .seg button{white-space:nowrap}
+.pri-w .mv,.pri-w .grip{color:var(--muted)}
+@media (max-width:720px){.pl-count{margin-left:0;width:100%}.pl-q{max-width:none}.pl-tools .seg{border-radius:14px}.pl-tools .seg button{padding:5px 10px}}
 /* menu: subcategorias de vertente */
 .navg{display:flex;flex-direction:column}
 .navrow{display:flex;align-items:center;gap:2px}
@@ -1104,7 +1132,7 @@ const PHASES = [
     uso: "IDs no padrão <b>F[fase]-[número]</b> (ex.: F3-02), nunca reaproveitados. Nada sai do plano sem ser concluído ou descartado de forma explícita.",
     blocks: [
       { type: "custom", name: "planSummary" },
-      { type: "table", k: "acoes", add: "Adicionar ação", cols: [
+      { type: "table", k: "acoes", add: "Adicionar ação", tools: "plano", cols: [
         { k: "codigo", label: "ID", type: "text", w: 5, mono: true },
         { k: "acao", label: "Ação", type: "long", w: 16 },
         { k: "resp", label: "Responsável", type: "text", w: 9 },
@@ -2341,6 +2369,98 @@ function renderBlock(sec, b) {
   return wrap;
 }
 
+/* ---------- plano: filtros, ordenação e prioridade manual ---------- */
+const PLANO_ORD = [["manual", "Nossa prioridade"], ["id", "ID (sequência)"], ["prazo", "Prazo"], ["status", "Status"]];
+let PV = { ord: "manual", q: "", fase: "", st: "", hideDone: false };
+try { PV = Object.assign(PV, JSON.parse(localStorage.getItem("caderno-plano-vista") || "{}")); } catch (e) {}
+const savePV = () => { try { localStorage.setItem("caderno-plano-vista", JSON.stringify(PV)); } catch (e) {} };
+const FASE_ORD = "M012345678";
+function codeKey(c) {
+  const m = /^F([0-8M])-(\d+)/i.exec((c || "").trim());
+  return m ? [FASE_ORD.indexOf(m[1].toUpperCase()), +m[2]] : [99, 0];
+}
+function planCompare(ord) {
+  const byId = (a, b) => { const x = codeKey(a.codigo), y = codeKey(b.codigo); return x[0] - y[0] || x[1] - y[1]; };
+  if (ord === "id") return byId;
+  if (ord === "prazo") return (a, b) => (a.prazo || "9999") < (b.prazo || "9999") ? -1 : (a.prazo || "9999") > (b.prazo || "9999") ? 1 : byId(a, b);
+  if (ord === "status") return (a, b) => { const i = x => { const k = STATUS.indexOf(x.status || ""); return k < 0 ? -1 : [1, 0, 3, 2, 4][k]; }; return i(a) - i(b) || byId(a, b); };
+  return null;
+}
+function planTools(sec, b, rows, table) {
+  const fases = [...new Set(rows.map(r => phaseOfCode(r.codigo)).filter(Boolean))].sort((a, b) => FASE_ORD.indexOf(a) - FASE_ORD.indexOf(b));
+  const q = el("input", { type: "search", placeholder: "ID, ação ou responsável…", "aria-label": "Filtrar ações por ID, texto ou responsável", value: PV.q });
+  const fase = el("select", { "aria-label": "Filtrar por fase" }, el("option", { value: "", text: "Todas as fases" }), fases.map(f => el("option", { value: f, text: f === "M" ? "Marca (FM)" : "Fase " + f + " (F" + f + ")" })));
+  fase.value = fases.includes(PV.fase) ? PV.fase : "";
+  const stv = el("select", { "aria-label": "Filtrar por status" }, el("option", { value: "", text: "Todos os status" }), el("option", { value: "abertas", text: "Em aberto" }), STATUS.map(x => el("option", { value: x, text: x })));
+  stv.value = PV.st;
+  const seg = el("div", { class: "seg", role: "group", "aria-label": "Ordenar por" });
+  const count = el("span", { class: "pl-count" });
+  const salvar = el("button", { class: "btn small ghost", type: "button", text: "Usar esta ordem como prioridade", title: "Grava a ordem que está na tela como a prioridade de vocês" });
+  const limpar = el("button", { class: "link plain", type: "button", text: "Limpar filtros" });
+  const hint = el("p", { class: "pl-hint" });
+  const tb = table.tBodies[0];
+  const trOf = r => tb.querySelector('tr[data-rid="' + r.id + '"]');
+  const visible = r => {
+    const t = (PV.q || "").trim().toLowerCase();
+    if (t && /^f[0-8m](-\d*)?$/.test(t)) { if (!(r.codigo || "").toLowerCase().startsWith(t)) return false; }
+    else if (t && ![r.codigo, r.acao, r.resp, r.apoio, r.entregavel, r.depende].join(" ").toLowerCase().includes(t)) return false;
+    if (PV.fase && phaseOfCode(r.codigo) !== PV.fase) return false;
+    if (PV.st === "abertas" && /Concluído|Descartado/.test(r.status || "")) return false;
+    if (PV.st && PV.st !== "abertas" && (r.status || "") !== PV.st) return false;
+    return true;
+  };
+  const move = (r, dir) => {
+    const vis = rows.filter(visible), k = vis.indexOf(r), other = vis[k + dir]; if (!other) return;
+    const a = rows.indexOf(r), bI = rows.indexOf(other); rows.splice(a, 1); rows.splice(bI, 0, r);
+    markDirty(sec.id); apply(); const tr = trOf(r); const btn = tr && tr.querySelector(dir < 0 ? ".mv-up" : ".mv-dn"); if (btn && !btn.disabled) btn.focus(); else if (tr) tr.querySelector(".grip").focus();
+  };
+  let dragR = null;
+  rows.forEach(r => {
+    const tr = trOf(r); if (!tr) return;
+    const td = tr.cells[0]; td.textContent = ""; td.classList.add("pri");
+    const grip = el("button", { class: "grip", type: "button", "aria-label": "Arrastar " + (r.codigo || "ação"), title: "Arraste para mudar a prioridade", text: "⠿" });
+    const n = el("b", { class: "pn" });
+    const up = el("button", { class: "mv mv-up", type: "button", "aria-label": "Subir " + (r.codigo || "ação"), title: "Subir", onclick: () => move(r, -1) }, ic("chevD", 12));
+    const dn = el("button", { class: "mv mv-dn", type: "button", "aria-label": "Descer " + (r.codigo || "ação"), title: "Descer", onclick: () => move(r, 1) }, ic("chevD", 12));
+    grip.addEventListener("keydown", e => { if (PV.ord !== "manual" || !canWrite) return; if (e.key === "ArrowUp") { e.preventDefault(); move(r, -1); } if (e.key === "ArrowDown") { e.preventDefault(); move(r, 1); } });
+    td.append(el("div", { class: "pri-w" }, grip, n, el("span", { class: "mvs" }, up, dn)));
+    tr.addEventListener("dragstart", e => { if (PV.ord !== "manual" || !canWrite || !e.target.closest || !tr.dataset.dragok) { e.preventDefault(); return; } dragR = r; tr.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", r.id); } catch (x) {} });
+    grip.addEventListener("pointerdown", () => { if (PV.ord === "manual" && canWrite) { tr.draggable = true; tr.dataset.dragok = "1"; } });
+    tr.addEventListener("dragend", () => { tr.classList.remove("dragging"); tr.draggable = false; delete tr.dataset.dragok; tb.querySelectorAll(".drop-a,.drop-b").forEach(x => x.classList.remove("drop-a", "drop-b")); dragR = null; });
+    tr.addEventListener("dragover", e => { if (!dragR || dragR === r) return; e.preventDefault(); const bx = tr.getBoundingClientRect(), after = e.clientY > bx.top + bx.height / 2; tb.querySelectorAll(".drop-a,.drop-b").forEach(x => x.classList.remove("drop-a", "drop-b")); tr.classList.add(after ? "drop-b" : "drop-a"); });
+    tr.addEventListener("drop", e => { if (!dragR || dragR === r) return; e.preventDefault(); const after = tr.classList.contains("drop-b"); const a = rows.indexOf(dragR); rows.splice(a, 1); let t = rows.indexOf(r); if (after) t++; rows.splice(t, 0, dragR); markDirty(sec.id); apply(); });
+  });
+  function apply() {
+    const cmp = planCompare(PV.ord), order = cmp ? rows.slice().sort(cmp) : rows;
+    let shown = 0; const manual = PV.ord === "manual" && canWrite;
+    const vis = order.filter(visible);
+    order.forEach(r => { const tr = trOf(r); if (!tr) return; tb.append(tr); const v = visible(r); tr.hidden = !v; });
+    vis.forEach((r, k) => { const tr = trOf(r); if (!tr) return; shown++;
+      tr.querySelector(".pn").textContent = String(rows.indexOf(r) + 1);
+      tr.querySelector(".mv-up").disabled = !manual || k === 0; tr.querySelector(".mv-dn").disabled = !manual || k === vis.length - 1;
+    });
+    table.classList.toggle("is-manual", manual);
+    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === PV.ord)));
+    count.textContent = shown === rows.length ? rows.length + " ações" : shown + " de " + rows.length + " ações";
+    salvar.hidden = !canWrite || PV.ord === "manual";
+    limpar.hidden = !(PV.q || PV.fase || PV.st);
+    hint.textContent = PV.ord === "manual"
+      ? (canWrite ? "A coluna # é a prioridade de vocês: arraste pela alça ⠿ ou use as setas para mudar a ordem. Ela fica salva no caderno, para os dois sócios." : "A coluna # mostra a prioridade definida pelos sócios.")
+      : "Vendo por " + PLANO_ORD.find(x => x[0] === PV.ord)[1].toLowerCase() + ". O número em # continua sendo a prioridade de vocês; para reordenar à mão, volte para Nossa prioridade.";
+  }
+  PLANO_ORD.forEach(([v, t]) => { const x = el("button", { type: "button", "data-v": v, text: t }); x.addEventListener("click", () => { PV.ord = v; savePV(); apply(); }); seg.append(x); });
+  q.addEventListener("input", () => { PV.q = q.value; savePV(); apply(); });
+  fase.addEventListener("change", () => { PV.fase = fase.value; savePV(); apply(); });
+  stv.addEventListener("change", () => { PV.st = stv.value; savePV(); apply(); });
+  limpar.addEventListener("click", () => { PV.q = PV.fase = PV.st = ""; q.value = ""; fase.value = ""; stv.value = ""; savePV(); apply(); });
+  salvar.addEventListener("click", () => { const cmp = planCompare(PV.ord); if (!cmp) return; const sorted = rows.slice().sort(cmp); rows.splice(0, rows.length, ...sorted); PV.ord = "manual"; savePV(); markDirty(sec.id); apply(); toast("Ordem gravada como prioridade dos sócios."); });
+  requestAnimationFrame(apply);
+  setTimeout(apply, 0);
+  return el("div", { class: "pl-tools" },
+    el("div", { class: "pl-row" }, el("span", { class: "pl-lbl", text: "Ordenar" }), seg, salvar),
+    el("div", { class: "pl-row" }, el("span", { class: "pl-lbl", text: "Filtrar" }), el("label", { class: "pl-q" }, icx("search", 15), q), fase, stv, limpar, count),
+    hint);
+}
 function renderTable(sec, b) {
   const s = st(sec.id); const rows = rowsOf(sec.id, b);
   const frag = el("div", { class: "block" });
@@ -2359,6 +2479,7 @@ function renderTable(sec, b) {
   const tb = el("tbody");
   rows.forEach((r, i) => {
     const tr = el("tr", null, el("td", { class: "idx", text: String(i + 1) }));
+    tr.dataset.rid = r.id;
     b.cols.forEach(c => {
       if (c.type === "lock" || (c.type === "text" && r._fixed && c === b.cols[0])) { tr.append(el("td", { class: "lock", text: r[c.k] || "" })); return; }
       if (c.type === "calc") {
@@ -2408,6 +2529,7 @@ function renderTable(sec, b) {
     });
     tf.append(el("td")); table.append(el("tfoot", null, tf));
   }
+  if (b.tools === "plano" && rows.length) frag.append(planTools(sec, b, rows, table));
   frag.append(el("div", { class: "tbl-wrap" }, table));
   const actions = el("div", { class: "row-actions" });
   if (canWrite && (!b.fixed || b.add)) {
