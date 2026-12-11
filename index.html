@@ -627,6 +627,76 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
   .pager a{min-width:0;flex:1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---------- fluxo de automação: cubos isométricos ---------- */
+.flow{--fl-bg:#EEF2F8;--fl-dot:rgba(11,31,58,.09);--fl-wire:#9DB0CF;--fl-wire-on:#0066FF;--fl-port:#FFFFFF;--fl-port-st:#7F93B5;
+  --g-top:rgba(255,255,255,.62);--g-l:rgba(206,218,236,.42);--g-r:rgba(232,239,249,.34);--g-back:rgba(186,201,226,.42);--g-edge:#8296B8;--g-edge-hi:rgba(255,255,255,.95);
+  --fl-ink:#0B1F3A;--fl-mut:#5A6A82;--fl-label:#6B7C96;--fl-pill:rgba(255,255,255,.92);--fl-pill-st:rgba(11,31,58,.12);--fl-shadow:rgba(11,31,58,.22);
+  position:relative;border-radius:22px;border:1px solid var(--line);background:var(--fl-bg) radial-gradient(var(--fl-dot) 1px,transparent 1.4px) 0 0/22px 22px;overflow:hidden;isolation:isolate}
+:root[data-theme="dark"] .flow{--fl-bg:#0A1424;--fl-dot:rgba(255,255,255,.07);--fl-wire:#3A4F70;--fl-wire-on:#4D93FF;--fl-port:#0A1424;--fl-port-st:#C9D6EA;
+  --g-top:rgba(120,150,200,.13);--g-l:rgba(6,14,28,.55);--g-r:rgba(26,40,64,.45);--g-back:rgba(3,8,18,.72);--g-edge:rgba(170,196,236,.5);--g-edge-hi:rgba(255,255,255,.55);
+  --fl-ink:#EEF3FA;--fl-mut:#A4B1C5;--fl-label:#7F8EA6;--fl-pill:rgba(10,20,36,.86);--fl-pill-st:rgba(255,255,255,.16);--fl-shadow:rgba(0,0,0,.6);border-color:#1A2C48}
+.flow-hd{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:20px 22px 0}
+.flow-hd h2{font-size:20px;font-weight:600;line-height:1.25;color:var(--fl-ink)}
+.flow-hd p{margin:4px 0 0;color:var(--fl-mut);font-size:13px;max-width:60ch}
+.flow-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--fl-mut);align-items:center}
+.flow-leg span{display:inline-flex;align-items:center;gap:6px}
+.flow-leg i{width:12px;height:12px;border-radius:3px;border:1px solid var(--g-edge);background:linear-gradient(0deg,var(--c) 0 var(--h),transparent var(--h))}
+.flow-canvas{position:relative;z-index:1;padding:6px 10px 14px;perspective:1400px}
+.flow-canvas svg{display:block;width:100%;height:auto;overflow:visible;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.flow-foot{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:0 22px 20px}
+.flow-term{width:min(340px,100%);border-radius:12px;background:#0E1626;color:#C9D6EA;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(11,31,58,.25);font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px 14px 12px}
+.flow-term .tb{display:flex;justify-content:space-between;color:#6F7F99;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.flow-term .tb b{color:#4FD8CC;font-weight:600}
+.flow-term .c{color:#6F7F99} .flow-term .k{color:#8DB5FF} .flow-term .s{color:#FFC452} .flow-term .n{color:#4FD19C}
+.flow-term a{color:#FFC452;text-decoration:none;border-bottom:1px dashed rgba(255,196,82,.5)}
+.flow-term a:hover{border-bottom-style:solid}
+/* nós */
+.fnode{cursor:pointer;outline:none;--lq-t:#7DB8FF;--lq-r:#2F7BFF;--lq-l:#1659D6}
+.fnode[data-tone="ok"]{--lq-t:#7BE8BF;--lq-r:#13B57A;--lq-l:#0A8A5C}
+.fnode[data-tone="vio"]{--lq-t:#C6B8FF;--lq-r:#8A6CFA;--lq-l:#6447D9}
+.fnode .lift{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fnode .shd{fill:var(--fl-shadow);opacity:.55;transition:opacity .35s,transform .35s;transform-box:fill-box;transform-origin:center}
+.fnode:hover .lift,.fnode:focus-visible .lift{transform:translateY(-10px)}
+.fnode:hover .shd,.fnode:focus-visible .shd{opacity:.3;transform:scale(.86)}
+.fnode .gb{fill:var(--g-back)} .fnode .gl{fill:var(--g-l)} .fnode .gr{fill:var(--g-r)} .fnode .gt{fill:var(--g-top)}
+.fnode .ge{fill:none;stroke:var(--g-edge);stroke-width:1.2;stroke-linejoin:round}
+.fnode .gh{fill:none;stroke:var(--g-edge-hi);stroke-width:1.2;stroke-linecap:round}
+.fnode .gd{fill:none;stroke:var(--g-edge);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+.fnode .ql{fill:var(--lq-l);opacity:.92} .fnode .qr{fill:var(--lq-r);opacity:.9} .fnode .qt{fill:var(--lq-t);opacity:.88}
+.fnode .glyph{font:700 30px/1 var(--f-display);fill:var(--fl-ink);opacity:.82}
+.fnode .pct-bg{fill:var(--fl-pill);stroke:var(--fl-pill-st)}
+.fnode .pct{font:700 15px/1 var(--f-display);fill:var(--fl-ink);font-variant-numeric:tabular-nums}
+.fnode .nm{font:600 13px/1.2 var(--f-display);fill:var(--fl-ink)}
+.fnode .ov{font:600 10px/1 var(--f-body);letter-spacing:.08em;fill:var(--fl-label);text-transform:uppercase}
+.fnode .gl-t{font:500 9.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:var(--fl-label)}
+.fnode .ring{fill:none;stroke:var(--accent);stroke-width:2;opacity:0;transition:opacity .25s}
+.fnode:focus-visible .ring,.fnode.cur .ring{opacity:1}
+.fnode .now-b{fill:var(--accent)} .fnode .now-t{font:700 9.5px/1 var(--f-body);letter-spacing:.08em;fill:#fff}
+.fnode:hover .nm,.fnode:focus-visible .nm{fill:var(--accent-text)}
+.fwire{fill:none;stroke:var(--fl-wire);stroke-width:1.4;stroke-dasharray:4 5}
+.fwire.on{stroke:var(--fl-wire-on);stroke-dasharray:none;stroke-width:1.6}
+.fpulse{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:5 95;animation:fpulse 3.2s linear infinite}
+.fport{fill:var(--fl-port);stroke:var(--fl-port-st);stroke-width:1.4}
+.fjoint{fill:var(--fl-port-st)}
+@keyframes fpulse{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+/* faixa compacta nas páginas de etapa */
+.flow.strip{border-radius:18px}
+.flow.strip .flow-canvas{padding:4px 8px 2px;overflow-x:auto;scrollbar-width:thin}
+.flow.strip .flow-canvas svg{min-width:720px}
+.flow.strip .nm{font-size:12px}
+#vt-slot:empty,#flow:empty{display:none}
+/* abas Geral / Confecção / Transportadoras */
+.vt-tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:var(--sunken);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto}
+.vt-tabs a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:13.5px;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.vt-tabs a:hover{color:var(--ink);background:var(--paper)}
+.vt-tabs a[aria-current="page"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow-sm)}
+.vt-tabs .sw{width:10px;height:10px;border-radius:3px;background:var(--accent)}
+.vt-tabs .sw[data-tone="vio"]{background:var(--vio-fill)} .vt-tabs .sw[data-tone="teal"]{background:var(--teal)}
+.vt-tabs .tp{font-size:11.5px;font-weight:600;color:var(--subtle);font-variant-numeric:tabular-nums}
+.vt-tabs a[aria-current="page"] .tp{color:var(--accent-text)}
+@media (max-width:760px){.flow-foot{padding:0 14px 14px}.flow-term{width:100%}.flow-hd{padding:16px 16px 0}.flow-hd h2{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.fpulse{animation:none;opacity:0}.flow-canvas svg,.fnode .lift,.fnode .shd{transition:none}}
 </style>
 
 <div class="app">
@@ -665,6 +735,8 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
         </div>
       </div>
     </header>
+    <section id="flow"></section>
+    <div id="vt-slot"></div>
     <div class="cols">
       <main id="main"></main>
       <aside class="ctx" id="ctx" aria-label="Contexto e métricas"></aside>
@@ -1791,7 +1863,8 @@ function updateProgress() {
   main.querySelectorAll("[data-prog]").forEach(x => { const p = secProgress(SECS[x.dataset.prog]); x.querySelector("i").style.width = pc(p); x.querySelector("b").textContent = pc(p); });
   main.querySelectorAll("[data-toc]").forEach(b => { const sp = secProgress(SECS[b.dataset.toc]); b.classList.toggle("full", sp >= .999); b.querySelector(".tp").textContent = sp >= .999 ? "✓" : pc(sp); });
   const ph = main.querySelector("[data-phase-prog]"); if (ph && route !== "visao") { const v = routeVt ? avgProg(pageSecs(routeP(), routeVt)) : phaseProgress(routeP()); ph.querySelector("i").style.width = pc(v); ph.querySelector("b").textContent = pc(v); }
-  renderGoal(); renderCtx();
+  document.querySelectorAll(".vt-tabs a").forEach(a => { const pg = pageOf(a.getAttribute("href").slice(1)); a.querySelector(".tp").textContent = pc(avgProg(pageSecs(pg.p, pg.vt))); });
+  renderGoal(); renderCtx(); flowRefresh();
 }
 
 function renderBanner() {
@@ -1811,6 +1884,7 @@ function renderBanner() {
 
 function render() {
   parseRoute(); UPD = []; closeDrawer(true); renderRail(); renderGoal(); renderHeader(); main.replaceChildren();
+  renderFlow(); $("#vt-slot").replaceChildren();
   if (route === "visao") renderOverview(); else renderPhase(routeP());
   renderBanner(); renderCtx();
   $(".cols").classList.toggle("wide", route !== "visao");
@@ -1832,6 +1906,171 @@ function renderHeader() {
     else h.append(el("span", { class: "overline", text: p.n === "M" ? "Frente de marca · antes da Fase 0, liga as fases 1 e 6" : "Fase " + p.n + " de 8" }),
       el("h1", { text: p.nome }), el("p", { text: p.objetivo + (hasVt(p) ? " As matrizes de cada nicho ficam nas páginas de vertente." : "") }));
   }
+}
+
+
+/* ---------- fluxo de automação: cada etapa é um cubo que enche ---------- */
+const FLOW = { nodes: [], raf: 0, mem: {}, kind: null };
+const ISO = Math.cos(Math.PI / 6), FS = 62;
+const isoP = (x, y, z) => [(x - y) * ISO * FS, ((x + y) * .5 - z) * FS];
+const ptsOf = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+const sv = (tag, attrs, ...kids) => { const e = document.createElementNS(SVGNS, tag); if (attrs) for (const k in attrs) if (attrs[k] !== null && attrs[k] !== undefined) e.setAttribute(k, attrs[k]); kids.flat().forEach(k => { if (k !== null && k !== undefined) e.append(k); }); return e; };
+const reduceMotion = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+const SHORT = { M: "Marca", 0: "Diagnóstico", 1: "Estratégia", 2: "Viabilidade", 3: "Formalização", 4: "Pessoas", 5: "Processos", 6: "Mercado", 7: "Governança", 8: "Execução" };
+const wrapName = (t, n) => { const out = [""]; t.split(" ").forEach(x => { const c = out[out.length - 1]; if (c && (c + " " + x).length > n) out.push(x); else out[out.length - 1] = (c + " " + x).trim(); }); return out.length > 2 ? [out[0], (out.slice(1).join(" ")).slice(0, n - 1) + "…"] : out; };
+const flowTone = (p, v) => v >= .999 ? "ok" : p.n === "M" ? "vio" : "blue";
+const flowLabel = (p, v) => phaseLabel(p) + " · " + p.nome + " · " + pc(v) + " preenchido. Abrir etapa.";
+
+function flowLayout(kind) {
+  if (kind === "strip") return ALLP.map((p, i) => [i * 1.2, -i * 1.2]);
+  if (kind === "narrow") return ALLP.map((p, i) => { const r = Math.floor(i / 2), c = r % 2 ? 1 - i % 2 : i % 2; return [c * 1.6 + r * 3.25, -c * 1.6 + r * 3.25]; });
+  return ALLP.map((p, i) => { const r = i < 5 ? 0 : 1, c = r ? 9 - i : i; return [c * 1.5 + r * 3.3, -c * 1.5 + r * 3.3]; });
+}
+function flowRoute(a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], h = .5;
+  if (Math.abs(dx) >= Math.abs(dy)) { const sx = Math.sign(dx), s = [a[0] + sx * h, a[1]], e = [b[0] - sx * h, b[1]], m = (s[0] + e[0]) / 2; return dy ? [s, [m, a[1]], [m, b[1]], e] : [s, e]; }
+  const sy = Math.sign(dy), s = [a[0], a[1] + sy * h], e = [b[0], b[1] - sy * h], m = (s[1] + e[1]) / 2; return dx ? [s, [a[0], m], [b[0], m], e] : [s, e];
+}
+function flowNode(p, gx, gy, kind, opts) {
+  const a = 1, h = 1, ox = gx - a / 2, oy = gy - a / 2, P = isoP, v = phaseProgress(p);
+  const g = sv("a", { href: "#" + hrefOf(p), class: "fnode" + (opts.cur ? " cur" : ""), "data-tone": flowTone(p, v), "aria-label": flowLabel(p, v), "aria-current": opts.cur ? "page" : null });
+  const tt = sv("title", null, phaseLabel(p) + " · " + p.nome);
+  const poly = (pts, cls) => sv("polygon", { points: ptsOf(pts), class: cls });
+  const line = (p1, p2, cls) => sv("line", { x1: p1[0].toFixed(1), y1: p1[1].toFixed(1), x2: p2[0].toFixed(1), y2: p2[1].toFixed(1), class: cls });
+  const C = [[ox, oy], [ox + a, oy], [ox + a, oy + a], [ox, oy + a]];
+  const shd = sv("polygon", { points: ptsOf(C.map(([x, y]) => P(x + .08, y + .08, 0))), class: "shd", filter: "url(#" + opts.uid + "-blur)" });
+  const lift = sv("g", { class: "lift" });
+  // paredes do fundo (dão corpo ao cubo vazio)
+  lift.append(
+    poly([P(ox, oy, 0), P(ox, oy + a, 0), P(ox, oy + a, h), P(ox, oy, h)], "gb"),
+    poly([P(ox, oy, 0), P(ox + a, oy, 0), P(ox + a, oy, h), P(ox, oy, h)], "gb"),
+    line(P(ox, oy, 0), P(ox, oy, h), "gd"), line(P(ox, oy, 0), P(ox + a, oy, 0), "gd"), line(P(ox, oy, 0), P(ox, oy + a, 0), "gd"));
+  // líquido
+  const ql = sv("polygon", { class: "ql" }), qr = sv("polygon", { class: "qr" }), qt = sv("polygon", { class: "qt" });
+  lift.append(ql, qr, qt);
+  // vidro da frente e arestas
+  lift.append(
+    poly([P(ox, oy + a, 0), P(ox + a, oy + a, 0), P(ox + a, oy + a, h), P(ox, oy + a, h)], "gl"),
+    poly([P(ox + a, oy, 0), P(ox + a, oy + a, 0), P(ox + a, oy + a, h), P(ox + a, oy, h)], "gr"),
+    poly([P(ox, oy, h), P(ox + a, oy, h), P(ox + a, oy + a, h), P(ox, oy + a, h)], "gt"),
+    poly([P(ox, oy, h), P(ox + a, oy, h), P(ox + a, oy, 0), P(ox + a, oy + a, 0), P(ox, oy + a, 0), P(ox, oy + a, h)], "ge"),
+    line(P(ox + a, oy + a, h), P(ox + a, oy + a, 0), "gh"), line(P(ox + a, oy + a, h), P(ox + a, oy, h), "gh"), line(P(ox + a, oy + a, h), P(ox, oy + a, h), "gh"),
+    poly([P(ox, oy, h), P(ox + a, oy, h), P(ox + a, oy, 0), P(ox + a, oy + a, 0), P(ox, oy + a, 0), P(ox, oy + a, h)], "ring"));
+  // número da etapa deitado na face de cima
+  const T = P(gx, gy, h);
+  lift.append(sv("text", { class: "glyph", transform: "matrix(" + ISO + ",0.5," + (-ISO) + ",0.5," + T[0].toFixed(1) + "," + T[1].toFixed(1) + ")", "text-anchor": "middle", "dominant-baseline": "central", style: kind === "strip" ? "font-size:24px" : null }, String(p.n)));
+  // porcentagem no centro do bloco
+  const M = P(gx, gy, h / 2), pct = sv("text", { class: "pct", x: M[0].toFixed(1), y: (M[1] + 5.5).toFixed(1), "text-anchor": "middle" }, pc(v));
+  lift.append(sv("rect", { class: "pct-bg", x: (M[0] - 25).toFixed(1), y: (M[1] - 12).toFixed(1), width: 50, height: 24, rx: 12 }), pct);
+  if (opts.now) { const Q = P(ox, oy, h); lift.append(sv("rect", { class: "now-b", x: (Q[0] - 26).toFixed(1), y: (Q[1] - 30).toFixed(1), width: 52, height: 18, rx: 9 }), sv("text", { class: "now-t", x: Q[0].toFixed(1), y: (Q[1] - 17.5).toFixed(1), "text-anchor": "middle" }, "AGORA")); }
+  g.append(tt, shd, lift);
+  // rótulos
+  const B = P(ox + a, oy + a, 0), done = p.secs.filter(s => secProgress(s) >= .999).length;
+  const ovTxt = (p.n === "M" ? "Marca" : "Fase " + p.n) + " · " + done + "/" + p.secs.length + " seções";
+  if (kind === "strip") g.append(sv("text", { class: "nm", x: B[0].toFixed(1), y: (B[1] + 20).toFixed(1), "text-anchor": "middle" }, SHORT[p.n]));
+  else {
+    const wn = kind === "narrow" ? 17 : 21;
+    g.append(sv("text", { class: "ov", x: B[0].toFixed(1), y: (B[1] + 22).toFixed(1), "text-anchor": "middle" }, ovTxt),
+      sv("text", { class: "nm", x: B[0].toFixed(1), y: (B[1] + 40).toFixed(1), "text-anchor": "middle" }, wrapName(p.nome, wn).map((l, i) => sv("tspan", { x: B[0].toFixed(1), dy: i ? 16 : 0 }, l))));
+  }
+  // desenho do líquido (nível 0..1, tempo em segundos)
+  const e = .055, x0 = ox + e, x1 = ox + a - e, y0 = oy + e, y1 = oy + a - e, ph = (typeof p.n === "number" ? p.n : 11) * 1.7;
+  const draw = (lv, t) => {
+    if (lv < .003) { ql.setAttribute("points", ""); qr.setAttribute("points", ""); qt.setAttribute("points", ""); return; }
+    const L = .02 + lv * (h - e - .02), A = lv >= .999 ? 0 : t ? .032 : 0, N = 12;
+    const z = u => Math.min(h - .012, L + A * Math.sin(u * Math.PI * 2.2 + t * 2.4 + ph));
+    const R = [], Lf = [];
+    for (let i = 0; i <= N; i++) R.push(P(x1, y0 + (y1 - y0) * i / N, z(i / N)));
+    for (let i = 0; i <= N; i++) Lf.push(P(x1 - (x1 - x0) * i / N, y1, z(1 + i / N)));
+    qr.setAttribute("points", ptsOf([P(x1, y0, 0)].concat(R, [P(x1, y1, 0)])));
+    ql.setAttribute("points", ptsOf([P(x1, y1, 0)].concat(Lf, [P(x0, y1, 0)])));
+    qt.setAttribute("points", ptsOf([P(x0, y0, L + A * .6 * Math.sin(t * 2.4 + ph + 2))].concat(R, Lf.slice(1))));
+  };
+  const key = String(p.n), node = { p, g, pct, draw, lv: FLOW.mem[key] || 0, target: v, key };
+  return node;
+}
+function flowTick(ts) {
+  FLOW.raf = 0;
+  FLOW.nodes = FLOW.nodes.filter(n => n.g.isConnected);
+  if (!FLOW.nodes.length) return;
+  const still = reduceMotion(), t = still ? 0 : ts / 1000;
+  let moving = false;
+  FLOW.nodes.forEach(n => {
+    if (still) n.lv = n.target; else { n.lv += (n.target - n.lv) * .05; if (Math.abs(n.target - n.lv) < .0008) n.lv = n.target; else moving = true; }
+    FLOW.mem[n.key] = n.lv; n.draw(n.lv, t);
+  });
+  if (!still && !document.hidden) FLOW.raf = requestAnimationFrame(flowTick);
+  else if (moving) FLOW.raf = requestAnimationFrame(flowTick);
+}
+function flowKick() { if (!FLOW.raf) FLOW.raf = requestAnimationFrame(flowTick); }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) flowKick(); });
+function flowRefresh() {
+  FLOW.nodes.forEach(n => { const v = phaseProgress(n.p); n.target = v; n.pct.textContent = pc(v); n.g.dataset.tone = flowTone(n.p, v); n.g.setAttribute("aria-label", flowLabel(n.p, v)); });
+  const tp = $("#flow-total"); if (tp) tp.textContent = '"' + pc(totalProgress()) + '"';
+  flowKick();
+}
+function flowKindNow() { if (route !== "visao") return "strip"; const w = ($(".content") || document.body).clientWidth; return w < 640 ? "narrow" : "full"; }
+function renderFlow() {
+  const host = $("#flow"); host.replaceChildren(); host.className = "";
+  const kind = FLOW.kind = flowKindNow(), uid = "fl" + rid(), pos = flowLayout(kind);
+  const pi = planInfo(), nowP = currentPhase(pi), curP = route === "visao" ? null : routeP();
+  const svg = sv("svg", { role: "group", "aria-label": "Fluxo das etapas do caderno. Cada bloco abre uma etapa." },
+    sv("defs", null, sv("filter", { id: uid + "-blur", x: "-50%", y: "-50%", width: "200%", height: "200%" }, sv("feGaussianBlur", { stdDeviation: kind === "strip" ? 4 : 7 }))));
+  const wires = sv("g", { "aria-hidden": "true" }), nodes = sv("g");
+  ALLP.forEach((p, i) => {
+    if (i) {
+      const pts = flowRoute(pos[i - 1], pos[i]).map(([x, y]) => isoP(x, y, 0)), d = "M" + pts.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L");
+      const on = phaseProgress(ALLP[i - 1]) >= .999;
+      wires.append(sv("path", { d, class: "fwire" + (on ? " on" : "") }), sv("path", { d, class: "fpulse", pathLength: 100, style: "animation-delay:" + (-i * .7).toFixed(1) + "s" }));
+      pts.slice(1, -1).forEach(q => wires.append(sv("circle", { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 2.4, class: "fjoint" })));
+      [pts[0], pts[pts.length - 1]].forEach(q => wires.append(sv("circle", { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 3.6, class: "fport" })));
+    }
+  });
+  // nós desenhados de trás para a frente (profundidade isométrica)
+  const built = ALLP.map((p, i) => flowNode(p, pos[i][0], pos[i][1], kind, { uid, cur: p === curP, now: kind !== "strip" && p === nowP }));
+  built.map((n, i) => [n, pos[i][0] + pos[i][1]]).sort((a, b) => a[1] - b[1]).forEach(([n]) => nodes.append(n.g));
+  svg.append(wires, nodes);
+  const canvas = el("div", { class: "flow-canvas" }, svg);
+  if (kind === "strip") {
+    host.className = "flow strip"; host.setAttribute("aria-label", "Fluxo das etapas");
+    host.append(canvas);
+  } else {
+    const tp = totalProgress(), full = ALLP.filter(p => phaseProgress(p) >= .999).length;
+    const term = el("div", { class: "flow-term", "aria-label": "Resumo do caderno" },
+      el("div", { class: "tb" }, el("span", { text: "caderno.fluxo" }), el("b", { text: "● ativo" })),
+      el("div", { class: "c", text: "// progresso da estruturação" }),
+      el("div", null, el("span", { class: "k", text: "const " }), "preenchido = ", el("span", { class: "s", id: "flow-total", text: '"' + pc(tp) + '"' }), ";"),
+      el("div", null, el("span", { class: "k", text: "const " }), "completas = ", el("span", { class: "n", text: String(full) }), "; ", el("span", { class: "c", text: "// de " + ALLP.length })),
+      el("div", null, el("span", { class: "k", text: "await " }), "abrir(", el("a", { href: "#" + hrefOf(nowP), text: '"' + phaseLabel(nowP) + " · " + SHORT[nowP.n] + '"' }), ");"));
+    host.className = "flow"; host.setAttribute("aria-label", "Fluxo de estruturação");
+    host.append(
+      el("div", { class: "flow-hd" },
+        el("div", null, el("span", { class: "overline", text: "Fluxo de estruturação · " + ALLP.length + " etapas interligadas" }),
+          el("h2", { text: "Cada bloco é uma etapa. Clique para abrir." }),
+          el("p", { text: "O líquido dentro do cubo sobe conforme a etapa é preenchida. Etapas com nichos abrem com as abas Geral, Confecção e Transportadoras." })),
+        ),
+      canvas,
+      el("div", { class: "flow-foot" }, term,
+        el("div", { class: "flow-leg", "aria-hidden": "true" },
+          el("span", null, el("i", { style: "--c:#2F7BFF;--h:0%" }), "Vazio"),
+          el("span", null, el("i", { style: "--c:#2F7BFF;--h:45%" }), "Enchendo"),
+          el("span", null, el("i", { style: "--c:#13B57A;--h:100%" }), "Completo"),
+          el("span", null, el("i", { style: "--c:#8A6CFA;--h:45%" }), "Marca"))));
+    if (!reduceMotion()) {
+      canvas.addEventListener("pointermove", ev => { const r = canvas.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5; svg.style.setProperty("--ry", (x * 5).toFixed(2) + "deg"); svg.style.setProperty("--rx", (-y * 4).toFixed(2) + "deg"); });
+      canvas.addEventListener("pointerleave", () => { svg.style.setProperty("--ry", "0deg"); svg.style.setProperty("--rx", "0deg"); });
+    }
+  }
+  // enquadra o desenho
+  const bb = svg.getBBox(), pad = kind === "strip" ? 10 : 18, top = kind === "strip" ? 16 : 34;
+  svg.setAttribute("viewBox", [bb.x - pad, bb.y - top, bb.width + pad * 2, bb.height + top + pad].map(n => n.toFixed(0)).join(" "));
+  if (kind === "full") canvas.style.paddingBottom = "0";
+  FLOW.nodes = built; flowKick();
+}
+function vtTabs(p) {
+  const tab = (vt, label, tone) => { const v = avgProg(pageSecs(p, vt)), href = pageHref(p, vt);
+    return el("a", { href: "#" + href, "aria-current": route === href ? "page" : null }, el("span", { class: "sw", "data-tone": tone }), label, el("span", { class: "tp", text: pc(v) })); };
+  return el("nav", { class: "vt-tabs", "aria-label": "Divisões da etapa" }, tab(null, "Geral", null), NICHOS.map(vt => tab(vt, vt.curto, vt.tom)));
 }
 
 /* ---------- visão geral ---------- */
@@ -1978,17 +2217,15 @@ function renderPhase(p) {
     el("div", { class: "meta-row" },
       el("span", { class: "tag" }, el("b", { text: "Líder da fase" }), p.lider),
       el("span", { class: "tag" }, el("b", { text: "Apoios" }), p.apoio),
-      vt ? el("a", { class: "tag tag-link", href: "#" + hrefOf(p) }, "← Geral da fase") : null,
-      vt ? el("a", { class: "tag tag-link", href: "#" + pageHref(p, outra), "data-tone": outra.tom }, "Ver " + outra.curto + " →") : null,
       el("span", { class: "prog", "data-phase-prog": "1", style: "margin-left:auto" }, el("span", { class: "bar" }, el("i", { style: "width:" + pc(v) })), el("b", { text: pc(v) }))),
     secs.length ? el("div", { class: "toc", "aria-label": "Seções desta página" }, secs.map(tocBtn)) : null);
+  $("#vt-slot").replaceChildren(hasVt(p) ? vtTabs(p) : "");
   main.append(head);
-  if (!vt && hasVt(p)) main.append(vtCards(p));
   if (!vt && p.preview) main.append(brandPreview());
   const wrap = vt ? el("div", { class: "vt", "data-vt": vt.id }) : main;
   secs.forEach(x => wrap.append(renderSec(x)));
   if (vt) main.append(wrap);
-  if (!secs.length) main.append(el("div", { class: "empty", text: "As seções desta fase ficam nas páginas de vertente acima." }));
+  if (!secs.length) main.append(el("div", { class: "empty", text: "As seções desta fase ficam nas abas Confecção e Transportadoras acima." }));
   const pages = PAGES(), i = pages.findIndex(x => x.p === p && x.vt === vt), prev = pages[i - 1], next = pages[i + 1];
   const lbl = x => x.vt ? (x.p.n === "M" ? "Marca" : "Fase " + x.p.n) + " · " + x.vt.curto : phaseLabel(x.p);
   const nm = x => x.vt ? x.vt.nome : x.p.nome;
@@ -2951,7 +3188,7 @@ main.addEventListener("focusout", () => setTimeout(() => {
 }, 0));
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 let resizeT = null, lastW = innerWidth;
-window.addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(resizeT); resizeT = setTimeout(() => main.querySelectorAll("textarea").forEach(autosize), 150); });
+window.addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(resizeT); resizeT = setTimeout(() => { main.querySelectorAll("textarea").forEach(autosize); if (flowKindNow() !== FLOW.kind) renderFlow(); }, 150); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => main.querySelectorAll("textarea").forEach(autosize));
 
 /* ====================== EXPORTAÇÃO (MARKDOWN) ====================== */
