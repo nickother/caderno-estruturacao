@@ -47,7 +47,7 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg-b) linear-gradient(180deg,var(--bg-a),var(--bg-b) 640px) no-repeat;min-height:100vh;color:var(--text);font-family:var(--f-body);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+body{margin:0;background:var(--bg-b) linear-gradient(180deg,var(--bg-a),var(--bg-b) 640px) no-repeat;min-height:100vh;color:var(--text);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
 h1,h2,h3,h4{font-family:var(--f-display);color:var(--ink);margin:0;letter-spacing:-.015em;text-wrap:balance}
 button{font:inherit;cursor:pointer;color:inherit}
 a{color:var(--accent-text)}
@@ -62,9 +62,9 @@ a{color:var(--accent-text)}
 .app{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1600px;margin:16px auto;min-height:calc(100vh - 32px);background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:clip;margin-left:max(16px,env(safe-area-inset-left,0px));margin-right:max(16px,env(safe-area-inset-right,0px))}
 @media (min-width:1632px){.app{margin-left:auto;margin-right:auto}}
 .side{background:var(--bg-b);border-right:1px solid var(--line);padding:18px 14px 14px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;align-self:start;height:100vh;max-height:calc(100vh - 32px);overflow:auto}
-.content{min-width:0;padding:26px 30px 56px;display:flex;flex-direction:column;gap:22px}
+.content{min-width:0;padding:30px 36px 72px;display:flex;flex-direction:column;gap:32px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 344px;gap:24px;align-items:start}
-#main{min-width:0;display:flex;flex-direction:column;gap:20px;container-type:inline-size}
+#main{min-width:0;display:flex;flex-direction:column;gap:36px;container-type:inline-size}
 .ctx{display:flex;flex-direction:column;gap:16px;position:sticky;top:16px;min-width:0}
 .cols.wide{grid-template-columns:minmax(0,1fr)}
 .cols.wide .ctx{order:-1;position:static;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -303,38 +303,41 @@ button.gap-row:hover b{color:var(--accent-text)}
 .banner .btn{margin-left:auto}
 
 /* seções (componentes de preenchimento) */
-.sec{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px 24px 24px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px;min-width:0}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 34px;display:flex;flex-direction:column;gap:26px;scroll-margin-top:16px;min-width:0}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start}
 .sec-head .t{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px}
-.sec-head h3{font-size:18px;font-weight:600}
-.sec-head .who{font-size:12.5px;color:var(--muted)}
+.sec-head h3{font-size:20px;font-weight:600}
+.sec-head .who{font-size:13px;color:var(--muted)}
 .sec-head .who b{color:var(--text);font-weight:600}
 .prog{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .prog .bar{width:72px}
 .prog .bar i{background:var(--ok-fill)}
-.uso{font-size:13.5px;color:var(--muted);margin:0;max-width:82ch}
+.uso{font-size:14.5px;line-height:1.7;color:var(--muted);margin:0;max-width:72ch}
 .uso b{color:var(--text)}
-.block{display:flex;flex-direction:column;gap:8px;min-width:0}
-.block > h4{font-size:14px;font-weight:600;font-family:var(--f-body)}
-.block > .hint{font-size:12.5px;color:var(--muted);margin:-4px 0 2px}
+.block{display:flex;flex-direction:column;gap:14px;min-width:0}
+.block > h4{font-size:16px;font-weight:600;font-family:var(--f-body)}
+.block > .hint{font-size:13.5px;line-height:1.65;color:var(--muted);margin:-6px 0 2px;max-width:72ch}
+/* cada bloco de uma seção fica separado do anterior */
+.sec > .block + .block{border-top:1px dashed var(--line-strong);padding-top:26px}
+.sec > .block > .block{gap:14px}
 .note{font-size:12.5px;color:var(--muted);border-left:3px solid var(--line-strong);padding:2px 0 2px 10px;margin:0}
 .note.warn{border-left-color:var(--warn-fill)}
-label.f{display:flex;flex-direction:column;gap:5px;min-width:0}
-label.f > span{font-size:12.5px;font-weight:600;color:var(--ink)}
-label.f > small{font-size:12px;color:var(--muted);margin-top:-2px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 18px}
-input,select,textarea{font:inherit;font-size:14px;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 11px;width:100%;min-width:0;transition:border-color .2s,box-shadow .2s,background .2s}
+label.f{display:flex;flex-direction:column;gap:7px;min-width:0}
+label.f > span{font-size:13.5px;font-weight:600;color:var(--ink)}
+label.f > small{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:-3px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px 28px}
+input,select,textarea{font:inherit;font-size:14.5px;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;transition:border-color .2s,box-shadow .2s,background .2s}
 input::placeholder,textarea::placeholder{color:#8A93A3}
 :root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#7d8ba1}
-textarea{resize:vertical;line-height:1.5;min-height:40px}
+textarea{resize:vertical;line-height:1.6;min-height:44px}
 input:hover,select:hover,textarea:hover{border-color:var(--line-strong)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--paper)}
 input:disabled,select:disabled,textarea:disabled{opacity:.8;cursor:default}
 input[type=number]{font-variant-numeric:tabular-nums}
-.quad{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:10px}
-.cell{border-radius:14px;padding:11px 13px 12px;display:flex;flex-direction:column;gap:6px;background:var(--field);border:1px solid var(--line);min-width:0}
+.quad{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:16px}
+.cell{border-radius:16px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;background:var(--field);border:1px solid var(--line);min-width:0}
 .cell .ch{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;align-items:baseline}
-.cell .ch b{font-size:13px;color:var(--ink)}
+.cell .ch b{font-size:14px;color:var(--ink)}
 .cell .ch small{font-size:11.5px;color:var(--muted)}
 .cell textarea{background:transparent;border-color:transparent;padding:4px 2px;min-height:96px}
 .cell textarea:focus{background:var(--paper);padding:4px 8px}
@@ -345,7 +348,7 @@ input[type=number]{font-variant-numeric:tabular-nums}
 .quad[data-cols="5"] > .cell{grid-column:span 2}
 .quad[data-cols="5"] > .cell:nth-child(n+4){grid-column:span 3}
 .quad[data-cols="5"] .cell textarea{min-height:150px}
-.bmc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"p p a a v v r r s s" "p p k k v v c c s s" "f f f f f g g g g g";gap:8px}
+.bmc{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"p p a a v v r r s s" "p p k k v v c c s s" "f f f f f g g g g g";gap:14px}
 .bmc .cell textarea{min-height:120px}
 .bmc .cell[data-area="v"]{background:var(--accent-soft);border-color:transparent}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
@@ -374,10 +377,39 @@ table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
 .meter{display:inline-flex;align-items:center;gap:8px}
 .meter .bar{width:64px}
 .row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* tabelas em cartões: uma linha por vez, cada campo com o nome em cima */
+.vw{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.tbl-wrap.cards{overflow:visible;border:0;border-radius:0}
+.cards table.tbl,.cards table.tbl > tbody,.cards table.tbl > tfoot{display:block;min-width:0}
+.cards table.tbl > thead{display:none}
+.cards table.tbl > tbody{display:flex;flex-direction:column;gap:18px}
+.cards tbody > tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px 26px;padding:22px 24px 24px;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow-sm);position:relative;min-width:0}
+.cards tbody > tr:hover td{background:none}
+.cards td{display:flex;flex-direction:column;gap:7px;border:0;padding:0;background:none;min-width:0;white-space:normal}
+.cards td[data-label]::before{content:attr(data-label);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--subtle);line-height:1.3}
+.cards td.wide,.cards td.ttl,.cards td.idx,.cards td[colspan]{grid-column:1/-1}
+.cards td.idx{width:auto;padding:0;text-align:left;flex-direction:row;align-items:center;font-size:12px;font-weight:700;color:var(--accent-text)}
+.cards td.idx:not(.pri)::before{content:"Item ";white-space:pre;font-weight:600;color:var(--subtle)}
+.cards td.idx.pri{padding:0;width:auto;margin:-6px 0 -4px}
+.cards td.ttl{font-size:16.5px;line-height:1.45;padding:0 40px 0 0;font-weight:600;color:var(--ink);margin-top:-8px}
+.cards td.calc,.cards td.lock{padding:0}
+.cards td.lock:not(.ttl){font-size:15px}
+.cards td.del{position:absolute;top:14px;right:14px;width:auto;padding:0}
+.cards td input,.cards td select,.cards td textarea{background:var(--field);border-color:var(--line);padding:10px 12px;font-size:14.5px}
+.cards td textarea{min-height:46px;line-height:1.6}
+.cards tr.dragging{opacity:.45}.cards tr.dragging td{opacity:1}
+.cards tr.drop-a td,.cards tr.drop-b td{box-shadow:none}
+.cards tr.drop-a{box-shadow:0 -3px 0 var(--accent)}.cards tr.drop-b{box-shadow:0 3px 0 var(--accent)}
+.cards table.tbl > tfoot{margin-top:18px}
+.cards tfoot > tr{display:flex;flex-wrap:wrap;gap:10px 32px;padding:16px 20px;border-radius:16px;background:var(--field);border:1px solid var(--line)}
+.cards tfoot td{display:flex;flex-direction:column;gap:3px;background:none;border:0;padding:0}
+.cards tfoot td:empty{display:none}
+.cards tfoot td[data-label]::before{content:attr(data-label);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--subtle)}
+.cards tfoot td.idx{display:none}
 .inline-names{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
 .inline-names input{width:150px}
-.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 18px}
-.check label{display:flex;gap:10px;align-items:flex-start;padding:7px 9px;border-radius:10px;font-size:13.5px}
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 28px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;font-size:14.5px;line-height:1.55}
 .check label:hover{background:var(--field)}
 .check input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--accent)}
 .check input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-strong)}
@@ -606,14 +638,16 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
   .hdr-a{order:-1;align-self:flex-start}
   .hdr-a .menu{left:0;right:auto}
   .hdr p{font-size:13px}
-  .content{padding:max(16px,env(safe-area-inset-top,0px)) 14px 72px;gap:18px}
+  .content{padding:max(16px,env(safe-area-inset-top,0px)) 16px 72px;gap:24px}
   .drawer{top:auto;left:0;width:100%;max-height:90vh;border-radius:22px 22px 0 0;border-left:0;transform:translateY(32px)}
   .ctx{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:720px){
   .quad{grid-template-columns:minmax(0,1fr)}
   .bmc{grid-template-columns:minmax(0,1fr);grid-template-areas:"s" "v" "c" "r" "g" "a" "k" "p" "f"}
-  .sec{padding:18px 16px 20px;border-radius:18px}
+  .sec{padding:22px 18px 24px;border-radius:18px;gap:22px}
+  .cards tbody > tr{padding:18px 16px 20px;gap:16px}
+  .fields{gap:20px}
   .heat .hc{aspect-ratio:1}
   .bp-row{grid-template-columns:minmax(0,1fr)}.sw,.arq{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prow{grid-template-columns:28px minmax(0,1fr) 96px;padding:10px 14px}
@@ -686,6 +720,35 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
 .flow.strip .flow-canvas svg{min-width:720px}
 .flow.strip .nm{font-size:12px}
 #vt-slot:empty,#flow:empty{display:none}
+/* fluxo recolhido nas páginas de fase */
+.flow-mini-b{display:inline-flex;align-items:center;gap:10px;border:1px dashed var(--line-strong);background:var(--paper);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.flow-mini-b small{font-weight:500;color:var(--muted);font-size:12.5px}
+.flow-mini-b .ic{color:var(--accent-text)}
+.flow-mini-b:hover{border-color:var(--accent);color:var(--accent-text)}
+.flow.strip{position:relative}
+.flow-hide{position:absolute;top:10px;right:12px;z-index:2;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--muted)}
+.flow-hide:hover{color:var(--ink);border-color:var(--line-strong)}
+/* resumo único da página de fase */
+.phase-head{gap:18px}
+#ph-ctx{display:flex;flex-direction:column;gap:14px}
+#ph-ctx:empty{display:none}
+.ph-stats{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.ph-stat{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted);border:0;background:none;padding:0;min-width:0}
+.ph-stat b{color:var(--ink);font-weight:600}
+.ph-stat .ic{color:var(--subtle)}
+.ph-stat.act{color:var(--muted);border-radius:999px;padding:5px 12px;margin:-5px -12px;}
+.ph-stat.act:hover:not(:disabled){background:var(--field);color:var(--ink)}
+.ph-stat.act[data-late] em{font-style:normal;color:var(--bad);font-weight:600}
+.ph-stat.act .chev{transition:transform .2s}
+.ph-stat.act[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.ph-stat.hist{margin-left:auto;color:var(--muted);max-width:100%}
+.ph-stat.hist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-stat.hist:hover{color:var(--accent-text)}
+.ph-acts .card{box-shadow:none;background:var(--field)}
+.toc-wrap{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.toc-cap{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--subtle)}
+.kpis.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:720px){.ph-stat.hist{margin-left:0;width:100%}.flow-mini-b small{display:none}.toc{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.toc button{flex:none}}
 /* abas Geral / Confecção / Transportadoras */
 .vt-tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:var(--sunken);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto}
 .vt-tabs a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;font-size:13.5px;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
@@ -2010,8 +2073,17 @@ function flowRefresh() {
   flowKick();
 }
 function flowKindNow() { if (route !== "visao") return "strip"; const w = ($(".content") || document.body).clientWidth; return w < 640 ? "narrow" : "full"; }
+let FLOW_MINI = true; try { FLOW_MINI = localStorage.getItem("caderno-fluxo-faixa") !== "aberto"; } catch (e) {}
+function setFlowMini(v) { FLOW_MINI = v; try { localStorage.setItem("caderno-fluxo-faixa", v ? "fechado" : "aberto"); } catch (e) {} renderFlow(); }
 function renderFlow() {
   const host = $("#flow"); host.replaceChildren(); host.className = "";
+  if (flowKindNow() === "strip" && FLOW_MINI) {
+    /* nas páginas de fase o menu lateral já leva às etapas: o fluxo fica recolhido até alguém pedir */
+    FLOW.nodes = []; host.className = "flow-mini"; host.setAttribute("aria-label", "Fluxo das etapas");
+    host.append(el("button", { class: "flow-mini-b", type: "button", "aria-expanded": "false", onclick: () => setFlowMini(false) },
+      icx("route", 15), el("span", { text: "Mostrar o fluxo das " + ALLP.length + " etapas" }), el("small", { text: pc(totalProgress()) + " do caderno preenchido" })));
+    return;
+  }
   const kind = FLOW.kind = flowKindNow(), uid = "fl" + rid(), pos = flowLayout(kind);
   const pi = planInfo(), nowP = currentPhase(pi), curP = route === "visao" ? null : routeP();
   const svg = sv("svg", { role: "group", "aria-label": "Fluxo das etapas do caderno. Cada bloco abre uma etapa." },
@@ -2033,15 +2105,8 @@ function renderFlow() {
   const canvas = el("div", { class: "flow-canvas" }, svg);
   if (kind === "strip") {
     host.className = "flow strip"; host.setAttribute("aria-label", "Fluxo das etapas");
-    host.append(canvas);
+    host.append(el("button", { class: "flow-hide", type: "button", "aria-expanded": "true", onclick: () => setFlowMini(true) }, "Ocultar fluxo"), canvas);
   } else {
-    const tp = totalProgress(), full = ALLP.filter(p => phaseProgress(p) >= .999).length;
-    const term = el("div", { class: "flow-term", "aria-label": "Resumo do caderno" },
-      el("div", { class: "tb" }, el("span", { text: "caderno.fluxo" }), el("b", { text: "● ativo" })),
-      el("div", { class: "c", text: "// progresso da estruturação" }),
-      el("div", null, el("span", { class: "k", text: "const " }), "preenchido = ", el("span", { class: "s", id: "flow-total", text: '"' + pc(tp) + '"' }), ";"),
-      el("div", null, el("span", { class: "k", text: "const " }), "completas = ", el("span", { class: "n", text: String(full) }), "; ", el("span", { class: "c", text: "// de " + ALLP.length })),
-      el("div", null, el("span", { class: "k", text: "await " }), "abrir(", el("a", { href: "#" + hrefOf(nowP), text: '"' + phaseLabel(nowP) + " · " + SHORT[nowP.n] + '"' }), ");"));
     host.className = "flow"; host.setAttribute("aria-label", "Fluxo de estruturação");
     host.append(
       el("div", { class: "flow-hd" },
@@ -2050,7 +2115,7 @@ function renderFlow() {
           el("p", { text: "O líquido dentro do cubo sobe conforme a etapa é preenchida. Etapas com nichos abrem com as abas Geral, Confecção e Transportadoras." })),
         ),
       canvas,
-      el("div", { class: "flow-foot" }, term,
+      el("div", { class: "flow-foot" },
         el("div", { class: "flow-leg", "aria-hidden": "true" },
           el("span", null, el("i", { style: "--c:#2F7BFF;--h:0%" }), "Vazio"),
           el("span", null, el("i", { style: "--c:#2F7BFF;--h:45%" }), "Enchendo"),
@@ -2156,7 +2221,7 @@ function renderOverview() {
   groups.forEach(([k, label, fn], gi) => {
     const items = ALLP.filter(fn);
     const regId = "grp-" + k;
-    const open = k === "now" || (k === "next" && !ALLP.some(groups[0][2]));
+    const open = false; /* recolhido: as etapas já aparecem nos cubos e no menu; abre por grupo */
     const btn = el("button", { class: "grp-b", type: "button", "aria-expanded": String(open && items.length > 0), "aria-controls": regId },
       el("span", { class: "st", "data-t": k, text: label }), el("span", { class: "cnt", text: String(items.length) }),
       el("span", { class: "sum", text: items.length ? items.map(p => p.n).join(" · ") : "nenhuma" }), icx("chevD", 16, "chev"));
@@ -2218,7 +2283,8 @@ function renderPhase(p) {
       el("span", { class: "tag" }, el("b", { text: "Líder da fase" }), p.lider),
       el("span", { class: "tag" }, el("b", { text: "Apoios" }), p.apoio),
       el("span", { class: "prog", "data-phase-prog": "1", style: "margin-left:auto" }, el("span", { class: "bar" }, el("i", { style: "width:" + pc(v) })), el("b", { text: pc(v) }))),
-    secs.length ? el("div", { class: "toc", "aria-label": "Seções desta página" }, secs.map(tocBtn)) : null);
+    el("div", { id: "ph-ctx" }),
+    secs.length ? el("div", { class: "toc-wrap" }, el("span", { class: "toc-cap", text: "Seções desta página" }), el("div", { class: "toc", "aria-label": "Seções desta página" }, secs.map(tocBtn))) : null);
   $("#vt-slot").replaceChildren(hasVt(p) ? vtTabs(p) : "");
   main.append(head);
   if (!vt && p.preview) main.append(brandPreview());
@@ -2302,30 +2368,40 @@ function changedCard() {
   b.addEventListener("click", () => openHistory(b));
   return b;
 }
+let PH_OPEN = false;
 function renderCtx() {
   if (!ctx) return;
-  ctx.replaceChildren();
+  ctx.replaceChildren(); ctx.hidden = route !== "visao";
   const pi = planInfo();
   if (route === "visao") {
     const tp = totalProgress();
-    ctx.append(el("div", { class: "kpis" },
-      kpi("target", "blue", "Preenchido", pc(tp)),
+    /* o percentual geral já está no título da página e no menu: aqui ficam só as ações */
+    ctx.append(el("div", { class: "kpis two" },
       kpi("checkC", "green", "Ações feitas", String(pi.doneN), "de " + pi.active.length),
       kpi("lock", pi.blockedN ? "amber" : "teal", "Aguardando", String(pi.blockedN), pi.lateN ? "· " + pi.lateN + " atras." : "")),
       changedCard());
     const gaps = []; for (const p of ALLP) { for (const s of p.secs) if (secProgress(s) < .999 && gaps.length < 4) gaps.push(s); if (gaps.length >= 4) break; }
     ctx.append(gapsCard("Onde falta preencher", gaps, "na ordem da jornada"));
-    ctx.append(actionsCard("Próximas ações", pi.info.slice(0, 5), "Sem ações em aberto no plano."));
+    const nx = pi.info.find(x => !x.blocked); /* o próximo passo já é o cartão principal: não repete aqui */
+    ctx.append(actionsCard("Depois do próximo passo", pi.info.filter(x => x !== nx).slice(0, 4), "Sem outras ações em aberto no plano."));
   } else {
     const p = routeP(), pSecs = routeVt ? pageSecs(p, routeVt) : p.secs, v = routeVt ? avgProg(pSecs) : phaseProgress(p), full = pSecs.filter(s => secProgress(s) >= .999).length;
     const outraVt = routeVt ? NICHOS.find(x => x !== routeVt) : null, kw = { conf: /confec/i, frota: /transport|frota/i };
     const acts = (p.n === 8 ? pi.info : pi.info.filter(x => phaseOfCode(x.code) === String(p.n))).filter(x => !outraVt || !kw[outraVt.id].test(JSON.stringify(x)) || kw[routeVt.id].test(JSON.stringify(x)));
-    ctx.append(el("div", { class: "stack" }, el("div", { class: "kpis" },
-      kpi("target", "blue", routeVt ? "Esta vertente" : "Esta fase", pc(v)),
-      kpi("grid", "green", "Seções completas", String(full), "de " + pSecs.length),
-      kpi("flag", acts.some(x => x.late) ? "amber" : "vio", "Ações abertas", String(acts.length))),
-      changedCard()),
-      actionsCard(p.n === 8 ? "Próximas ações" : "Ações desta fase", acts.slice(0, 3), "Nenhuma ação com o código F" + p.n + " em aberto no plano."));
+    const slot = document.getElementById("ph-ctx"); if (!slot) return;
+    slot.replaceChildren();
+    const late = acts.filter(x => x.late).length, last = commits && commits[0];
+    const actBtn = el("button", { class: "ph-stat act", type: "button", "aria-expanded": String(PH_OPEN), "data-late": late ? "1" : null, disabled: acts.length ? null : "" },
+      ic("flag", 15), el("b", { text: String(acts.length) }), acts.length === 1 ? " ação aberta" : " ações abertas", late ? el("em", { text: " · " + late + (late === 1 ? " atrasada" : " atrasadas") }) : null, acts.length ? icx("chevD", 14, "chev") : null);
+    const hist = el("button", { class: "ph-stat hist", type: "button", "aria-haspopup": "dialog" }, ic("history", 15),
+      el("span", { text: mode !== "gh" ? "Histórico: conecte ao GitHub" : last ? "Última mudança: " + commitTitle(last.msg) + " · " + ago(last.at) : "Carregando histórico…" }));
+    hist.addEventListener("click", () => openHistory(hist));
+    const list = el("div", { class: "ph-acts" }); list.hidden = !(PH_OPEN && acts.length);
+    if (acts.length) { const card = actionsCard(p.n === 8 ? "Próximas ações" : "Ações desta fase", acts.slice(0, 5), ""); list.append(card); }
+    actBtn.addEventListener("click", () => { PH_OPEN = !PH_OPEN; actBtn.setAttribute("aria-expanded", String(PH_OPEN)); list.hidden = !PH_OPEN; });
+    slot.append(el("div", { class: "ph-stats" },
+      el("span", { class: "ph-stat" }, ic("grid", 15), el("b", { text: full + " de " + pSecs.length }), pSecs.length === 1 ? " seção completa" : " seções completas"),
+      actBtn, hist), list);
   }
 }
 
@@ -2698,11 +2774,16 @@ function planTools(sec, b, rows, table) {
     el("div", { class: "pl-row" }, el("span", { class: "pl-lbl", text: "Filtrar" }), el("label", { class: "pl-q" }, icx("search", 15), q), fase, stv, limpar, count),
     hint);
 }
+/* vista das tabelas: cada linha vira um cartão (padrão) ou a tabela clássica; vale por tabela, só neste navegador */
+let TV = {}; try { TV = JSON.parse(localStorage.getItem("caderno-vista-tabelas") || "{}") || {}; } catch (e) { TV = {}; }
+const tblView = (sec, b) => TV[sec.id + ":" + b.k] || "cartoes";
 function renderTable(sec, b) {
   const s = st(sec.id); const rows = rowsOf(sec.id, b);
   const frag = el("div", { class: "block" });
+  const asCards = tblView(sec, b) === "cartoes";
+  const lab = c => c.labelFrom ? (s.v[c.labelFrom] || "—") : c.label;
   const colW = c => c.type === "score" ? Math.min(c.w || 5, 4) : Math.max(4, Math.round((c.w || 8) * 0.85 * 4) / 4);
-  const table = el("table", { class: "tbl", style: "min-width:" + (4 + b.cols.reduce((a, c) => a + colW(c), 0)) + "rem" });
+  const table = el("table", { class: "tbl", style: asCards ? null : "min-width:" + (4 + b.cols.reduce((a, c) => a + colW(c), 0)) + "rem" });
   const thr = el("tr", null, el("th", { text: "#" }));
   b.cols.forEach(c => {
     const th = el("th", { style: "min-width:" + colW(c) + "rem" + (c.type === "score" ? ";width:" + colW(c) + "rem" : "") });
@@ -2718,9 +2799,9 @@ function renderTable(sec, b) {
     const tr = el("tr", null, el("td", { class: "idx", text: String(i + 1) }));
     tr.dataset.rid = r.id;
     b.cols.forEach(c => {
-      if (c.type === "lock" || (c.type === "text" && r._fixed && c === b.cols[0])) { tr.append(el("td", { class: "lock", text: r[c.k] || "" })); return; }
+      if (c.type === "lock" || (c.type === "text" && r._fixed && c === b.cols[0])) { tr.append(el("td", { class: "lock" + (c === b.cols[0] ? " ttl" : ""), "data-label": c === b.cols[0] ? null : lab(c), text: r[c.k] || "" })); return; }
       if (c.type === "calc") {
-        const td = el("td", { class: "calc" });
+        const td = el("td", { class: "calc", "data-label": lab(c) });
         addUpd(sec.id, () => paintCalc(td, c.fn(r, rows, s)));
         tr.append(td); return;
       }
@@ -2737,7 +2818,7 @@ function renderTable(sec, b) {
       inp.setAttribute("aria-label", (c.labelFrom ? s.v[c.labelFrom] : c.label) + ", linha " + (i + 1));
       if (c.mono) inp.style.fontFamily = "var(--f-mono)";
       if (!canWrite) inp.disabled = true;
-      tr.append(el("td", null, inp));
+      tr.append(el("td", { class: inp.tagName === "TEXTAREA" ? "wide" : null, "data-label": lab(c) }, inp));
     });
     const del = el("td", { class: "del" });
     if (!r._fixed && canWrite) {
@@ -2759,15 +2840,22 @@ function renderTable(sec, b) {
     b.cols.forEach(c => {
       const td = el("td");
       if (b.footer.sum && b.footer.sum[c.k]) {
-        const f = b.footer.sum[c.k];
+        const f = b.footer.sum[c.k]; td.dataset.label = lab(c);
         addUpd(sec.id, () => { const t = rows.reduce((a, r) => a + num(r[c.k]), 0); td.textContent = f === "money" ? brl(t) : f === "pct" ? t.toLocaleString("pt-BR") + "%" : t.toLocaleString("pt-BR"); });
       } else if (c === b.cols[0]) td.textContent = "Total";
       tf.append(td);
     });
     tf.append(el("td")); table.append(el("tfoot", null, tf));
   }
+  if (b.cols.length >= 3 && rows.length) {
+    const vseg = el("div", { class: "seg", role: "group", "aria-label": "Ver como" });
+    [["cartoes", "Cartões"], ["tabela", "Tabela"]].forEach(([v, t]) => vseg.append(el("button", { type: "button", "aria-pressed": String(tblView(sec, b) === v), text: t, onclick: () => {
+      TV[sec.id + ":" + b.k] = v; try { localStorage.setItem("caderno-vista-tabelas", JSON.stringify(TV)); } catch (e) {} rerenderSecForce(sec.id);
+    } })));
+    frag.append(el("div", { class: "vw" }, el("span", { text: asCards ? rows.length + (rows.length === 1 ? " item, um por cartão" : " itens, um por cartão") : rows.length + (rows.length === 1 ? " linha" : " linhas") }), vseg));
+  }
   if (b.tools === "plano" && rows.length) frag.append(planTools(sec, b, rows, table));
-  frag.append(el("div", { class: "tbl-wrap" }, table));
+  frag.append(el("div", { class: "tbl-wrap" + (asCards ? " cards" : "") }, table));
   const actions = el("div", { class: "row-actions" });
   if (canWrite && (!b.fixed || b.add)) {
     actions.append(el("button", { class: "btn small ghost", type: "button", text: "+ " + (b.add || "Adicionar linha"), onclick: () => {
