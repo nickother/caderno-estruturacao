@@ -78,6 +78,24 @@ a{color:var(--accent-text)}
 .logo .mark{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,102,255,.6)}
 .logo b{display:block;font-size:15px;line-height:1.2;color:var(--ink);font-weight:700}
 .logo small{font-size:12px;color:var(--muted)}
+.logo > div{min-width:0;flex:1}
+.side-tg{width:30px;height:30px;border:1px solid var(--line);background:var(--paper);border-radius:9px;display:grid;place-items:center;color:var(--muted);flex:none;transition:background .2s,color .2s,border-color .2s}
+.side-tg:hover{color:var(--ink);border-color:var(--line-strong)}
+.side-tg .i{transition:transform .2s}
+.app{transition:grid-template-columns .22s ease}
+@media (min-width:861px){
+  .app.side-min{grid-template-columns:76px minmax(0,1fr)}
+  .side-min .side{padding:18px 10px 14px;align-items:stretch}
+  .side-min .logo{flex-direction:column;gap:10px;padding:2px 0 4px}
+  .side-min .logo > div,.side-min .search,.side-min .nav .overline,.side-min .nav .nm,.side-min .nav .bd,.side-min .nav .tg,.side-min .nav .sub,.side-min .goal,.side-min .who-card > div{display:none}
+  .side-min .side-tg .i{transform:rotate(180deg)}
+  .side-min .nav a{justify-content:center;padding:7px 0}
+  .side-min .navrow{justify-content:center}
+  .side-min .side-foot{align-items:center}
+  .side-min .side-foot > button{justify-content:center;width:44px;padding:9px 0;font-size:0;gap:0}
+  .side-min .who-card{padding:8px 0 2px;justify-content:center}
+}
+@media (max-width:860px){.side-tg{display:none}}
 .search{position:relative}
 .search .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--subtle);pointer-events:none}
 .search input{height:38px;padding:0 12px 0 34px;border-radius:999px;background:var(--paper);font-size:13px}
@@ -767,6 +785,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;
     <div class="logo">
       <span class="mark" id="logo-mark"></span>
       <div><b>Caderno</b><small>Estruturação da empresa</small></div>
+      <button type="button" class="side-tg" id="btn-side" aria-expanded="true" aria-controls="side" aria-label="Recolher o menu" title="Recolher o menu"></button>
     </div>
     <div class="search" role="search">
       <span class="ic" id="search-ic"></span>
@@ -1781,7 +1800,7 @@ const ICONS = {
   git: ["c:6,6,2.2", "c:6,18,2.2", "c:18,8,2.2", "M6 8.2v7.6", "M18 10.2c0 3.5-4.5 2.5-10.6 6.2"],
   copy: ["M9 9h10v11H9z", "M5 15V4h10"],
   layers: ["m12 3 9 5-9 5-9-5z", "m3 13 9 5 9-5"],
-  chevD: ["m6 9 6 6 6-6"], chevR: ["m9 6 6 6-6 6"], arrowR: ["M5 12h14", "m13 6 6 6-6 6"],
+  chevD: ["m6 9 6 6 6-6"], chevR: ["m9 6 6 6-6 6"], chevL: ["m15 6-6 6 6 6"], arrowR: ["M5 12h14", "m13 6 6 6-6 6"],
   close: ["M6 6l12 12", "M18 6 6 18"], menu: ["M4 7h16", "M4 12h16", "M4 17h16"],
   target: ["c:12,12,8.5", "c:12,12,5", "c:12,12,1.5"],
   check: ["m5 12.5 4.5 4.5L19 7.5"], checkC: ["c:12,12,9", "m8 12.3 2.8 2.8L16.5 9.5"],
@@ -1894,6 +1913,7 @@ function renderRail() {
     const a = el("a", { href: "#" + href, class: cls || null, "aria-current": route === href ? "page" : null }, n, el("span", { class: "nm", text: name }));
     if (prog !== undefined) { const b = el("span", { class: "bd", text: pc(prog), "data-t": prog >= .999 ? "ok" : route === href ? "acc" : null }); b.dataset.phase = href; a.append(b); }
     a.addEventListener("click", closeSide);
+    if (!a.title) a.title = name;
     return a;
   };
   rail.append(mk("visao", el("span", { class: "n" }, ic("home", 15)), "Visão geral"), el("span", { class: "overline", text: "Jornada" }));
@@ -2516,6 +2536,22 @@ function setupShell() {
   $("#btn-help").append(el("span", { class: "ic" }, ic("help", 17)), "Como usar");
   $("#btn-help").addEventListener("click", e => openHelp(e.currentTarget));
   $("#btn-gh").append(el("span", { class: "ic" }, ic("git", 17)), "Conexão com o GitHub");
+  $("#btn-help").title = "Como usar"; $("#btn-gh").title = "Conexão com o GitHub";
+  // menu lateral recolhível (computador): a seta encolhe para só os ícones e expande de novo
+  const app = $(".app"), sideBtn = $("#btn-side"), MK = "caderno-menu";
+  sideBtn.append(ic("chevL", 16));
+  const setSideMin = (min, save) => {
+    app.classList.toggle("side-min", min);
+    const t = min ? "Expandir o menu" : "Recolher o menu";
+    sideBtn.setAttribute("aria-expanded", String(!min)); sideBtn.setAttribute("aria-label", t); sideBtn.title = t;
+    $("#btn-theme").title = root.dataset.theme === "dark" ? "Tema claro" : "Tema escuro";
+    if (save) { try { localStorage.setItem(MK, min ? "recolhido" : "aberto"); } catch (e) {} }
+    if (save && typeof flowRefresh === "function") setTimeout(() => { if (route === "visao") renderFlow(); }, 260);
+  };
+  let sideSaved = null; try { sideSaved = localStorage.getItem(MK); } catch (e) {}
+  setSideMin(sideSaved === "recolhido", false);
+  sideBtn.addEventListener("click", () => setSideMin(!app.classList.contains("side-min"), true));
+  $("#btn-theme").addEventListener("click", () => { $("#btn-theme").title = root.dataset.theme === "dark" ? "Tema claro" : "Tema escuro"; });
   // menu "levar à consultoria"
   const ask = $("#btn-ask"), menu = $("#ask-menu");
   const setMenu = open => { menu.hidden = !open; ask.setAttribute("aria-expanded", String(open)); if (open) { const f = [...menu.querySelectorAll("button")].find(b => !b.hidden); if (f) f.focus(); } };
